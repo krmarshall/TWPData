@@ -28,21 +28,21 @@
               "mass": 4000,
               "size": "very_large",
               "hit_points": 0,
-              "bonus_hit_points": 12774,
+              "bonus_hit_points": 14000,
               "armour": 60,
               "missile_block_chance": 0,
               "morale": 85,
-              "damage_mod_flame": 0,
+              "damage_mod_flame": -30,
               "damage_mod_magic": 0,
               "damage_mod_physical": 0,
               "damage_mod_missile": 0,
               "damage_mod_all": 0,
               "melee_attack": 40,
-              "melee_defence": 48,
-              "charge_bonus": 39,
+              "melee_defence": 40,
+              "charge_bonus": 40,
               "bonus_v_large": 10,
               "bonus_v_infantry": 0,
-              "damage": 160,
+              "damage": 150,
               "ap_damage": 250,
               "splash_target_size_limit": "very_large",
               "splash_attack_max_attacks": 5,
@@ -71,6 +71,168 @@
                   "description": "Mark of Nurgle",
                   "bullet_text": "This unit is branded with the Mark of Nurgle, and is affected by Nurgle Authority.",
                   "icon": "sfo3/battle_ui/ability_icons/mark_nurgle"
+                }
+              ],
+              "abilities": [
+                {
+                  "unit_ability": {
+                    "key": "wh3_dlc20_unit_passive_giver_of_abundant_glory",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc20_unit_passive_giver_of_abundant_glory",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Giver of Abundant Glory",
+                    "effect_range": 50,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 50,
+                    "ui_effects": [
+                      {
+                        "key": "wh_intensity_kills_nearby_300",
+                        "localised_text": "Effect intensity increases with each nearby entity death (300)",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc20_unit_passive_giver_of_abundant_glory",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "heal_amount": 0.001,
+                        "hp_change_frequency": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_main_unit_passive_single_entity",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_hex",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+                      "onscreen_name": "Hex"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Wounds",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "onscreen_name": "Wounded!",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.8,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.8 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x0.8 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 1.1,
+                            "stat": "scalar_miscast_chance",
+                            "how": "mult",
+                            "description": "x1.1 Miscast Chance",
+                            "icon": "vanilla3/skins/default/icon_stat_miscast"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x0.8 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          },
+                          {
+                            "value": -20,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "-20 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh_dlc08_unit_passive_favour_of_the_ruinous_powers",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_dlc08_unit_abilities_favour_of_the_ruinous_powers",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Favour of the Ruinous Powers",
+                    "effect_range": 50,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_dlc08_unit_abilities_favour_of_the_ruinous_powers",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 15,
+                            "stat": "stat_morale",
+                            "how": "add",
+                            "description": "+15 Leadership",
+                            "icon": "vanilla3/skins/default/icon_stat_morale"
+                          }
+                        ],
+                        "attributes": [
+                          {
+                            "key": "immune_to_psychology",
+                            "description": " Immune to Psychology",
+                            "bullet_text": "The unit is immune to psychological attacks (Fear & Terror).",
+                            "icon": "sfo3/campaign_ui/effect_bundles/attribute_immune_to_psychology"
+                          }
+                        ]
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -402,6 +564,16 @@
                       "target_ground": false,
                       "target_self": false,
                       "target_intercept_range": 0,
+                      "enabled_if": [
+                        "Hit Points less than 25%"
+                      ],
+                      "ui_effects": [
+                        {
+                          "key": "wh_main_all_replenish_burst",
+                          "localised_text": "Burst of life-saving hit points",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "phases": [
                         {
                           "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_hero_passive_impetuous_courage",
@@ -504,7 +676,7 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "Tendrils of the Sea",
-                      "active_time": 24,
+                      "active_time": 30,
                       "effect_range": 0,
                       "num_effected_enemy_units": 1,
                       "recharge_time": 120,
@@ -524,9 +696,39 @@
                           "target_enemies": true,
                           "target_self": false,
                           "target_friends": false,
-                          "duration": 24,
+                          "duration": 30,
                           "effect_type": "negative",
-                          "is_hidden_in_ui": false
+                          "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": 0.4,
+                              "stat": "scalar_charge_speed",
+                              "how": "mult",
+                              "description": "x0.4 Charge Speed",
+                              "icon": "vanilla3/skins/default/icon_stat_speed"
+                            },
+                            {
+                              "value": 0.4,
+                              "stat": "scalar_speed",
+                              "how": "mult",
+                              "description": "x0.4 Speed",
+                              "icon": "vanilla3/skins/default/icon_stat_speed"
+                            },
+                            {
+                              "value": 0.8,
+                              "stat": "stat_mass",
+                              "how": "mult",
+                              "description": "x0.8  Mass",
+                              "icon": "vanilla3/skins/default/icon_stat_mass"
+                            },
+                            {
+                              "value": -40,
+                              "stat": "stat_melee_attack",
+                              "how": "add",
+                              "description": "-40 Melee Attack",
+                              "icon": "vanilla3/skins/default/icon_stat_attack"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -680,6 +882,13 @@
                       "target_self": false,
                       "target_intercept_range": -1,
                       "wind_up_time": 5,
+                      "ui_effects": [
+                        {
+                          "key": "wh3_main_ability_explosion_damage_range",
+                          "localised_text": "Explosion damages enemies within range",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "bombardment": {
                         "bombardment_key": "wh3_dlc29_army_abilities_pestilential_bombardment",
                         "arrival_window": 2.5,
@@ -687,8 +896,8 @@
                         "start_time": 0.4,
                         "projectile_type": {
                           "key": "wh3_dlc29_chs_pestilential_bombardment",
-                          "damage": 150,
-                          "ap_damage": 450,
+                          "damage": 250,
+                          "ap_damage": 500,
                           "shockwave_radius": 1,
                           "effective_range": 400,
                           "base_reload_time": 20,
@@ -696,8 +905,8 @@
                           "explosion_type": {
                             "key": "wh3_dlc29_chs_pestilential_carronade",
                             "affects_allies": true,
-                            "detonation_damage": 70,
-                            "detonation_damage_ap": 30,
+                            "detonation_damage": 100,
+                            "detonation_damage_ap": 50,
                             "detonation_radius": 10,
                             "contact_phase_effect": {
                               "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc14_unit_contact_poisoned_wind",
@@ -849,6 +1058,9 @@
                       "target_ground": false,
                       "target_self": false,
                       "target_intercept_range": 30,
+                      "enabled_if": [
+                        "Large enemy presence in ability range. "
+                      ],
                       "phases": [
                         {
                           "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_hero_passive_kraken_hunter",
@@ -859,6 +1071,22 @@
                           "duration": -1,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": 1.25,
+                              "stat": "stat_melee_damage_base",
+                              "how": "mult",
+                              "description": "x1.25 Base Weapon Damage",
+                              "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                            },
+                            {
+                              "value": 1.25,
+                              "stat": "stat_melee_damage_ap",
+                              "how": "mult",
+                              "description": "x1.25 Armour-Piercing Weapon Damage",
+                              "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                            }
+                          ],
                           "attributes": [
                             {
                               "key": "charge_defense",
@@ -1854,25 +2082,25 @@
   ],
   "unitStats": {
     "run_speed": 3.2,
-    "mass": 1400,
+    "mass": 1200,
     "size": "small",
-    "hit_points": 8,
-    "bonus_hit_points": 5962,
+    "hit_points": 0,
+    "bonus_hit_points": 7500,
     "armour": 90,
     "missile_block_chance": 0,
     "morale": 85,
-    "damage_mod_flame": 0,
+    "damage_mod_flame": -30,
     "damage_mod_magic": 0,
     "damage_mod_physical": 0,
     "damage_mod_missile": 15,
     "damage_mod_all": 0,
     "melee_attack": 50,
-    "melee_defence": 48,
-    "charge_bonus": 34,
+    "melee_defence": 50,
+    "charge_bonus": 40,
     "bonus_v_large": 30,
     "bonus_v_infantry": 0,
-    "damage": 140,
-    "ap_damage": 330,
+    "damage": 150,
+    "ap_damage": 300,
     "splash_target_size_limit": "medium",
     "splash_attack_max_attacks": 5,
     "melee_attack_interval": 4,
@@ -1906,6 +2134,78 @@
         "description": "Mark of Nurgle",
         "bullet_text": "This unit is branded with the Mark of Nurgle, and is affected by Nurgle Authority.",
         "icon": "sfo3/battle_ui/ability_icons/mark_nurgle"
+      }
+    ],
+    "abilities": [
+      {
+        "unit_ability": {
+          "key": "wh3_main_unit_passive_single_entity",
+          "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+          "overpower_option": "",
+          "type": {
+            "key": "wh_type_hex",
+            "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+            "onscreen_name": "Hex"
+          },
+          "is_hidden_in_ui": false,
+          "onscreen_name": "Wounds",
+          "effect_range": 0,
+          "target_enemies": false,
+          "target_friends": false,
+          "target_ground": false,
+          "target_self": false,
+          "target_intercept_range": 0,
+          "phases": [
+            {
+              "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+              "order": 1,
+              "target_enemies": false,
+              "target_self": true,
+              "target_friends": false,
+              "duration": -1,
+              "effect_type": "negative",
+              "onscreen_name": "Wounded!",
+              "is_hidden_in_ui": false,
+              "stat_effects": [
+                {
+                  "value": 0.8,
+                  "stat": "scalar_speed",
+                  "how": "mult",
+                  "description": "x0.8 Speed",
+                  "icon": "vanilla3/skins/default/icon_stat_speed"
+                },
+                {
+                  "value": 0.8,
+                  "stat": "stat_melee_damage_base",
+                  "how": "mult",
+                  "description": "x0.8 Base Weapon Damage",
+                  "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                },
+                {
+                  "value": 1.1,
+                  "stat": "scalar_miscast_chance",
+                  "how": "mult",
+                  "description": "x1.1 Miscast Chance",
+                  "icon": "vanilla3/skins/default/icon_stat_miscast"
+                },
+                {
+                  "value": 0.8,
+                  "stat": "stat_melee_damage_ap",
+                  "how": "mult",
+                  "description": "x0.8 Armour-Piercing Weapon Damage",
+                  "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                },
+                {
+                  "value": -20,
+                  "stat": "stat_reloading",
+                  "how": "add",
+                  "description": "-20 Reload Skill",
+                  "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                }
+              ]
+            }
+          ]
+        }
       }
     ]
   },
@@ -1959,6 +2259,13 @@
                 "target_ground": false,
                 "target_self": false,
                 "target_intercept_range": 75,
+                "ui_effects": [
+                  {
+                    "key": "wh3_main_all_enemy_spreading_radius_30m",
+                    "localised_text": "Will spread to enemies within the Spread Range metres of affected unit",
+                    "effect_state": "positive"
+                  }
+                ],
                 "phases": [
                   {
                     "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_item_active_mark_of_the_plague_fleet",
@@ -1971,7 +2278,37 @@
                     "onscreen_name": "Mark of the Plague Fleet",
                     "is_hidden_in_ui": false,
                     "fatigue_change_ratio": 0.02,
-                    "spread_radius": 40
+                    "spread_radius": 40,
+                    "stat_effects": [
+                      {
+                        "value": 0.5,
+                        "stat": "stat_healing_power",
+                        "how": "mult",
+                        "description": "x0.5 Incoming Healing Modifier",
+                        "icon": "vanilla3/skins/default/stat_healing_received"
+                      },
+                      {
+                        "value": -20,
+                        "stat": "stat_resistance_all",
+                        "how": "add",
+                        "description": "-20 Damage Resistance ",
+                        "icon": "vanilla3/battle_ui/ability_icons/resistance_ward_save"
+                      },
+                      {
+                        "value": -20,
+                        "stat": "stat_resistance_magic",
+                        "how": "add",
+                        "description": "-20 Spell Resistance",
+                        "icon": "vanilla3/battle_ui/ability_icons/resistance_magic"
+                      },
+                      {
+                        "value": -20,
+                        "stat": "stat_resistance_physical",
+                        "how": "add",
+                        "description": "-20 Physical Resistance",
+                        "icon": "vanilla3/battle_ui/ability_icons/resistance_physical"
+                      }
+                    ]
                   }
                 ]
               }
@@ -2052,8 +2389,8 @@
                 },
                 "is_hidden_in_ui": false,
                 "onscreen_name": "Rot-pocked Axe",
-                "active_time": 24,
-                "effect_range": 55,
+                "active_time": 30,
+                "effect_range": 50,
                 "recharge_time": 120,
                 "target_enemies": false,
                 "target_friends": false,
@@ -2067,36 +2404,39 @@
                     "target_enemies": false,
                     "target_self": true,
                     "target_friends": false,
-                    "duration": 24,
+                    "duration": 30,
                     "effect_type": "positive",
                     "is_hidden_in_ui": false,
                     "imbue_contact": {
-                      "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc16_unit_contact_weakened",
+                      "icon": "sfo3/battle_ui/ability_icons/wh_main_unit_contact_puncture",
                       "order": 1,
                       "target_enemies": true,
                       "target_self": false,
                       "target_friends": false,
-                      "duration": 60,
+                      "duration": 600,
                       "effect_type": "negative",
-                      "onscreen_name": "Weakened",
+                      "onscreen_name": "Puncture",
                       "is_hidden_in_ui": false,
+                      "max_damaged_entities": 5,
                       "stat_effects": [
                         {
-                          "value": 0.75,
-                          "stat": "stat_melee_damage_base",
-                          "how": "mult",
-                          "description": "x0.75 Base Weapon Damage",
-                          "icon": "vanilla3/skins/default/icon_stat_damage_base"
-                        },
-                        {
-                          "value": 0.75,
-                          "stat": "stat_melee_damage_ap",
-                          "how": "mult",
-                          "description": "x0.75 Armour-Piercing Weapon Damage",
-                          "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          "value": -25,
+                          "stat": "stat_armour",
+                          "how": "add",
+                          "description": "-25 Armour",
+                          "icon": "vanilla3/skins/default/icon_stat_armour"
                         }
                       ]
-                    }
+                    },
+                    "stat_effects": [
+                      {
+                        "value": 1.5,
+                        "stat": "stat_melee_damage_base",
+                        "how": "mult",
+                        "description": "x1.5 Base Weapon Damage",
+                        "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                      }
+                    ]
                   },
                   {
                     "icon": "wh3_dlc29_item_active_rot_pocked_axe_allies",
@@ -2104,9 +2444,18 @@
                     "target_enemies": false,
                     "target_self": false,
                     "target_friends": true,
-                    "duration": 24,
+                    "duration": 30,
                     "effect_type": "positive",
-                    "is_hidden_in_ui": false
+                    "is_hidden_in_ui": false,
+                    "stat_effects": [
+                      {
+                        "value": 15,
+                        "stat": "stat_melee_damage_base",
+                        "how": "add",
+                        "description": "+15 Base Weapon Damage",
+                        "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                      }
+                    ]
                   }
                 ]
               }
@@ -2196,6 +2545,13 @@
                 "target_ground": false,
                 "target_self": false,
                 "target_intercept_range": 0,
+                "ui_effects": [
+                  {
+                    "key": "wh3_dlc26_ability_intensity_kills_200",
+                    "localised_text": "Effect intensity increases with each kill made by the unit. (Maximum intensity at 200 kills)",
+                    "effect_state": "positive"
+                  }
+                ],
                 "phases": [
                   {
                     "icon": "wh3_dlc29_item_passive_armour_of_rot_eternal",
@@ -2207,7 +2563,23 @@
                     "effect_type": "positive",
                     "is_hidden_in_ui": false,
                     "heal_amount": 0.002,
-                    "hp_change_frequency": 1
+                    "hp_change_frequency": 1,
+                    "stat_effects": [
+                      {
+                        "value": 25,
+                        "stat": "stat_resistance_all",
+                        "how": "add",
+                        "description": "+25 Damage Resistance ",
+                        "icon": "vanilla3/battle_ui/ability_icons/resistance_ward_save"
+                      },
+                      {
+                        "value": 40,
+                        "stat": "stat_armour",
+                        "how": "add",
+                        "description": "+40 Armour",
+                        "icon": "vanilla3/skins/default/icon_stat_armour"
+                      }
+                    ]
                   }
                 ]
               }
@@ -2652,6 +3024,13 @@
                 "target_ground": false,
                 "target_self": false,
                 "target_intercept_range": 55,
+                "ui_effects": [
+                  {
+                    "key": "wh3_dlc23_ability_intensity_enemies_in_range",
+                    "localised_text": "Effect intensity increases with each enemy entity in range",
+                    "effect_state": "positive"
+                  }
+                ],
                 "phases": [
                   {
                     "icon": "wh3_dlc29_item_passive_the_flail_of_a_thousand_coughs",
@@ -2662,7 +3041,23 @@
                     "duration": -1,
                     "effect_type": "negative",
                     "is_hidden_in_ui": false,
-                    "fatigue_change_ratio": 0.02
+                    "fatigue_change_ratio": 0.02,
+                    "stat_effects": [
+                      {
+                        "value": -12,
+                        "stat": "stat_morale",
+                        "how": "add",
+                        "description": "-12 Leadership",
+                        "icon": "vanilla3/skins/default/icon_stat_morale"
+                      },
+                      {
+                        "value": -12,
+                        "stat": "stat_melee_defence",
+                        "how": "add",
+                        "description": "-12 Melee Defence",
+                        "icon": "vanilla3/skins/default/icon_stat_defence"
+                      }
+                    ]
                   }
                 ]
               }
@@ -2675,7 +3070,7 @@
           "icon": "vanilla3/campaign_ui/effect_bundles/magical_attacks"
         },
         {
-          "description": "Armour-piercing weapon damage: +85",
+          "description": "Armour-piercing weapon damage: +75",
           "key": "wh_main_effect_character_stat_ap_damage",
           "icon": "vanilla3/campaign_ui/effect_bundles/armour_piercing_character"
         },
@@ -2811,7 +3206,7 @@
               "target_friends": false,
               "duration": 10,
               "effect_type": "negative",
-              "onscreen_name": "Contaminated!\r",
+              "onscreen_name": "Contaminated!",
               "is_hidden_in_ui": false,
               "stat_effects": [
                 {
@@ -3113,6 +3508,13 @@
                     "target_self": false,
                     "target_intercept_range": -1,
                     "wind_up_time": 5,
+                    "ui_effects": [
+                      {
+                        "key": "wh3_main_ability_explosion_damage_range",
+                        "localised_text": "Explosion damages enemies within range",
+                        "effect_state": "positive"
+                      }
+                    ],
                     "bombardment": {
                       "bombardment_key": "wh3_dlc29_army_abilities_pestilential_bombardment",
                       "arrival_window": 2.5,
@@ -3120,8 +3522,8 @@
                       "start_time": 0.4,
                       "projectile_type": {
                         "key": "wh3_dlc29_chs_pestilential_bombardment",
-                        "damage": 150,
-                        "ap_damage": 450,
+                        "damage": 250,
+                        "ap_damage": 500,
                         "shockwave_radius": 1,
                         "effective_range": 400,
                         "base_reload_time": 20,
@@ -3129,8 +3531,8 @@
                         "explosion_type": {
                           "key": "wh3_dlc29_chs_pestilential_carronade",
                           "affects_allies": true,
-                          "detonation_damage": 70,
-                          "detonation_damage_ap": 30,
+                          "detonation_damage": 100,
+                          "detonation_damage_ap": 50,
                           "detonation_radius": 10,
                           "contact_phase_effect": {
                             "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc14_unit_contact_poisoned_wind",
@@ -3160,6 +3562,520 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/attrition"
             }
           ]
+        }
+      ]
+    },
+    {
+      "key": "wh_skill_automated_movement",
+      "image_path": "vanilla3/campaign_ui/skills/campaign_movement",
+      "character_skill_key": "wh_skill_automated_movement",
+      "tier": 50,
+      "indent": 50,
+      "points_on_creation": 1,
+      "required_num_parents": 0,
+      "visible_in_ui": false,
+      "is_background_skill": false,
+      "localised_name": "",
+      "localised_description": "",
+      "levels": [
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +1%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ]
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +2%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 2
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +3%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 3
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +4%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 4
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +5%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 5
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +6%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 6
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +7%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 7
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +8%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 8
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +9%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 9
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +10%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 10
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +11%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 11
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +12%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 12
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +13%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 13
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +14%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 14
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +15%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 15
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +16%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 16
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +17%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 17
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +18%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 18
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +19%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 19
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +20%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 20
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +21%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 21
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +22%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 22
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +23%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 23
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +24%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 24
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +25%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 25
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +26%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 26
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +27%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 27
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +28%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 28
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +29%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 29
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +30%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 30
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +31%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 31
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +32%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 32
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +33%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 33
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +34%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 34
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +35%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 35
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +36%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 36
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +37%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 37
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +38%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 38
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +39%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 39
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +40%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 40
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +41%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 41
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +42%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 42
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +43%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 43
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +44%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 44
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +45%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 45
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +46%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 46
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +47%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 47
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +48%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 48
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +49%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 49
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +50%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 50
         }
       ]
     }

@@ -25,13 +25,13 @@
             ],
             "mount_unit_stats": {
               "run_speed": 3.3,
-              "mass": 2000,
+              "mass": 2500,
               "size": "very_large",
-              "hit_points": 8,
-              "bonus_hit_points": 5860,
+              "hit_points": 0,
+              "bonus_hit_points": 7000,
               "armour": 60,
               "missile_block_chance": 0,
-              "morale": 72,
+              "morale": 85,
               "damage_mod_flame": 0,
               "damage_mod_magic": 0,
               "damage_mod_physical": 15,
@@ -66,6 +66,495 @@
                   "description": " Immune to Psychology",
                   "bullet_text": "The unit is immune to psychological attacks (Fear & Terror).",
                   "icon": "sfo3/campaign_ui/effect_bundles/attribute_immune_to_psychology"
+                }
+              ],
+              "abilities": [
+                {
+                  "unit_ability": {
+                    "key": "skv_passive_aura_plague",
+                    "icon_name": "sfo3/battle_ui/ability_icons/skv_passive_aura_plague",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_direct_damage",
+                      "onscreen_name": "Direct Damage (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Aura of Rot",
+                    "effect_range": 30,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage",
+                        "localised_text": "Causes damage to combatants",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh_damaged_entities_4",
+                        "localised_text": "Affect up to 4 entities",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/skv_passive_aura_plague",
+                        "order": 1,
+                        "target_enemies": true,
+                        "target_self": false,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 2,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 4
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh2_main_unit_passive_scurry_away",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_main_unit_passive_scurry_away",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Scurry Away!",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is wavering or lower"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh2_main_unit_passive_scurry_away",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 1.13,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x1.13 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_dlc29_mount_passive_decadent_miasma",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc29_mount_passive_decadent_miasma",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_direct_damage",
+                      "onscreen_name": "Direct Damage (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Decadent Miasma",
+                    "effect_range": 30,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "ui_effects": [
+                      {
+                        "key": "wh3_main_all_enemy_spreading_radius_30m",
+                        "localised_text": "Will spread to enemies within the Spread Range metres of affected unit",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_mount_passive_decadent_miasma",
+                        "order": 1,
+                        "target_enemies": true,
+                        "target_self": false,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.75,
+                            "stat": "stat_resistance_all",
+                            "how": "mult",
+                            "description": "x0.75 Damage Resistance ",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_ward_save"
+                          },
+                          {
+                            "value": 0.75,
+                            "stat": "stat_resistance_physical",
+                            "how": "mult",
+                            "description": "x0.75 Physical Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_physical"
+                          },
+                          {
+                            "value": 0.75,
+                            "stat": "stat_resistance_missile",
+                            "how": "mult",
+                            "description": "x0.75 Missile Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_missile"
+                          },
+                          {
+                            "value": 0.75,
+                            "stat": "stat_resistance_magic",
+                            "how": "mult",
+                            "description": "x0.75 Spell Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_magic"
+                          },
+                          {
+                            "value": 0.75,
+                            "stat": "stat_resistance_flame",
+                            "how": "mult",
+                            "description": "x0.75 Flame Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_fire"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_dlc29_mount_passive_unholiest_relic",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc29_mount_passive_unholiest_relic",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Unholiest Relic",
+                    "effect_range": 75,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Hit Points greater than 25%"
+                    ],
+                    "target_if": [
+                      "Unit is Skaven"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_mount_passive_unholiest_relic",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": false,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 10,
+                            "stat": "stat_morale",
+                            "how": "add",
+                            "description": "+10 Leadership",
+                            "icon": "vanilla3/skins/default/icon_stat_morale"
+                          },
+                          {
+                            "value": 10,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "+10 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": 5,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "add",
+                            "description": "+5 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          }
+                        ],
+                        "attributes": [
+                          {
+                            "key": "immune_to_psychology",
+                            "description": " Immune to Psychology",
+                            "bullet_text": "The unit is immune to psychological attacks (Fear & Terror).",
+                            "icon": "sfo3/campaign_ui/effect_bundles/attribute_immune_to_psychology"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_dlc29_spell_bound_plague",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_main_spell_plague_plague",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_vortex",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_vortex",
+                      "onscreen_name": "Vortex"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Irresistible Plague!",
+                    "active_time": 20,
+                    "effect_range": 0,
+                    "num_uses": 1,
+                    "recharge_time": 90,
+                    "target_enemies": true,
+                    "target_friends": false,
+                    "target_ground": true,
+                    "target_self": false,
+                    "target_intercept_range": 150,
+                    "wind_up_time": 5,
+                    "vortex": {
+                      "vortex_key": "wh2_main_spell_plague_plague",
+                      "duration": 20,
+                      "damage": 0,
+                      "damage_ap": 8,
+                      "goal_radius": 15,
+                      "movement_speed": 0,
+                      "delay": 0,
+                      "affects_allies": true,
+                      "is_magical": true,
+                      "contact_effect": {
+                        "icon": "sfo3/battle_ui/ability_icons/wh_main_unit_contact_vortex_speed_attack",
+                        "order": 1,
+                        "target_enemies": true,
+                        "target_self": false,
+                        "target_friends": true,
+                        "duration": 30,
+                        "effect_type": "negative",
+                        "onscreen_name": "Vortex",
+                        "is_hidden_in_ui": false,
+                        "max_damaged_entities": 5,
+                        "stat_effects": [
+                          {
+                            "value": 0.85,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x0.85 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 0.75,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.75 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 0.85,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x0.85 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_main_spell_bound_pestilent_breath",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_main_spell_plague_pestilent_breath",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_breath",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_breath",
+                      "onscreen_name": "Breath"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Pestilent Breath",
+                    "active_time": 8,
+                    "effect_range": 0,
+                    "num_uses": 4,
+                    "recharge_time": 120,
+                    "target_enemies": true,
+                    "target_friends": false,
+                    "target_ground": true,
+                    "target_self": false,
+                    "target_intercept_range": 30,
+                    "wind_up_time": 1,
+                    "target_if": [
+                      "Not on or below a platform"
+                    ],
+                    "vortex": {
+                      "vortex_key": "wh2_main_mount_bound_pestilent_breath",
+                      "duration": 2,
+                      "damage": 40,
+                      "damage_ap": 0,
+                      "goal_radius": 12,
+                      "movement_speed": 24,
+                      "delay": 0,
+                      "affects_allies": true,
+                      "is_magical": true
+                    }
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_main_unit_passive_single_entity",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_hex",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+                      "onscreen_name": "Hex"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Wounds",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "onscreen_name": "Wounded!",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.8,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.8 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x0.8 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 1.1,
+                            "stat": "scalar_miscast_chance",
+                            "how": "mult",
+                            "description": "x1.1 Miscast Chance",
+                            "icon": "vanilla3/skins/default/icon_stat_miscast"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x0.8 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          },
+                          {
+                            "value": -20,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "-20 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh_main_unit_passive_frenzy",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_frenzy",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Frenzy",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is higher than 50% of base"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_frenzy",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 1.1,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x1.1 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 10,
+                            "stat": "stat_melee_attack",
+                            "how": "add",
+                            "description": "+10 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          },
+                          {
+                            "value": 5,
+                            "stat": "stat_charge_bonus",
+                            "how": "add",
+                            "description": "+5 Charge Bonus",
+                            "icon": "vanilla3/skins/default/icon_stat_charge_bonus"
+                          },
+                          {
+                            "value": 1.1,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x1.1 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          }
+                        ],
+                        "attributes": [
+                          {
+                            "key": "immune_to_psychology",
+                            "description": " Immune to Psychology",
+                            "bullet_text": "The unit is immune to psychological attacks (Fear & Terror).",
+                            "icon": "sfo3/campaign_ui/effect_bundles/attribute_immune_to_psychology"
+                          }
+                        ]
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -486,7 +975,12 @@
           {
             "effects": [
               {
-                "description": "Miscast base chance: +5%",
+                "description": "Spell intensity: +13%",
+                "key": "wh3_main_effect_spell_mastery",
+                "icon": "vanilla3/campaign_ui/effect_bundles/wizard"
+              },
+              {
+                "description": "Miscast base chance: +13%",
                 "key": "wh_main_effect_character_stat_miscast",
                 "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
               },
@@ -2487,7 +2981,7 @@
                         "vortex_key": "wh2_main_spell_plague_plague",
                         "duration": 20,
                         "damage": 0,
-                        "damage_ap": 7,
+                        "damage_ap": 8,
                         "goal_radius": 15,
                         "movement_speed": 0,
                         "delay": 0,
@@ -2583,7 +3077,7 @@
                         "vortex_key": "wh2_main_spell_plague_plague",
                         "duration": 20,
                         "damage": 0,
-                        "damage_ap": 7,
+                        "damage_ap": 8,
                         "goal_radius": 15,
                         "movement_speed": 0,
                         "delay": 0,
@@ -2684,7 +3178,7 @@
                         "vortex_key": "wh2_main_spell_plague_plague",
                         "duration": 20,
                         "damage": 0,
-                        "damage_ap": 7,
+                        "damage_ap": 8,
                         "goal_radius": 15,
                         "movement_speed": 0,
                         "delay": 0,
@@ -3191,7 +3685,7 @@
           {
             "effects": [
               {
-                "description": "Miscast base chance: -2%\n\t(own characters in region)",
+                "description": "Miscast base chance: -3%\n\t(own characters in region)",
                 "key": "wh_main_effect_character_stat_miscast",
                 "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
               }
@@ -3200,7 +3694,7 @@
           {
             "effects": [
               {
-                "description": "Miscast base chance: -4%\n\t(own characters in region)",
+                "description": "Miscast base chance: -5%\n\t(own characters in region)",
                 "key": "wh_main_effect_character_stat_miscast",
                 "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
               }
@@ -3228,6 +3722,25 @@
           {
             "effects": [
               {
+                "description": "Spell intensity: -1%\n\t(enemy armies in region)",
+                "key": "wh3_main_effect_spell_mastery",
+                "icon": "vanilla3/campaign_ui/effect_bundles/wizard"
+              },
+              {
+                "description": "Winds of Magic power reserve: -1 per turn\n\t(enemy armies in region)",
+                "key": "wh3_main_effect_winds_of_magic_other",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Spell intensity: -2%\n\t(enemy armies in region)",
+                "key": "wh3_main_effect_spell_mastery",
+                "icon": "vanilla3/campaign_ui/effect_bundles/wizard"
+              },
+              {
                 "description": "Winds of Magic power reserve: -2 per turn\n\t(enemy armies in region)",
                 "key": "wh3_main_effect_winds_of_magic_other",
                 "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
@@ -3237,16 +3750,12 @@
           {
             "effects": [
               {
-                "description": "Winds of Magic power reserve: -4 per turn\n\t(enemy armies in region)",
-                "key": "wh3_main_effect_winds_of_magic_other",
-                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
-              }
-            ]
-          },
-          {
-            "effects": [
+                "description": "Spell intensity: -4%\n\t(enemy armies in region)",
+                "key": "wh3_main_effect_spell_mastery",
+                "icon": "vanilla3/campaign_ui/effect_bundles/wizard"
+              },
               {
-                "description": "Winds of Magic power reserve: -6 per turn\n\t(enemy armies in region)",
+                "description": "Winds of Magic power reserve: -4 per turn\n\t(enemy armies in region)",
                 "key": "wh3_main_effect_winds_of_magic_other",
                 "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
               }
@@ -3292,7 +3801,7 @@
           {
             "effects": [
               {
-                "description": "Weapon strength: +3% when attacking\n\t(own armies in region)",
+                "description": "Weapon strength: +4% when attacking\n\t(own armies in region)",
                 "key": "wh_main_effect_character_stat_weapon_strength_attacking",
                 "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
               }
@@ -4038,11 +4547,18 @@
                         "is_hidden_in_ui": false,
                         "stat_effects": [
                           {
-                            "value": -6,
+                            "value": -5,
                             "stat": "stat_melee_defence",
                             "how": "add",
-                            "description": "-6 Melee Defence",
+                            "description": "-5 Melee Defence",
                             "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": 0.9,
+                            "stat": "stat_armour",
+                            "how": "mult",
+                            "description": "x0.9 Armour",
+                            "icon": "vanilla3/skins/default/icon_stat_armour"
                           }
                         ]
                       }
@@ -4948,7 +5464,7 @@
         {
           "effects": [
             {
-              "description": "Character experience gain per turn: +100",
+              "description": "Character experience gain per turn: +250",
               "key": "wh3_main_effect_character_experience_per_turn",
               "icon": "vanilla3/campaign_ui/effect_bundles/experience"
             },
@@ -5048,7 +5564,7 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/agent"
             },
             {
-              "description": "Experience gain: +20% for Plague Monks and Plague Claw Catapult units\n\t(Hero's army)",
+              "description": "Experience gain: +20% for Pestilens units\n\t(Hero's army)",
               "key": "skv_plague_all_exp_gain",
               "icon": "vanilla3/campaign_ui/effect_bundles/experience"
             }

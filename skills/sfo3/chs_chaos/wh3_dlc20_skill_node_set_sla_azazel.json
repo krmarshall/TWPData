@@ -2620,11 +2620,6 @@
                           "effect_state": "positive"
                         },
                         {
-                          "key": "wh_projectile_number_60",
-                          "localised_text": "Projectiles: 60",
-                          "effect_state": "positive"
-                        },
-                        {
                           "key": "wh_projectile_aoe_3",
                           "localised_text": "Explosion area of effect: 3m",
                           "effect_state": "positive"
@@ -2712,11 +2707,6 @@
                         {
                           "key": "wh_main_all_strong_against_units",
                           "localised_text": "Strong vs multiple units",
-                          "effect_state": "positive"
-                        },
-                        {
-                          "key": "wh_projectile_number_60",
-                          "localised_text": "Projectiles: 60",
                           "effect_state": "positive"
                         },
                         {
@@ -4871,70 +4861,65 @@
         "icon": "vanilla3/campaign_ui/effect_bundles/corruption_slaanesh"
       },
       {
-        "description": "Army ability: \"Fascination\"\n\t(own armies factionwide)",
-        "key": "wh3_main_effect_army_ability_enable_fascination_HIDDEN",
+        "description": "Army ability: \"Sweet Sorrow\"\n\t(own armies factionwide)",
+        "key": "wh3_main_effect_army_ability_enable_sweet_sorrow_HIDDEN",
         "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
         "related_abilities": [
           {
-            "effect": "wh3_main_effect_army_ability_enable_fascination_HIDDEN",
+            "effect": "wh3_main_effect_army_ability_enable_sweet_sorrow_HIDDEN",
             "bonus_value_id": "enable",
             "unit_ability": {
-              "key": "wh3_main_army_abilities_fascination",
-              "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_army_abilities_fascination",
+              "key": "wh3_main_army_abilities_sweet_sorrow",
+              "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_army_abilities_sweet_sorrow",
               "overpower_option": "",
               "type": {
-                "key": "wh_type_direct_damage",
-                "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
-                "onscreen_name": "Direct Damage"
+                "key": "wh_type_augment",
+                "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                "onscreen_name": "Augment"
               },
               "is_hidden_in_ui": false,
-              "onscreen_name": "Fascination",
+              "onscreen_name": "Sweet Sorrow",
               "active_time": 30,
-              "effect_range": 0,
-              "num_effected_enemy_units": 1,
-              "recharge_time": 90,
-              "target_enemies": true,
+              "effect_range": -1,
+              "recharge_time": 120,
+              "target_enemies": false,
               "target_friends": false,
               "target_ground": false,
               "target_self": false,
               "target_intercept_range": -1,
-              "wind_up_time": 3,
-              "ui_effects": [
-                {
-                  "key": "wh_main_all_direct_damage",
-                  "localised_text": "Causes damage to combatants",
-                  "effect_state": "positive"
-                },
-                {
-                  "key": "wh_main_all_strong_against_units",
-                  "localised_text": "Strong vs multiple units",
-                  "effect_state": "positive"
-                },
-                {
-                  "key": "wh_damaged_entities_25",
-                  "localised_text": "Affect up to 25 entities",
-                  "effect_state": "positive"
-                }
-              ],
+              "wind_up_time": 5,
               "phases": [
                 {
-                  "icon": "vanilla3/battle_ui/ability_icons/wh3_main_army_abilities_fascination",
+                  "icon": "vanilla3/battle_ui/ability_icons/wh3_main_army_abilities_sweet_sorrow",
                   "order": 1,
-                  "target_enemies": true,
+                  "target_enemies": false,
                   "target_self": false,
-                  "target_friends": false,
+                  "target_friends": true,
                   "duration": 30,
-                  "effect_type": "negative",
+                  "effect_type": "positive",
                   "is_hidden_in_ui": false,
-                  "damage_amount": 5,
-                  "hp_change_frequency": 1,
-                  "max_damaged_entities": 25,
-                  "attributes": [
+                  "fatigue_change_ratio": -0.02,
+                  "stat_effects": [
                     {
-                      "key": "rampage",
-                      "description": "➖ Rampage!",
-                      "bullet_text": "A Rampaging unit is uncontrollable and will attack the nearest enemy unit.\n\tWhen there are no enemy units nearby, a Rampaging unit will move around randomly instead.",
-                      "icon": "sfo3/battle_ui/ability_icons/rampage"
+                      "value": 1.25,
+                      "stat": "scalar_charge_speed",
+                      "how": "mult",
+                      "description": "x1.25 Charge Speed",
+                      "icon": "vanilla3/skins/default/icon_stat_speed"
+                    },
+                    {
+                      "value": 1.25,
+                      "stat": "scalar_speed",
+                      "how": "mult",
+                      "description": "x1.25 Speed",
+                      "icon": "vanilla3/skins/default/icon_stat_speed"
+                    },
+                    {
+                      "value": 2,
+                      "stat": "scalar_entity_acceleration_modifier",
+                      "how": "mult",
+                      "description": "x2 Acceleration",
+                      "icon": "vanilla3/skins/default/icon_stat_speed"
                     }
                   ]
                 }
@@ -5349,6 +5334,7 @@
                     "is_hidden_in_ui": false,
                     "onscreen_name": "Domineering Aura",
                     "effect_range": 75,
+                    "num_effected_enemy_units": 3,
                     "target_enemies": false,
                     "target_friends": false,
                     "target_ground": false,
@@ -5373,17 +5359,17 @@
                         "is_hidden_in_ui": false,
                         "stat_effects": [
                           {
-                            "value": -10,
+                            "value": -9,
                             "stat": "stat_melee_attack",
                             "how": "add",
-                            "description": "-10 Melee Attack",
+                            "description": "-9 Melee Attack",
                             "icon": "vanilla3/skins/default/icon_stat_attack"
                           },
                           {
-                            "value": -10,
+                            "value": -9,
                             "stat": "stat_melee_defence",
                             "how": "add",
-                            "description": "-10 Melee Defence",
+                            "description": "-9 Melee Defence",
                             "icon": "vanilla3/skins/default/icon_stat_defence"
                           }
                         ]
@@ -5419,10 +5405,19 @@
             "brt_foot_knight_errant",
             "brt_foot_knight_realm",
             "brt_foot_knight_questing",
+            "brt_pegasus_knights_ror",
+            "brt_peasant_bowmen_ror",
+            "brt_grail_reliquae_ror",
+            "brt_field_trebuchet_ror",
+            "brt_men_at_arms_ror",
             "brt_cha_lost",
-            "cr_cth_mon_terracotta_automaton_0",
+            "cr_cth_inf_terracotta_automaton_0",
             "cth_dragon_breakers",
             "cth_fire_lancers",
+            "cth_great_moon_bird_ror",
+            "cth_jade_warriors_ror",
+            "cr_cth_inf_terracotta_automaton_0_legend",
+            "cth_stalkers_throwing_disc_ror",
             "cth_cha_gate_master_1",
             "wh2_dlc13_emp_empire_knights_everlasting_light_ror",
             "wh2_dlc13_emp_empire_knights_morr_ror",
@@ -5438,21 +5433,23 @@
             "wh3_dlc25_emp_inf_hochland_long_rifles_ror",
             "wh3_dlc25_emp_inf_nuln_ironsides",
             "wh_dlc04_emp_royal_gryphites",
+            "wh_dlc04_emp_sigmars_sons",
             "emp_carroburg",
             "emp_flagellants_ext",
             "emp_altdorf_company",
-            "emp_knights_panther",
             "emp_sigmar_war",
             "emp_tank_ror",
             "emp_ulric_sons",
-            "emp_wolf_kin",
-            "emp_wolf_knight",
             "emp_cha_grandmaster",
             "ksl_yepiskop",
             "ksl_ursun",
             "cr_ksl_inf_streltsi_bardiche",
             "ksl_kossars_molotov",
             "ksl_urugan_cannon",
+            "ksl_kossars_ror",
+            "ksl_urugan_cannon_ror",
+            "ksl_winged_lancers_ror",
+            "ksl_snow_leopard_ror",
             "ksl_cha_hag_lord_1"
           ]
         }

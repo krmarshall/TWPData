@@ -57,9 +57,14 @@
               "icon": ""
             },
             {
-              "description": "Lord recruitment cost: -75%",
+              "description": "Lord recruitment cost: -50%",
               "key": "wh2_main_effect_agent_recruitment_cost_mod_general",
               "icon": "vanilla3/campaign_ui/effect_bundles/treasury"
+            },
+            {
+              "description": "Pirate crew growth: +2",
+              "key": "wh2_dlc11_cst_ship_growth",
+              "icon": "vanilla3/campaign_ui/effect_bundles/growth"
             }
           ]
         },
@@ -181,7 +186,7 @@
               "icon": ""
             },
             {
-              "description": "Upkeep: -10% for Lords and Heroes",
+              "description": "Upkeep: -20% for Lords and Heroes",
               "key": "wh_character_upkeep",
               "icon": "vanilla3/campaign_ui/effect_bundles/income"
             }
@@ -193,6 +198,330 @@
         "ui_group": "cst_tech_harkon_1",
         "ui_group_colour": "000000",
         "ui_group_position": "topbottomleftright"
+      },
+      null,
+      null,
+      {
+        "key": "cst_tech_unique_1",
+        "tier": 11,
+        "indent": 2,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_unique_1",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh_main_vmp_unearth_cursed_wightblades",
+          "onscreen_name": "Blood in the Water",
+          "short_description": "The Depth Guard may be dead, but the hunger that drove them in life still lingers beneath the rot. The scent of battle awakens ancient instincts, driving them into a murderous frenzy.",
+          "effects": [
+            {
+              "description": "Missile resistance: 10% for Depth Guard units",
+              "key": "wh2_dlc11_effect_force_stat_missile_resistance_depth_guard",
+              "icon": "sfo3/campaign_ui/effect_bundles/resistance_missile"
+            },
+            {
+              "description": "Passive ability: \"Berserk\" for Depth Guard units",
+              "key": "wh_effect_enable_wh_dlc08_unit_passive_berserk_wh2_dlc11_cst_depth_guard",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_character",
+              "related_abilities": [
+                {
+                  "effect": "wh_effect_enable_wh_dlc08_unit_passive_berserk_wh2_dlc11_cst_depth_guard",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_dlc08_unit_passive_berserk",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_dlc08_unit_passive_berserk",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Berserk",
+                    "active_time": 150,
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "In melee",
+                      "Leadership is higher than broken"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_intensity_time_melee_150",
+                        "localised_text": "Effect intensity increases with time spent engaged in melee (150s)",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_dlc08_unit_abilities_berserk_i",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": 120,
+                        "effect_type": "positive",
+                        "onscreen_name": "Stage One",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 1.2,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x1.2 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 20,
+                            "stat": "stat_melee_attack",
+                            "how": "add",
+                            "description": "+20 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          },
+                          {
+                            "value": 20,
+                            "stat": "stat_resistance_physical",
+                            "how": "add",
+                            "description": "+20 Physical Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_physical"
+                          }
+                        ]
+                      },
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_dlc08_unit_abilities_berserk_ii",
+                        "order": 2,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": 30,
+                        "effect_type": "positive",
+                        "onscreen_name": "Stage Two",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 1.2,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x1.2 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 20,
+                            "stat": "stat_melee_attack",
+                            "how": "add",
+                            "description": "+20 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          },
+                          {
+                            "value": 20,
+                            "stat": "stat_resistance_physical",
+                            "how": "add",
+                            "description": "+20 Physical Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_physical"
+                          }
+                        ],
+                        "attributes": [
+                          {
+                            "key": "rampage",
+                            "description": "➖ Rampage!",
+                            "bullet_text": "A Rampaging unit is uncontrollable and will attack the nearest enemy unit.\n\tWhen there are no enemy units nearby, a Rampaging unit will move around randomly instead.",
+                            "icon": "sfo3/battle_ui/ability_icons/rampage"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "key": "cst_tech_unique_2",
+        "tier": 12,
+        "indent": 2,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_unique_2",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh3_main_tech_vmp_units_dogs_bats_2",
+          "onscreen_name": "Unending Appetite",
+          "short_description": "he cursed beasts of the fleet feast upon pain and carnage. Every wound inflicted feeds their unnatural vitality, while reckless attacks are met with vicious retaliation.",
+          "effects": [
+            {
+              "description": "Ability: \"Ravenous Hunger\" for Scurvy Dogs and Fell Bats units",
+              "key": "wh_effect_enable_wh_passive_thirst_cst_bats_dogs",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_character",
+              "related_abilities": [
+                {
+                  "effect": "wh_effect_enable_wh_passive_thirst_cst_bats_dogs",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_passive_thirst",
+                    "icon_name": "sfo3/battle_ui/ability_icons/wh_passive_thirst",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Ravenous Hunger",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "In melee"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_replenish",
+                        "localised_text": "Replenishes hit points of combatants",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/wh_passive_thirst",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "heal_amount": 0.001,
+                        "hp_change_frequency": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "description": "Passive ability: \"Damage Reflection\" for Scurvy Dogs and Fell Bats units",
+              "key": "wh_effect_enable_wh_passive_damage_reflection_1_cst_bats_dogs",
+              "icon": "vanilla3/campaign_ui/effect_bundles/defence",
+              "related_abilities": [
+                {
+                  "effect": "wh_effect_enable_wh_passive_damage_reflection_1_cst_bats_dogs",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_passive_damage_reflection_1",
+                    "icon_name": "sfo3/battle_ui/ability_icons/wh_passive_damage_reflection_1",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Damage Reflection",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is higher than broken"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/wh_passive_damage_reflection_1",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 6,
+                            "stat": "stat_damage_reflection",
+                            "how": "add",
+                            "description": "+6 Melee Damage Reflection",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_reflection"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "description": "Mass: +50% for Scurvy Dogs and Fell Bats units",
+              "key": "cst_effect_mass_bats_dogs",
+              "icon": "vanilla3/campaign_ui/effect_bundles/mass"
+            }
+          ]
+        }
+      },
+      null,
+      {
+        "key": "cst_tech_buildings_1",
+        "tier": 14,
+        "indent": 2,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_buildings_1",
+          "icon_name": "vanilla3/campaign_ui/technologies/tech_cst_blockading_the_vampire_coast",
+          "onscreen_name": "Admiralty of the Damned",
+          "short_description": "Every harbor needs a ruler. Every ruler needs a fleet. Every fleet needs the dead.",
+          "effects": [
+            {
+              "description": "Additional effects unlocked for main Settlement buildings",
+              "key": "cst_effect_tech_buildings_1",
+              "icon": "vanilla3/campaign_ui/effect_bundles/construction"
+            }
+          ]
+        }
+      },
+      {
+        "key": "cst_tech_buildings_4",
+        "tier": 15,
+        "indent": 2,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_buildings_4",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh2_hef_tech_naval_empire",
+          "onscreen_name": "Press-Ganged Gunnery",
+          "short_description": "The living learn obedience. The dead learn accuracy.",
+          "effects": [
+            {
+              "description": "Additional effects unlocked for Military buildings",
+              "key": "cst_effect_tech_buildings_4",
+              "icon": "vanilla3/campaign_ui/effect_bundles/construction"
+            }
+          ]
+        }
+      },
+      null,
+      {
+        "key": "cst_tech_buildings_8",
+        "tier": 17,
+        "indent": 2,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_buildings_8",
+          "icon_name": "vanilla3/campaign_ui/technologies/tech_dlc27_hef_blessed_sea_water",
+          "onscreen_name": "Dockside Conscription",
+          "short_description": "Every port offers fresh bodies. One way or another.",
+          "effects": [
+            {
+              "description": "Additional effects unlocked for Ship Recruitment buildings",
+              "key": "cst_effect_tech_buildings_8",
+              "icon": "vanilla3/campaign_ui/effect_bundles/construction"
+            }
+          ]
+        }
       }
     ],
     [
@@ -217,9 +546,6 @@
               "key": "wh2_dlc11_effect_force_stat_leadership_deckhand_mobs",
               "icon": "vanilla3/campaign_ui/effect_bundles/morale"
             }
-          ],
-          "related_unit_cards": [
-            "cst_boarding_crew"
           ]
         }
       },
@@ -294,7 +620,7 @@
           "short_description": "If you can keep your head while all around you are literally losing theirs…",
           "effects": [
             {
-              "description": "Upkeep: -10% for Zombie Pirate Deckhands Mob, Boarding Crew, Depth Guard and Zombie Pirate Gunnery Mob units",
+              "description": "Upkeep: -10% for Zombie Pirate Deckhands Mob, Depth Guard and Zombie Pirate Gunnery Mob units",
               "key": "wh2_dlc11_effect_tech_army_campaign_upkeep_cost_infantry",
               "icon": "vanilla3/campaign_ui/effect_bundles/military_spending"
             }
@@ -400,6 +726,150 @@
         ],
         "ui_group_colour": "AF4B7D",
         "ui_group_position": "leftright"
+      },
+      null,
+      null,
+      null,
+      null,
+      {
+        "key": "cst_tech_unique_12",
+        "tier": 11,
+        "indent": 3,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_unique_12",
+          "icon_name": "vanilla3/campaign_ui/technologies/tech_dlc07_brt_heraldry_oversea",
+          "onscreen_name": "Decadent Pirate Principality of Sartosa",
+          "short_description": "East of Estalia lies the land of Tilea, and at its southern tip I have heard there is a large island, it is called Sartosa and it is peopled by pirates.",
+          "effects": [
+            {
+              "description": "Attribute: Flanking Immune for living pirates units",
+              "key": "wh_effect_attribute_flanking_immunity_sartosa",
+              "icon": "sfo3/campaign_ui/effect_bundles/flanking_immune",
+              "related_attributes": [
+                {
+                  "key": "flanking_immune",
+                  "description": "Immune to Flanking",
+                  "bullet_text": "This unit takes no penalties when flanked.",
+                  "icon": "sfo3/battle_ui/ability_icons/flanking_immune"
+                },
+                {
+                  "key": "flanking_immune",
+                  "description": "Immune to Flanking",
+                  "bullet_text": "This unit takes no penalties when flanked.",
+                  "icon": "sfo3/battle_ui/ability_icons/flanking_immune"
+                }
+              ]
+            },
+            {
+              "description": "Attribute: Immune to Psychology for living pirates units",
+              "key": "wh_effect_attribute_immune_to_psychology_sartosa",
+              "icon": "sfo3/campaign_ui/effect_bundles/immune_to_psychology",
+              "related_attributes": [
+                {
+                  "key": "immune_to_psychology",
+                  "description": " Immune to Psychology",
+                  "bullet_text": "The unit is immune to psychological attacks (Fear & Terror).",
+                  "icon": "sfo3/campaign_ui/effect_bundles/attribute_immune_to_psychology"
+                },
+                {
+                  "key": "immune_to_psychology",
+                  "description": " Immune to Psychology",
+                  "bullet_text": "The unit is immune to psychological attacks (Fear & Terror).",
+                  "icon": "sfo3/campaign_ui/effect_bundles/attribute_immune_to_psychology"
+                }
+              ]
+            },
+            {
+              "description": "Vigour loss reduction: -20% for living pirates units",
+              "key": "cst_effect_sartosa_fatigue",
+              "icon": "vanilla3/campaign_ui/effect_bundles/vigour"
+            }
+          ],
+          "related_unit_cards": [
+            "cst_carronade",
+            "cst_pirate_merc",
+            "cst_raiders"
+          ]
+        }
+      },
+      null,
+      null,
+      {
+        "key": "cst_tech_buildings_2",
+        "tier": 14,
+        "indent": 3,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_buildings_2",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh2_dlc13_emp_imperial_architects",
+          "onscreen_name": "Plunderers' Monopoly",
+          "short_description": "No treasure remains buried for long when greedy hands never tire.",
+          "effects": [
+            {
+              "description": "Additional effects unlocked for Resource buildings",
+              "key": "cst_effect_tech_buildings_2",
+              "icon": "vanilla3/campaign_ui/effect_bundles/construction"
+            }
+          ]
+        }
+      },
+      {
+        "key": "cst_tech_buildings_5",
+        "tier": 15,
+        "indent": 3,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_buildings_5",
+          "icon_name": "vanilla3/campaign_ui/technologies/tech_wh_dlc27_tech_nor_ship_faction_sayl_traps",
+          "onscreen_name": "Sea Bastion Protocols",
+          "short_description": "Walls may crumble, but fear endures far longer than stone.",
+          "effects": [
+            {
+              "description": "Additional effects unlocked for Defence buildings",
+              "key": "cst_effect_tech_buildings_5",
+              "icon": "vanilla3/campaign_ui/effect_bundles/construction"
+            }
+          ]
+        }
+      },
+      {
+        "key": "cst_tech_buildings_7",
+        "tier": 16,
+        "indent": 3,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_buildings_7",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh3_emp_tech_darklands_starter",
+          "onscreen_name": "Hidden Anchorage Network",
+          "short_description": "A wise captain profits from ports he never officially visits.",
+          "effects": [
+            {
+              "description": "Additional effects unlocked for Cove buildings",
+              "key": "cst_effect_tech_buildings_7",
+              "icon": "vanilla3/campaign_ui/effect_bundles/construction"
+            }
+          ]
+        }
+      },
+      {
+        "key": "cst_tech_buildings_9",
+        "tier": 17,
+        "indent": 3,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_buildings_9",
+          "icon_name": "vanilla3/campaign_ui/technologies/tech_wh_dlc27_tech_nor_ship_faction_wulfrik_wind",
+          "onscreen_name": "Reinforced Hull Rites",
+          "short_description": "Iron bends, timber rots, but dark ritual preserves all.",
+          "effects": [
+            {
+              "description": "Additional effects unlocked for Ship Structure buildings",
+              "key": "cst_effect_tech_buildings_9",
+              "icon": "vanilla3/campaign_ui/effect_bundles/construction"
+            }
+          ]
+        }
       }
     ],
     [
@@ -416,7 +886,7 @@
           "short_description": "\"You pay us and we keep the darkness at bay… After all, you wouldn't want one of your loved ones to have an... 'accident', would you?\"",
           "effects": [
             {
-              "description": "Campaign line of sight: +10%",
+              "description": "Campaign line of sight: +25%",
               "key": "wh_main_effect_agent_field_line_of_sight_mod",
               "icon": "vanilla3/campaign_ui/effect_bundles/agent"
             },
@@ -487,6 +957,11 @@
           "onscreen_name": "Raise the Masses",
           "short_description": "\"Our power shall grow greater and greater with every tide…\"",
           "effects": [
+            {
+              "description": "The Dead Rise Again: +10% hit points for destroyed units restored after battle",
+              "key": "wh3_dlc29_effect_post_battle_unit_saving_hp_all",
+              "icon": "vanilla3/campaign_ui/effect_bundles/replenishment"
+            },
             {
               "description": "Growth per region: +5 after winning a battle\n\t(all provinces)",
               "key": "wh3_main_effect_factionwide_growth_from_battle_result",
@@ -582,6 +1057,11 @@
               "description": "Melee defence: +8\n\t(all characters factionwide)",
               "key": "wh_main_effect_character_stat_melee_defence",
               "icon": "vanilla3/campaign_ui/effect_bundles/defence_character"
+            },
+            {
+              "description": "Armour: +10 when in foreign territory\n\t(all characters factionwide)",
+              "key": "wh_effect_foreign_armour",
+              "icon": "vanilla3/campaign_ui/effect_bundles/armour"
             }
           ]
         },
@@ -595,6 +1075,222 @@
         ],
         "ui_group_colour": "000000",
         "ui_group_position": "topleftright"
+      },
+      null,
+      null,
+      {
+        "key": "cst_tech_unique_11",
+        "tier": 11,
+        "indent": 4,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_unique_11",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh3_main_tech_vmp_vampires_main_4",
+          "onscreen_name": "Secrets of the Deep",
+          "short_description": "The abyss whispers forbidden truths to those willing to listen. Such knowledge twists the winds of magic into a more obedient, if perilous, force.",
+          "effects": [
+            {
+              "description": "Winds of Magic power reserve: +2 per turn",
+              "key": "wh3_main_effect_winds_of_magic_technology",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+            },
+            {
+              "description": "Cooldown: -20% to Lore of the Deep spells",
+              "key": "wh3_dlc29_effect_ability_cooldown_lore_of_deep",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_cooldown_character",
+              "related_abilities": [
+                {
+                  "effect": "wh3_dlc29_effect_ability_cooldown_lore_of_deep",
+                  "bonus_value_id": "recharge_mod",
+                  "unit_ability": {
+                    "key": "wh2_dlc11_spell_deep_denizens_of_the_deep",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc11_spell_deep_denizens_of_the_deep",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_summon_unit",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Summon Unit"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Denizens of the Deep",
+                    "active_time": 3,
+                    "effect_range": 0,
+                    "mana_cost": 16,
+                    "miscast_chance": 0.25,
+                    "num_effected_friendly_units": 1,
+                    "num_uses": 2,
+                    "recharge_time": 75,
+                    "target_enemies": false,
+                    "target_friends": true,
+                    "target_ground": true,
+                    "target_self": true,
+                    "target_intercept_range": 100,
+                    "wind_up_time": 3,
+                    "ui_effects": [
+                      {
+                        "key": "wh2_dlc11_summon_rotting_prometheans",
+                        "localised_text": "Summons a unit of Rotting Prometheans",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh_main_all_direct_damage_unbinding",
+                        "localised_text": "Summoned units have specific debuffs conditions",
+                        "effect_state": "negative"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "effect": "wh3_dlc29_effect_ability_cooldown_lore_of_deep",
+                  "bonus_value_id": "recharge_mod",
+                  "unit_ability": {
+                    "key": "wh2_dlc11_spell_deep_fog_of_the_damned_upgraded",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc11_spell_deep_fog_of_the_damned",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_hexes",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_hexes",
+                      "onscreen_name": "Hex (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Fog of the Damned Upgraded",
+                    "active_time": 45,
+                    "effect_range": 40,
+                    "mana_cost": 14,
+                    "miscast_chance": 0.5,
+                    "recharge_time": 60,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": true,
+                    "target_self": false,
+                    "target_intercept_range": 200,
+                    "wind_up_time": 3,
+                    "target_if": [
+                      "Grounded"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_spell_upgraded_accuracy",
+                        "localised_text": "Greater effect on accuracy",
+                        "effect_state": "magic"
+                      },
+                      {
+                        "key": "wh_main_spell_upgraded_melee_attack",
+                        "localised_text": "Greater effect on melee attack",
+                        "effect_state": "magic"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "wh2_dlc11_spell_deep_fog_of_the_damned_upgraded",
+                        "order": 1,
+                        "target_enemies": true,
+                        "target_self": false,
+                        "target_friends": false,
+                        "duration": 45,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": -10,
+                            "stat": "stat_morale",
+                            "how": "add",
+                            "description": "-10 Leadership",
+                            "icon": "vanilla3/skins/default/icon_stat_morale"
+                          },
+                          {
+                            "value": 0,
+                            "stat": "stat_melee_attack",
+                            "how": "mult",
+                            "description": "x0 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          },
+                          {
+                            "value": 0,
+                            "stat": "stat_accuracy",
+                            "how": "mult",
+                            "description": "x0 Accuracy",
+                            "icon": "vanilla3/skins/default/icon_stat_range"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "description": "Winds of Magic cost: -20% for Lore of the Deep spells",
+              "key": "wh3_dlc29_effect_ability_wom_cost_pct_deep_spells",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
+            },
+            {
+              "description": "Miscast base chance: -10%",
+              "key": "wh_main_effect_character_stat_miscast",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
+            }
+          ]
+        }
+      },
+      null,
+      null,
+      {
+        "key": "cst_tech_buildings_3",
+        "tier": 14,
+        "indent": 4,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_buildings_3",
+          "icon_name": "vanilla3/campaign_ui/technologies/tech_dlc13_emp_wulfhart_3",
+          "onscreen_name": "Black Tide Dockyards",
+          "short_description": "Rotting wharves and cursed piers welcome ships that should never return.",
+          "effects": [
+            {
+              "description": "Additional effects unlocked for Ports buildings",
+              "key": "cst_effect_tech_buildings_3",
+              "icon": "vanilla3/campaign_ui/effect_bundles/construction"
+            }
+          ]
+        }
+      },
+      {
+        "key": "cst_tech_buildings_6",
+        "tier": 15,
+        "indent": 4,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_buildings_6",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh3_emp_tech_command_04",
+          "onscreen_name": "Necrotic Logistics",
+          "short_description": "Supplies arrive on time when neither sailors nor cargo complain.",
+          "effects": [
+            {
+              "description": "Additional effects unlocked for Infastructure buildings",
+              "key": "cst_effect_tech_buildings_6",
+              "icon": "vanilla3/campaign_ui/effect_bundles/construction"
+            }
+          ]
+        }
+      },
+      null,
+      {
+        "key": "cst_tech_buildings_10",
+        "tier": 17,
+        "indent": 4,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_buildings_10",
+          "icon_name": "vanilla3/campaign_ui/technologies/tech_wh_dlc27_tech_nor_ship_faction_wulfrik_seas",
+          "onscreen_name": "Flagship Ascendancy",
+          "short_description": "The captain's vessel is more than a ship. It is a kingdom afloat.",
+          "effects": [
+            {
+              "description": "Additional effects unlocked for Ship Captain's Cabin buildings",
+              "key": "cst_effect_tech_buildings_10",
+              "icon": "vanilla3/campaign_ui/effect_bundles/construction"
+            }
+          ]
+        }
       }
     ],
     [
@@ -614,6 +1310,11 @@
               "description": "Grants the Quartermaster follower to your faction",
               "key": "wh2_dlc11_effect_tech_cst_command_10",
               "icon": "vanilla3/campaign_ui/effect_bundles/item_ability"
+            },
+            {
+              "description": "Income from raiding: +10%",
+              "key": "wh_main_effect_force_all_campaign_raid_income",
+              "icon": "vanilla3/campaign_ui/effect_bundles/income"
             },
             {
               "description": "Income from sacking settlements: +10%",
@@ -664,9 +1365,9 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/item_ability"
             },
             {
-              "description": "Leadership: +2 when in foreign territory",
-              "key": "wh_effect_foreign_morale",
-              "icon": "vanilla3/campaign_ui/effect_bundles/morale"
+              "description": "The Dead Rise Again: +5% chance for destroyed units to be restored after battle",
+              "key": "wh3_dlc29_effect_post_battle_unit_saving_chance_all",
+              "icon": "vanilla3/campaign_ui/effect_bundles/replenishment"
             }
           ]
         },
@@ -818,20 +1519,81 @@
           "short_description": "\"No better maties than these.\"",
           "effects": [
             {
-              "description": "Attribute: Strider\n\t(all characters factionwide)",
-              "key": "wh_main_effect_attribute_enable_strider",
-              "icon": "sfo3/campaign_ui/effect_bundles/attribute_ignore_forest_penalties",
-              "related_attributes": [
+              "description": "Passive ability: \"Bolstered Command\"\n\t(all characters factionwide)",
+              "key": "wh_effect_enable_wh_passive_aura_buff_command",
+              "icon": "vanilla3/campaign_ui/effect_bundles/melee",
+              "related_abilities": [
                 {
-                  "key": "strider",
-                  "description": " Strider",
-                  "bullet_text": "Speed and combat penalties caused by terrain are ignored by this unit.",
-                  "icon": "sfo3/battle_ui/ability_icons/strider"
+                  "effect": "wh_effect_enable_wh_passive_aura_buff_command",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_passive_aura_buff_command",
+                    "icon_name": "sfo3/battle_ui/ability_icons/wh_passive_aura_buff_command",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Bolstered Command",
+                    "effect_range": 60,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is higher than broken"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/wh_passive_aura_buff_command",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 3,
+                            "stat": "stat_morale",
+                            "how": "add",
+                            "description": "+3 Leadership",
+                            "icon": "vanilla3/skins/default/icon_stat_morale"
+                          },
+                          {
+                            "value": 3,
+                            "stat": "stat_melee_attack",
+                            "how": "add",
+                            "description": "+3 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          },
+                          {
+                            "value": 3,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "+3 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": 3,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "+3 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ]
+                      }
+                    ]
+                  }
                 }
               ]
             },
             {
-              "description": "Leadership: +5 when in foreign territory\n\t(all characters factionwide)",
+              "description": "Leadership: +10 when in foreign territory\n\t(all characters factionwide)",
               "key": "wh_effect_foreign_morale",
               "icon": "vanilla3/campaign_ui/effect_bundles/morale"
             }
@@ -870,6 +1632,11 @@
           "short_description": "\"Those walls can't hold out forever!\"",
           "effects": [
             {
+              "description": "Character experience gain: +10%",
+              "key": "wh3_main_effect_character_campaign_experience_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/experience"
+            },
+            {
               "description": "Hero capacity: +2 for all Heroes",
               "key": "wh2_main_effect_agent_cap_increase_all_heroes",
               "icon": "vanilla3/campaign_ui/effect_bundles/agent"
@@ -886,6 +1653,272 @@
         ],
         "ui_group_colour": "000000",
         "ui_group_position": "leftright"
+      },
+      null,
+      {
+        "key": "cst_tech_unique_3",
+        "tier": 10,
+        "indent": 6,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_unique_3",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh2_dlc13_emp_ordnance_canisters",
+          "onscreen_name": "Blackpowder Drills",
+          "short_description": "Constant drilling and endless volleys have turned the fleet's gunners into masters of rapid reloading, even amidst the chaos of battle.",
+          "effects": [
+            {
+              "description": "Unit capacity: +1\n\tThe Black Spot (Zombie Pirate Gunnery Mob)",
+              "key": "cap_cst_deckgunners_ror",
+              "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
+            },
+            {
+              "description": "Passive ability: \"Extra Reload\" for Gun units",
+              "key": "wh3_dlc29_effect_ability_enable_extra_reload_nag_guns",
+              "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+              "related_abilities": [
+                {
+                  "effect": "wh3_dlc29_effect_ability_enable_extra_reload_nag_guns",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh3_dlc23_unit_passive_extra_reload",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc23_unit_passive_extra_reload",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Extra Reload",
+                    "active_time": 5,
+                    "effect_range": 0,
+                    "num_uses": 2,
+                    "recharge_time": 90,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "ui_effects": [
+                      {
+                        "key": "wh_ammo_add_15",
+                        "localised_text": "Replenishes 15% ammunition",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc23_unit_passive_extra_reload",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": 5,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "replenish_ammo": 0.15
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      null,
+      null,
+      {
+        "key": "cst_tech_unique_4",
+        "tier": 13,
+        "indent": 6,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_unique_4",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh_main_vmp_fuelled_by_fear",
+          "onscreen_name": "Terror from the Abyss",
+          "short_description": "Ancient horrors slumber beneath the waves. When called upon, they rise from the depths to shatter formations and spread panic among the living.",
+          "effects": [
+            {
+              "description": "Ability: \"Undeath from Above\" for Deck Dropper units",
+              "key": "wh3_main_effect_ability_cst_enable_undeath_from_above",
+              "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+              "related_abilities": [
+                {
+                  "effect": "wh3_main_effect_ability_cst_enable_undeath_from_above",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh3_dlc29_unit_abilities_undeath_from_above",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc29_unit_abilities_undeath_from_above",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_bombardment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_bombardment",
+                      "onscreen_name": "Bombardment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Undeath from Above",
+                    "active_time": 1,
+                    "effect_range": 0,
+                    "num_uses": 1,
+                    "recharge_time": 0.1,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 10,
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_bombardment_large_strike_aoe",
+                        "localised_text": "Large strike area",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh_main_all_strong_against_multiple",
+                        "localised_text": "Strong vs multiple combatants",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh_projectile_aoe_5",
+                        "localised_text": "Explosion area of effect: 5m",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "bombardment": {
+                      "bombardment_key": "wh3_dlc29_unit_abilities_undeath_from_above",
+                      "arrival_window": 0.7,
+                      "radius_spread": 3,
+                      "start_time": 0.1,
+                      "projectile_type": {
+                        "key": "wh3_dlc29_unit_abilities_undeath_from_above",
+                        "damage": 20,
+                        "ap_damage": 10,
+                        "shockwave_radius": 1.5,
+                        "effective_range": 20,
+                        "base_reload_time": 1,
+                        "can_damage_allies": true,
+                        "explosion_type": {
+                          "key": "wh3_dlc29_unit_abilities_undeath_from_above",
+                          "affects_allies": true,
+                          "detonation_damage": 20,
+                          "detonation_damage_ap": 10,
+                          "detonation_radius": 5,
+                          "contact_phase_effect": {
+                            "icon": "vanilla3/battle_ui/ability_icons/wh_dlc06_unit_contact_discouraged",
+                            "order": 1,
+                            "target_enemies": true,
+                            "target_self": false,
+                            "target_friends": true,
+                            "duration": 10,
+                            "effect_type": "negative",
+                            "onscreen_name": "Discouraged!",
+                            "is_hidden_in_ui": false,
+                            "stat_effects": [
+                              {
+                                "value": -10,
+                                "stat": "stat_morale",
+                                "how": "add",
+                                "description": "-10 Leadership",
+                                "icon": "vanilla3/skins/default/icon_stat_morale"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "description": "Unit capacity: +1\n\tSalt Lord Scuttlers (Deck Droppers)",
+              "key": "cap_cst_droppers_ror",
+              "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
+            },
+            {
+              "description": "Missile resistance: 40% for Death Shriek Terrorgheist",
+              "key": "cst_effect_terrorgheist_res_missile",
+              "icon": "sfo3/campaign_ui/effect_bundles/resistance_missile"
+            },
+            {
+              "description": "Cooldown: -25% to \"Terrorgheist Shriek\"",
+              "key": "vmp_active_terrorgheist_shriek_recharge",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_character",
+              "related_abilities": [
+                {
+                  "effect": "vmp_active_terrorgheist_shriek_recharge",
+                  "bonus_value_id": "recharge_mod",
+                  "unit_ability": {
+                    "key": "vmp_active_terrorgheist_shriek",
+                    "icon_name": "sfo3/battle_ui/ability_icons/vmp_active_terrorgheist_shriek",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_hexes",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_hexes",
+                      "onscreen_name": "Hex (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Terrorgheist Shriek",
+                    "active_time": 30,
+                    "effect_range": 30,
+                    "recharge_time": 120,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage",
+                        "localised_text": "Causes damage to combatants",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh_damaged_entities_5",
+                        "localised_text": "Affect up to 5 entities",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/vmp_active_terrorgheist_shriek",
+                        "order": 1,
+                        "target_enemies": true,
+                        "target_self": false,
+                        "target_friends": false,
+                        "duration": 30,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 5,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 5,
+                        "stat_effects": [
+                          {
+                            "value": 0.5,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.5 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": -15,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "-15 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "related_unit_cards": [
+            "vmp_zombie_dragon"
+          ]
+        }
       }
     ],
     [
@@ -908,6 +1941,7 @@
             }
           ],
           "related_unit_cards": [
+            "cst_deck_cleaners",
             "cst_carronade"
           ]
         },
@@ -939,6 +1973,7 @@
             }
           ],
           "related_unit_cards": [
+            "cst_deck_cleaners",
             "cst_carronade"
           ]
         },
@@ -975,7 +2010,8 @@
             }
           ],
           "related_unit_cards": [
-            "cst_carronade"
+            "cst_carronade",
+            "cst_deck_cleaners"
           ]
         },
         "ui_group": "cst_2",
@@ -1100,14 +2136,27 @@
           "short_description": "Skill isn't just a matter of good training. Experience counts just as much upon the seas.",
           "effects": [
             {
+              "description": "Vigour loss reduction: -10%\n\t(all characters factionwide)",
+              "key": "wh_main_effect_force_stat_vigour_loss_reduction",
+              "icon": "vanilla3/campaign_ui/effect_bundles/vigour"
+            },
+            {
               "description": "Speed: +10%\n\t(all characters factionwide)",
               "key": "wh_main_effect_character_stat_speed",
               "icon": "vanilla3/campaign_ui/effect_bundles/battle_movement_character"
             },
             {
-              "description": "Missile resistance: 10%\n\t(all characters factionwide)",
-              "key": "wh_main_effect_character_stat_missile_resistance",
-              "icon": "sfo3/campaign_ui/effect_bundles/resistance_missile"
+              "description": "Attribute: Strider\n\t(all characters factionwide)",
+              "key": "wh_main_effect_attribute_enable_strider",
+              "icon": "sfo3/campaign_ui/effect_bundles/attribute_ignore_forest_penalties",
+              "related_attributes": [
+                {
+                  "key": "strider",
+                  "description": " Strider",
+                  "bullet_text": "Speed and combat penalties caused by terrain are ignored by this unit.",
+                  "icon": "sfo3/battle_ui/ability_icons/strider"
+                }
+              ]
             }
           ]
         },
@@ -1121,6 +2170,213 @@
         ],
         "ui_group_colour": "000000",
         "ui_group_position": "leftright"
+      },
+      null,
+      null,
+      {
+        "key": "cst_tech_unique_5",
+        "tier": 11,
+        "indent": 7,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_unique_5",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh3_main_tech_vmp_necromancers_misc_11",
+          "onscreen_name": "Boarding Specialists",
+          "short_description": "Years of brutal boarding actions have taught the fleet's gun crews how to fight in cramped decks and smoke-filled corridors without losing momentum.",
+          "effects": [
+            {
+              "description": "Passive ability: \"Dig In!\" for Zombie Pirate Gunnery Mob units",
+              "key": "wh3_dlc29_effect_ability_enable_dig_in_gunnery_mob",
+              "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+              "related_abilities": [
+                {
+                  "effect": "wh3_dlc29_effect_ability_enable_dig_in_gunnery_mob",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh3_dlc23_unit_passive_dig_in",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc23_unit_passive_dig_in",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Dig in!",
+                    "effect_range": 0,
+                    "recharge_time": 25,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": true,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Not moving"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "wh3_dlc23_unit_passive_dig_in_i",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": 25,
+                        "effect_type": "neutral",
+                        "onscreen_name": "Digging...",
+                        "is_hidden_in_ui": false
+                      },
+                      {
+                        "icon": "wh3_dlc23_unit_passive_dig_in_ii",
+                        "order": 2,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "onscreen_name": "Entrenched!",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 1.4,
+                            "stat": "scalar_missile_range",
+                            "how": "mult",
+                            "description": "x1.4 Range",
+                            "icon": "vanilla3/skins/default/icon_stat_range"
+                          },
+                          {
+                            "value": 15,
+                            "stat": "stat_resistance_missile",
+                            "how": "add",
+                            "description": "+15 Missile Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_missile"
+                          }
+                        ],
+                        "attributes": [
+                          {
+                            "key": "charge_defense",
+                            "description": " Expert Charge Defence",
+                            "bullet_text": "When bracing, this unit negates the charge bonus of any attacker.",
+                            "icon": "sfo3/battle_ui/ability_icons/charge_defense"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "description": "Enables Suppressive Fire for Deck Gunner units",
+              "key": "wh3_dlc29_effect_contact_phase_suppressed_cst_deck_gunners",
+              "icon": "vanilla3/campaign_ui/effect_bundles/modifier_icon_suppressive_fire",
+              "related_phases": [
+                {
+                  "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc12_unit_contact_suppressive_fire",
+                  "order": 0,
+                  "target_enemies": true,
+                  "target_self": false,
+                  "target_friends": false,
+                  "duration": 10,
+                  "effect_type": "negative",
+                  "onscreen_name": "Suppressed!",
+                  "is_hidden_in_ui": false,
+                  "stat_effects": [
+                    {
+                      "value": 0.6,
+                      "stat": "scalar_speed",
+                      "how": "mult",
+                      "description": "x0.6 Speed",
+                      "icon": "vanilla3/skins/default/icon_stat_speed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "related_unit_cards": [
+            "cst_boarding_crew",
+            "cst_deck_cleaners"
+          ]
+        }
+      },
+      {
+        "key": "cst_tech_unique_6",
+        "tier": 12,
+        "indent": 7,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_unique_6",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh_main_vmp_enshrine_ancient_lords",
+          "onscreen_name": "Ambush Predators",
+          "short_description": "Bloated corpses drift silently beneath the surface before exploding into violence. Their grotesque bulk moves with unsettling speed when prey draws near.",
+          "effects": [
+            {
+              "description": "Passive ability: \"Lesser Noxious Disintegration\" for Animated Hulk units",
+              "key": "wh3_dlc29_effect_lesser_noxious_disintegration_monstrous_infantry",
+              "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+              "related_abilities": [
+                {
+                  "effect": "wh3_dlc29_effect_lesser_noxious_disintegration_monstrous_infantry",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh3_dlc29_unit_passive_lesser_noxious_disintegration",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc11_unit_passive_noxious_unstable_mark_ii",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_explosion",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_explosion",
+                      "onscreen_name": "Explosion"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Lesser Noxious Disintegration",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "ui_effects": [
+                      {
+                        "key": "wh3_dlc24_explode_on_entity_death",
+                        "localised_text": "Entities explode on death",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "vortex": {
+                      "vortex_key": "wh3_dlc29_unit_passive_lesser_noxious_disintegration",
+                      "duration": 1,
+                      "damage": 0,
+                      "damage_ap": 25,
+                      "goal_radius": 8,
+                      "movement_speed": 0,
+                      "delay": 0,
+                      "affects_allies": true,
+                      "is_magical": true
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "description": "Attribute: Stalk for Bloated Corpses",
+              "key": "wh3_dlc29_effect_attribute_enable_stalk_bloated_corpses",
+              "icon": "sfo3/campaign_ui/effect_bundles/attribute_stalk",
+              "related_attributes": [
+                {
+                  "key": "stalk",
+                  "description": " Stalk",
+                  "bullet_text": "This unit can move hidden in any terrain.",
+                  "icon": "sfo3/campaign_ui/effect_bundles/attribute_stalk"
+                }
+              ]
+            },
+            {
+              "description": "Speed: +20% for Animated Hulk and Bloated Corpse units",
+              "key": "cst_effect_animated_hulks_bloated_corpse_speed",
+              "icon": "vanilla3/campaign_ui/effect_bundles/battle_movement"
+            }
+          ]
+        }
       }
     ],
     [
@@ -1145,6 +2401,9 @@
               "key": "wh2_dlc11_effect_force_stat_missile_damage_cst_infantry",
               "icon": "vanilla3/campaign_ui/effect_bundles/ranged_damage"
             }
+          ],
+          "related_unit_cards": [
+            "cst_boarding_crew"
           ]
         }
       },
@@ -1166,6 +2425,7 @@
             }
           ],
           "related_unit_cards": [
+            "cst_deck_cleaners",
             "cst_carronade"
           ]
         },
@@ -1195,6 +2455,9 @@
               "key": "wh2_dlc11_effect_force_stat_ap_damage_cst_ranged",
               "icon": "vanilla3/campaign_ui/effect_bundles/armour_piercing_ranged"
             }
+          ],
+          "related_unit_cards": [
+            "cst_boarding_crew"
           ]
         },
         "ui_group": "cst_2",
@@ -1223,6 +2486,9 @@
               "key": "wh2_dlc11_effect_force_stat_range_cst_infantry",
               "icon": "vanilla3/campaign_ui/effect_bundles/accuracy"
             }
+          ],
+          "related_unit_cards": [
+            "cst_boarding_crew"
           ]
         },
         "ui_group": "cst_2",
@@ -1252,7 +2518,7 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/technology"
             },
             {
-              "description": "Casualty replenishment rate: +5% for Zombie Pirate Deckhands Mob, Boarding Crew and Zombie Pirate Gunnery Mob units",
+              "description": "Casualty replenishment rate: +5% for Zombie Pirate Deckhands Mob and Zombie Pirate Gunnery Mob units",
               "key": "wh2_dlc11_effect_unit_all_zombie_infantry_campaign_replenishment_rate",
               "icon": "vanilla3/campaign_ui/effect_bundles/replenishment"
             },
@@ -1368,14 +2634,9 @@
           "short_description": "\"Aye! These here are no fools!\"",
           "effects": [
             {
-              "description": "Weapon strength: +15%\n\t(all characters factionwide)",
-              "key": "wh_main_effect_character_stat_weapon_strength",
-              "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
-            },
-            {
-              "description": "Reload time reduction: +15%\n\t(all characters factionwide)",
-              "key": "wh_main_effect_character_stat_reload_time_reduction",
-              "icon": "vanilla3/campaign_ui/effect_bundles/icon_stat_reload_time_character"
+              "description": "Melee and missile weapon damage: +20%\n\t(all characters factionwide)",
+              "key": "wh_effect_all_damage_all",
+              "icon": "sfo3/campaign_ui/effect_bundles/icon_damage_all"
             }
           ]
         },
@@ -1389,6 +2650,69 @@
         ],
         "ui_group_colour": "000000",
         "ui_group_position": "leftright"
+      },
+      null,
+      null,
+      {
+        "key": "cst_tech_unique_7",
+        "tier": 11,
+        "indent": 8,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_unique_7",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh_main_vmp_bond_of_bones",
+          "onscreen_name": "Relentless Tide",
+          "short_description": "A wall of drowned flesh trudges forward with unwavering determination. Such creatures know neither fear nor confusion, only the command to advance.",
+          "effects": [
+            {
+              "description": "Attribute: Immune to Flanking for Melee Zombie Infantry units",
+              "key": "wh3_dlc29_effect_attribute_enable_immune_to_flanking_zombie_melee_infantry",
+              "icon": "sfo3/campaign_ui/effect_bundles/flanking_immune",
+              "related_attributes": [
+                {
+                  "key": "flanking_immune",
+                  "description": "Immune to Flanking",
+                  "bullet_text": "This unit takes no penalties when flanked.",
+                  "icon": "sfo3/battle_ui/ability_icons/flanking_immune"
+                }
+              ]
+            },
+            {
+              "description": "Unit mass: +100% for Melee Zombie Infantry units",
+              "key": "wh3_dlc29_effect_stat_mass_nag_melee_zombies",
+              "icon": "vanilla3/campaign_ui/effect_bundles/mass"
+            }
+          ]
+        }
+      },
+      {
+        "key": "cst_tech_unique_8",
+        "tier": 12,
+        "indent": 8,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_unique_8",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh_main_vmp_nightmarish_reaping",
+          "onscreen_name": "Spectral Reinforcement",
+          "short_description": "Necromantic energy coalesces into shimmering barriers around the fleet's nightmarish creations, shielding them from harm as they advance.",
+          "effects": [
+            {
+              "description": "Barrier: +1000 for Mourngul units",
+              "key": "wh3_dlc29_effect_barrier_cost_nag_monstrous_infantry",
+              "icon": "vanilla3/campaign_ui/effect_bundles/barrier"
+            },
+            {
+              "description": "Barrier hit points: +1000 for Ethereal units",
+              "key": "wh3_dlc29_effect_barrier_strength_ethereal",
+              "icon": "vanilla3/campaign_ui/effect_bundles/barrier"
+            }
+          ],
+          "related_unit_cards": [
+            "wh2_dlc09_tmb_cav_hexwraiths",
+            "tmb_cairn_wraiths",
+            "vmp_spectre_wood"
+          ]
+        }
       }
     ],
     [
@@ -1409,6 +2733,9 @@
               "key": "wh2_dlc11_effect_tech_stat_missile_damage",
               "icon": "vanilla3/campaign_ui/effect_bundles/ranged_damage"
             }
+          ],
+          "related_unit_cards": [
+            "cst_boarding_crew"
           ]
         },
         "ui_group": "cst_2",
@@ -1437,6 +2764,9 @@
               "key": "wh2_dlc11_effect_force_stat_ammunition_cst_ranged_infantry",
               "icon": "vanilla3/campaign_ui/effect_bundles/ammo"
             }
+          ],
+          "related_unit_cards": [
+            "cst_boarding_crew"
           ]
         },
         "ui_group": "cst_2",
@@ -1504,9 +2834,6 @@
               "key": "wh2_dlc11_effect_force_stat_weapon_strength_deckhands_depthguards",
               "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage"
             }
-          ],
-          "related_unit_cards": [
-            "cst_boarding_crew"
           ]
         },
         "ui_group": "cst_3",
@@ -1535,6 +2862,9 @@
               "key": "wh2_dlc11_effect_force_stat_missile_resistance_fell_bats_animated_hulks_mournguls_deck_droppers",
               "icon": "sfo3/campaign_ui/effect_bundles/resistance_missile"
             }
+          ],
+          "related_unit_cards": [
+            "vmp_zombie_dragon"
           ]
         },
         "ui_group": "cst_3",
@@ -1592,7 +2922,12 @@
           "short_description": "The Great Ocean is a cruel mistress. Best learn quickly or drown beneath the waves.",
           "effects": [
             {
-              "description": "Enemy Hero action success chance: -10%",
+              "description": "Hero actions have a 50% chance to grant an Ancillary",
+              "key": "wh3_main_post_action_ancillary_generation",
+              "icon": "vanilla3/campaign_ui/effect_bundles/item_ability"
+            },
+            {
+              "description": "Enemy Hero action success chance: -25%",
               "key": "wh_main_effect_agent_action_success_chance_enemy",
               "icon": "vanilla3/campaign_ui/effect_bundles/agent"
             }
@@ -1608,6 +2943,183 @@
         ],
         "ui_group_colour": "000000",
         "ui_group_position": "leftright"
+      },
+      null,
+      {
+        "key": "cst_tech_unique_9",
+        "tier": 10,
+        "indent": 9,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_unique_9",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh_main_emp_firing_drills",
+          "onscreen_name": "Necrofex Bombardment Doctrine",
+          "short_description": "The towering Necrofexes have been refitted with experimental ammunition and devastating impact mechanisms capable of crippling even the largest foes.",
+          "effects": [
+            {
+              "description": "Enables \"Dazed\" contact effect (reduced Speed and Melee Defence) for Mortar and Queen Bess units",
+              "key": "wh3_dlc29_effect_contact_effect_nag_mortar_queen_bess_dazed",
+              "icon": "vanilla3/campaign_ui/effect_bundles/modifier_icon_dazed",
+              "related_phases": [
+                {
+                  "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc17_unit_contact_dazed",
+                  "order": 0,
+                  "target_enemies": true,
+                  "target_self": false,
+                  "target_friends": false,
+                  "duration": 10,
+                  "effect_type": "negative",
+                  "onscreen_name": "Dazed!",
+                  "is_hidden_in_ui": false,
+                  "stat_effects": [
+                    {
+                      "value": 0.75,
+                      "stat": "scalar_speed",
+                      "how": "mult",
+                      "description": "x0.75 Speed",
+                      "icon": "vanilla3/skins/default/icon_stat_speed"
+                    },
+                    {
+                      "value": -10,
+                      "stat": "stat_melee_defence",
+                      "how": "add",
+                      "description": "-10 Melee Defence",
+                      "icon": "vanilla3/skins/default/icon_stat_defence"
+                    }
+                  ]
+                },
+                {
+                  "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc17_unit_contact_dazed",
+                  "order": 0,
+                  "target_enemies": true,
+                  "target_self": false,
+                  "target_friends": false,
+                  "duration": 10,
+                  "effect_type": "negative",
+                  "onscreen_name": "Dazed!",
+                  "is_hidden_in_ui": false,
+                  "stat_effects": [
+                    {
+                      "value": 0.75,
+                      "stat": "scalar_speed",
+                      "how": "mult",
+                      "description": "x0.75 Speed",
+                      "icon": "vanilla3/skins/default/icon_stat_speed"
+                    },
+                    {
+                      "value": -10,
+                      "stat": "stat_melee_defence",
+                      "how": "add",
+                      "description": "-10 Melee Defence",
+                      "icon": "vanilla3/skins/default/icon_stat_defence"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": "Enables magical attacks for Carronade and Necrofex Colossus units(Rank 7 and above)",
+              "key": "wh3_dlc29_effect_force_stat_magic_attacks_nag_carronade_necrofex_rank7",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magical_attacks_force"
+            },
+            {
+              "description": "\"Grapeshot\" ammunition switch for Carronade units",
+              "key": "wh3_dlc29_effect_nag_carronades_upgrade_grape_shot",
+              "icon": "vanilla3/campaign_ui/effect_bundles/ammo_switch"
+            },
+            {
+              "description": "Enables Monstrous Impact attacks (reduced speed and charge) for Necrofex Colossus units",
+              "key": "cst_effect_enable_contact_effect_monstrous_impact_necrofex_colossus",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_character",
+              "related_phases": [
+                {
+                  "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc11_unit_contact_monstrous_impact",
+                  "order": 0,
+                  "target_enemies": true,
+                  "target_self": false,
+                  "target_friends": false,
+                  "duration": 10,
+                  "effect_type": "negative",
+                  "onscreen_name": "Monstrous Impact",
+                  "is_hidden_in_ui": false,
+                  "stat_effects": [
+                    {
+                      "value": 0.25,
+                      "stat": "scalar_charge_speed",
+                      "how": "mult",
+                      "description": "x0.25 Charge Speed",
+                      "icon": "vanilla3/skins/default/icon_stat_speed"
+                    },
+                    {
+                      "value": 0.25,
+                      "stat": "scalar_speed",
+                      "how": "mult",
+                      "description": "x0.25 Speed",
+                      "icon": "vanilla3/skins/default/icon_stat_speed"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      null,
+      null,
+      {
+        "key": "cst_tech_unique_10",
+        "tier": 13,
+        "indent": 9,
+        "research_points_required": 100,
+        "technology": {
+          "key": "cst_tech_unique_10",
+          "icon_name": "vanilla3/campaign_ui/technologies/wh_main_vmp_descipher_nehekhara_manuscripts",
+          "onscreen_name": "Leviathans Awakened",
+          "short_description": "The deepest vaults of the fleet conceal arcane modifications designed to turn colossal sea monsters into living bulwarks against enemy fire.",
+          "effects": [
+            {
+              "description": "Attribute: 360 Missile Block for Rotting Leviathan units",
+              "key": "wh3_dlc29_effect_attribute_enable_360_missile_block_rotting_leviathan",
+              "icon": "vanilla3/campaign_ui/effect_bundles/block_character",
+              "related_attributes": [
+                {
+                  "key": "can_block_missiles_360",
+                  "description": " 360 Missile Block",
+                  "bullet_text": "This unit can block projectiles regardless of its facing.",
+                  "icon": "sfo3/battle_ui/ability_icons/can_block_missiles_360"
+                }
+              ]
+            },
+            {
+              "description": "Attribute: Ballistic Plating for Rotting Leviathan units",
+              "key": "wh3_dlc29_attribute_enable_ballistic_plating_rotting_leviathan",
+              "icon": "sfo3/campaign_ui/effect_bundles/attribute_ballistic_plating",
+              "related_attributes": [
+                {
+                  "key": "ballistic_plating",
+                  "description": "Ballistic Plating",
+                  "bullet_text": "Clad in heavy plates designed specifically to protect against projectiles, this unit is capable of deflecting even direct cannon fire!",
+                  "icon": "sfo3/campaign_ui/effect_bundles/attribute_ballistic_plating"
+                }
+              ]
+            },
+            {
+              "description": "Missile block chance: +20% for Rotting Leviathan units",
+              "key": "wh3_dlc29_effect_force_stat_missile_block_rotting_leviathan",
+              "icon": "vanilla3/campaign_ui/effect_bundles/block_character"
+            },
+            {
+              "description": "Speed: +40% for Rotting Prometheans units",
+              "key": "cst_effect_rotting_prometheans_speed",
+              "icon": "vanilla3/campaign_ui/effect_bundles/battle_movement"
+            },
+            {
+              "description": "Mass: +50% for Rotting Prometheans and Leviathan units",
+              "key": "cst_effect_crabs_mass",
+              "icon": "vanilla3/campaign_ui/effect_bundles/mass"
+            }
+          ]
+        }
       }
     ],
     [
@@ -1701,6 +3213,9 @@
                 "key": "wh2_dlc11_effect_force_stat_ap_damage_cst_ranged",
                 "icon": "vanilla3/campaign_ui/effect_bundles/armour_piercing_ranged"
               }
+            ],
+            "related_unit_cards": [
+              "cst_boarding_crew"
             ]
           }
         ],
@@ -1749,6 +3264,9 @@
                 "key": "wh2_dlc11_effect_force_stat_range_cst_infantry",
                 "icon": "vanilla3/campaign_ui/effect_bundles/accuracy"
               }
+            ],
+            "related_unit_cards": [
+              "cst_boarding_crew"
             ]
           }
         ],
@@ -1853,7 +3371,7 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/item_ability"
             },
             {
-              "description": "Winds of Magic power reserve capacity: +5",
+              "description": "Winds of Magic power reserve capacity: +10",
               "key": "wh3_main_effect_winds_of_magic_pool_cap",
               "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
             }
@@ -1999,9 +3517,14 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/military"
             },
             {
-              "description": "Magic item drop chance from battle: +25%",
-              "key": "wh_main_effect_character_mod_ancillary_drop",
-              "icon": "vanilla3/campaign_ui/effect_bundles/item_ability"
+              "description": "Vigour loss reduction: -25% while reinforcing or being reinforced",
+              "key": "wh3_dlc29_effect_force_stat_vigour_loss_reduction_while_reinforcing",
+              "icon": "vanilla3/campaign_ui/effect_bundles/vigour"
+            },
+            {
+              "description": "Leadership: +5 while reinforcing or being reinforced",
+              "key": "wh3_dlc29_effect_morale_while_reinforcing",
+              "icon": "vanilla3/campaign_ui/effect_bundles/morale"
             }
           ]
         },

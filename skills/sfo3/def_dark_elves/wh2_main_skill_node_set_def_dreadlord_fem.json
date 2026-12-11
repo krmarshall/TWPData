@@ -1079,11 +1079,6 @@
                         "effect_state": "positive"
                       },
                       {
-                        "key": "wh_projectile_number_8",
-                        "localised_text": "Projectiles: 8",
-                        "effect_state": "positive"
-                      },
-                      {
                         "key": "wh_projectile_aoe_10",
                         "localised_text": "Explosion area of effect: 10m",
                         "effect_state": "positive"
@@ -3844,8 +3839,8 @@
                   "effect_type": "negative",
                   "onscreen_name": "Disembowelled!",
                   "is_hidden_in_ui": false,
-                  "damage_amount": 44,
-                  "hp_change_frequency": 2,
+                  "damage_amount": 30,
+                  "hp_change_frequency": 1,
                   "max_damaged_entities": 1
                 }
               ]
@@ -5288,14 +5283,90 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/military"
             },
             {
-              "description": "Campaign line of sight: +25%",
-              "key": "wh_main_effect_agent_field_line_of_sight_mod",
-              "icon": "vanilla3/campaign_ui/effect_bundles/agent"
-            },
-            {
               "description": "Weapon strength: +10% when fighting against High Elves\n\t(own armies in region)",
               "key": "wh2_dlc10_effect_force_stat_weapon_strength_vs_high_elves",
               "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage"
+            },
+            {
+              "description": "Ability: \"Commanding Presence\"",
+              "key": "wh_effect_enable_wh3_dlc29_lord_active_commanding_presence",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_character",
+              "related_abilities": [
+                {
+                  "effect": "wh_effect_enable_wh3_dlc29_lord_active_commanding_presence",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh3_dlc29_lord_active_commanding_presence",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc29_lord_active_commanding_presence",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Commanding Presence",
+                    "active_time": 30,
+                    "effect_range": 60,
+                    "recharge_time": 90,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_lord_active_commanding_presence",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": true,
+                        "duration": 30,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 6,
+                            "stat": "stat_morale",
+                            "how": "add",
+                            "description": "+6 Leadership",
+                            "icon": "vanilla3/skins/default/icon_stat_morale"
+                          },
+                          {
+                            "value": 6,
+                            "stat": "stat_melee_attack",
+                            "how": "add",
+                            "description": "+6 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          },
+                          {
+                            "value": 6,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "+6 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": 6,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "+6 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ],
+                        "attributes": [
+                          {
+                            "key": "immune_to_psychology",
+                            "description": " Immune to Psychology",
+                            "bullet_text": "The unit is immune to psychological attacks (Fear & Terror).",
+                            "icon": "sfo3/campaign_ui/effect_bundles/attribute_immune_to_psychology"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
             },
             {
               "description": "Income from post-battle loot: +10% against High Elves",

@@ -831,11 +831,6 @@
                         "effect_state": "positive"
                       },
                       {
-                        "key": "wh_projectile_number_8",
-                        "localised_text": "Projectiles: 8",
-                        "effect_state": "positive"
-                      },
-                      {
                         "key": "wh_projectile_aoe_12",
                         "localised_text": "Explosion area of effect: 12m",
                         "effect_state": "positive"
@@ -1587,11 +1582,6 @@
                           "effect_state": "positive"
                         },
                         {
-                          "key": "wh_projectile_number_40",
-                          "localised_text": "Projectiles: 40",
-                          "effect_state": "positive"
-                        },
-                        {
                           "key": "wh_projectile_aoe_3",
                           "localised_text": "Explosion area of effect: 3m",
                           "effect_state": "positive"
@@ -1674,11 +1664,6 @@
                         {
                           "key": "wh_main_all_strong_against_units",
                           "localised_text": "Strong vs multiple units",
-                          "effect_state": "positive"
-                        },
-                        {
-                          "key": "wh_projectile_number_40",
-                          "localised_text": "Projectiles: 40",
                           "effect_state": "positive"
                         },
                         {
@@ -1883,7 +1868,7 @@
                       "onscreen_name": "Plague of Rust",
                       "active_time": 60,
                       "effect_range": 0,
-                      "mana_cost": 6,
+                      "mana_cost": 5,
                       "miscast_chance": 0.25,
                       "num_effected_enemy_units": 1,
                       "recharge_time": 60,
@@ -1955,7 +1940,7 @@
                       "onscreen_name": "Plague of Rust",
                       "active_time": 60,
                       "effect_range": 0,
-                      "mana_cost": 6,
+                      "mana_cost": 5,
                       "miscast_chance": 0.25,
                       "num_effected_enemy_units": 1,
                       "recharge_time": 60,
@@ -2812,6 +2797,7 @@
                       "effect_range": 0,
                       "mana_cost": 18,
                       "miscast_chance": 0.25,
+                      "num_effected_enemy_units": 1,
                       "recharge_time": 100,
                       "target_enemies": true,
                       "target_friends": false,
@@ -2971,6 +2957,7 @@
                       "effect_range": 0,
                       "mana_cost": 18,
                       "miscast_chance": 0.25,
+                      "num_effected_enemy_units": 1,
                       "recharge_time": 100,
                       "target_enemies": true,
                       "target_friends": false,
@@ -4821,7 +4808,7 @@
                     "onscreen_name": "Plague of Rust",
                     "active_time": 60,
                     "effect_range": 0,
-                    "mana_cost": 6,
+                    "mana_cost": 5,
                     "miscast_chance": 0.25,
                     "num_effected_enemy_units": 1,
                     "recharge_time": 60,
@@ -4902,11 +4889,6 @@
                       {
                         "key": "wh_main_all_strong_against_units",
                         "localised_text": "Strong vs multiple units",
-                        "effect_state": "positive"
-                      },
-                      {
-                        "key": "wh_projectile_number_40",
-                        "localised_text": "Projectiles: 40",
                         "effect_state": "positive"
                       },
                       {
@@ -5565,14 +5547,90 @@
         {
           "effects": [
             {
-              "description": "Hero action cost: -10%\n\t(own characters in province)",
-              "key": "wh_main_effect_agent_action_cost_mod",
-              "icon": "vanilla3/campaign_ui/effect_bundles/treasury"
-            },
-            {
               "description": "Leadership: +2 per rank achieved\n\t(Lord's army)",
               "key": "wh_chevron_morale",
               "icon": "vanilla3/campaign_ui/effect_bundles/morale"
+            },
+            {
+              "description": "Ability: \"Commanding Presence\"",
+              "key": "wh_effect_enable_wh3_dlc29_lord_active_commanding_presence",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_character",
+              "related_abilities": [
+                {
+                  "effect": "wh_effect_enable_wh3_dlc29_lord_active_commanding_presence",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh3_dlc29_lord_active_commanding_presence",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc29_lord_active_commanding_presence",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Commanding Presence",
+                    "active_time": 30,
+                    "effect_range": 60,
+                    "recharge_time": 90,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_lord_active_commanding_presence",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": true,
+                        "duration": 30,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 6,
+                            "stat": "stat_morale",
+                            "how": "add",
+                            "description": "+6 Leadership",
+                            "icon": "vanilla3/skins/default/icon_stat_morale"
+                          },
+                          {
+                            "value": 6,
+                            "stat": "stat_melee_attack",
+                            "how": "add",
+                            "description": "+6 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          },
+                          {
+                            "value": 6,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "+6 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": 6,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "+6 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ],
+                        "attributes": [
+                          {
+                            "key": "immune_to_psychology",
+                            "description": " Immune to Psychology",
+                            "bullet_text": "The unit is immune to psychological attacks (Fear & Terror).",
+                            "icon": "sfo3/campaign_ui/effect_bundles/attribute_immune_to_psychology"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
             }
           ]
         }

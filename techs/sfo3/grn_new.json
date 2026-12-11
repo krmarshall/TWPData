@@ -120,6 +120,9 @@
               "key": "wh_main_effect_force_stat_reload_time_reduction_artillery",
               "icon": "vanilla3/campaign_ui/effect_bundles/icon_stat_reload_time_force"
             }
+          ],
+          "related_unit_cards": [
+            "ogr_ironblaster_ror"
           ]
         },
         "required_tech_node_keys": [
@@ -184,7 +187,7 @@
             }
           ],
           "required_buildings": [
-            "Orcy Forts"
+            "Orcy Shacks"
           ]
         }
       },
@@ -285,7 +288,7 @@
             }
           ],
           "required_buildings": [
-            "Gobbo Metropolis"
+            "Gobbo Town"
           ]
         }
       },
@@ -349,7 +352,7 @@
             }
           ],
           "required_buildings": [
-            "Shrine to Gork and Mork"
+            "Savage Altar"
           ]
         }
       },
@@ -551,6 +554,9 @@
               "key": "wh3_dlc26_effect_force_stat_ward_save_wyvern_hydra_colossal_squig",
               "icon": "sfo3/campaign_ui/effect_bundles/resistance_ward_save"
             }
+          ],
+          "related_unit_cards": [
+            "grn_giant_squig"
           ]
         },
         "required_tech_node_keys": [
@@ -807,6 +813,11 @@
                   "icon": "sfo3/campaign_ui/effect_bundles/attribute_guerrilla_deploy"
                 }
               ]
+            },
+            {
+              "description": "",
+              "key": "grn_speed_goblins",
+              "icon": "vanilla3/campaign_ui/effect_bundles/battle_movement"
             }
           ],
           "related_unit_cards": [
@@ -1425,14 +1436,36 @@
           "short_description": "\"If we send some of da big 'uns, I'm sure dey can 'convince' some of da other tribes' ladz to join us…\"",
           "effects": [
             {
+              "description": "Enables discouraging attacks for Big 'Uns units, reducing enemy leadership",
+              "key": "wh3_dlc26_contact_phase_discouraged_grn_big_uns",
+              "icon": "vanilla3/campaign_ui/effect_bundles/discouraged",
+              "related_phases": [
+                {
+                  "icon": "vanilla3/battle_ui/ability_icons/wh_dlc06_unit_contact_discouraged",
+                  "order": 0,
+                  "target_enemies": true,
+                  "target_self": false,
+                  "target_friends": false,
+                  "duration": 10,
+                  "effect_type": "negative",
+                  "onscreen_name": "Discouraged!",
+                  "is_hidden_in_ui": false,
+                  "stat_effects": [
+                    {
+                      "value": -10,
+                      "stat": "stat_morale",
+                      "how": "add",
+                      "description": "-10 Leadership",
+                      "icon": "vanilla3/skins/default/icon_stat_morale"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "description": "Recruit rank: +2 for Big 'Uns units",
               "key": "wh3_dlc26_effect_unit_xp_levels_grn_big_uns",
               "icon": "vanilla3/campaign_ui/effect_bundles/experience"
-            },
-            {
-              "description": "Weapon strength: +10% for Orc Big 'Uns and Savage Orc Big 'Uns units",
-              "key": "wh3_dlc26_effect_force_stat_weapon_strength_bug_uns",
-              "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage"
             }
           ],
           "related_unit_cards": [
@@ -1465,7 +1498,7 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/agent"
             },
             {
-              "description": "Income from raiding: +30%",
+              "description": "Income from raiding: +40%",
               "key": "wh_main_effect_force_all_campaign_raid_income",
               "icon": "vanilla3/campaign_ui/effect_bundles/income"
             },
@@ -1602,7 +1635,7 @@
             }
           ],
           "required_buildings": [
-            "Uber Mega Tow'err"
+            "Gut Tow'err"
           ]
         }
       }
@@ -1950,6 +1983,67 @@
           "short_description": "Each rock that smashes the ground whether from the arm of a rogue idol or the sling of a rock lobber sends out a devastating shockwave that shakes the earth itself.",
           "effects": [
             {
+              "description": "Enables \"Dazed\" contact effect (reduced Speed and Melee Defence) for Rogue Idol and Goblin Rock Lobber units",
+              "key": "wh3_dlc26_effect_contact_phase_dazed_grn_rogue_idol",
+              "icon": "vanilla3/campaign_ui/effect_bundles/modifier_icon_dazed",
+              "related_phases": [
+                {
+                  "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc17_unit_contact_dazed",
+                  "order": 0,
+                  "target_enemies": true,
+                  "target_self": false,
+                  "target_friends": false,
+                  "duration": 10,
+                  "effect_type": "negative",
+                  "onscreen_name": "Dazed!",
+                  "is_hidden_in_ui": false,
+                  "stat_effects": [
+                    {
+                      "value": 0.75,
+                      "stat": "scalar_speed",
+                      "how": "mult",
+                      "description": "x0.75 Speed",
+                      "icon": "vanilla3/skins/default/icon_stat_speed"
+                    },
+                    {
+                      "value": -10,
+                      "stat": "stat_melee_defence",
+                      "how": "add",
+                      "description": "-10 Melee Defence",
+                      "icon": "vanilla3/skins/default/icon_stat_defence"
+                    }
+                  ]
+                },
+                {
+                  "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc17_unit_contact_dazed",
+                  "order": 0,
+                  "target_enemies": true,
+                  "target_self": false,
+                  "target_friends": false,
+                  "duration": 10,
+                  "effect_type": "negative",
+                  "onscreen_name": "Dazed!",
+                  "is_hidden_in_ui": false,
+                  "stat_effects": [
+                    {
+                      "value": 0.75,
+                      "stat": "scalar_speed",
+                      "how": "mult",
+                      "description": "x0.75 Speed",
+                      "icon": "vanilla3/skins/default/icon_stat_speed"
+                    },
+                    {
+                      "value": -10,
+                      "stat": "stat_melee_defence",
+                      "how": "add",
+                      "description": "-10 Melee Defence",
+                      "icon": "vanilla3/skins/default/icon_stat_defence"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "description": "Weapon strength: +20% for Rogue Idol units",
               "key": "wh3_dlc26_effect_force_stat_weapon_strength_rogue_idol",
               "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage"
@@ -1958,11 +2052,6 @@
               "description": "Missile strength: +10% for Goblin Rock Lobber units",
               "key": "wh3_dlc26_effect_force_stat_missile_damage_grn_rock_lobber",
               "icon": "vanilla3/campaign_ui/effect_bundles/ranged_damage"
-            },
-            {
-              "description": "Physical resistance: 10% for Rogue Idol units",
-              "key": "wh2_main_effect_physical_resist_rogue_idol",
-              "icon": "sfo3/campaign_ui/effect_bundles/resistance_physical"
             }
           ],
           "related_unit_cards": [
@@ -2076,9 +2165,9 @@
           "short_description": "“OI! Lissen ta me wen I’z talkin’ to ya! We’z gonna go in ‘dere city, we’z gonna smash it up an’ kill anyfing dat gets in our way, an’ den we’z gonna go home. Dat’ll show ‘em. Do you lot unnastand dat? Good. Now, wiv me: WAAAGH!”",
           "effects": [
             {
-              "description": "Diplomatic relations: +25 with Greenskins",
-              "key": "wh_main_faction_political_diplomacy_mod_technology_greenskins",
-              "icon": "vanilla3/campaign_ui/effect_bundles/diplomacy"
+              "description": "Magic item drop chance from battle: +25%",
+              "key": "wh_main_effect_character_mod_ancillary_drop",
+              "icon": "vanilla3/campaign_ui/effect_bundles/item_ability"
             }
           ]
         },
@@ -2098,7 +2187,7 @@
           "short_description": "“We’re da best. Think diffrent do ya? Come an ‘ave a go then, ya runty little wimp!”",
           "effects": [
             {
-              "description": "Growth: +30",
+              "description": "Growth: +25",
               "key": "wh_main_effect_province_growth_tech",
               "icon": "vanilla3/campaign_ui/effect_bundles/growth"
             }
@@ -2415,12 +2504,17 @@
           "short_description": "“Ain't noth'n more important dan smash'n dis city so jus keep yer eyes on 'da prize!”",
           "effects": [
             {
-              "description": "Enemy Hero action success chance: +5%",
+              "description": "Enemy Hero action success chance: +10%",
               "key": "wh_main_effect_agent_action_success_chance_enemy",
               "icon": "vanilla3/campaign_ui/effect_bundles/agent"
             },
             {
-              "description": "Melee attack: +4 when laying siege",
+              "description": "Physical resistance: 5% when laying siege",
+              "key": "wh_effect_siege_attacking_res_physical",
+              "icon": "sfo3/campaign_ui/effect_bundles/resistance_physical"
+            },
+            {
+              "description": "Melee attack: +5 when laying siege",
               "key": "wh_effect_siege_attacking_attack",
               "icon": "vanilla3/campaign_ui/effect_bundles/melee"
             }
@@ -2442,7 +2536,7 @@
           "short_description": "“We ain't leav'n until yer've nabbed all da shiny fings off dese stunties!”",
           "effects": [
             {
-              "description": "Income from raiding: +50%",
+              "description": "Income from raiding: +75%",
               "key": "wh_main_effect_force_all_campaign_raid_income",
               "icon": "vanilla3/campaign_ui/effect_bundles/income"
             },
@@ -2469,14 +2563,14 @@
           "short_description": "Fungal brew speeds up Greenskin recovery but has the added effect of intoxicating them. It’s not the first time an orc has gone into battle drunk, and it won’t be the last.",
           "effects": [
             {
-              "description": "Constant casualty replenishment rate: +4%",
-              "key": "wh_main_effect_force_all_campaign_replenishment_rate_horde",
-              "icon": "vanilla3/campaign_ui/effect_bundles/replenishment"
+              "description": "Experience gain: -10% for units",
+              "key": "wh_effect_all_exp_gain",
+              "icon": "vanilla3/campaign_ui/effect_bundles/experience"
             },
             {
-              "description": "Recruitment cost: +10% for all units",
-              "key": "wh_main_effect_force_all_campaign_recruitment_cost_all",
-              "icon": "vanilla3/campaign_ui/effect_bundles/treasury"
+              "description": "Constant casualty replenishment rate: +5%",
+              "key": "wh_main_effect_force_all_campaign_replenishment_rate_horde",
+              "icon": "vanilla3/campaign_ui/effect_bundles/replenishment"
             }
           ]
         },
@@ -2496,12 +2590,12 @@
           "short_description": "What the biggest orcs lack in intelligence, they more than make up for in strength and muscle.",
           "effects": [
             {
-              "description": "Hero recruit rank: +4",
+              "description": "Hero recruit rank: +5",
               "key": "wh_main_effect_agent_recruitment_xp_all_agents",
               "icon": "vanilla3/campaign_ui/effect_bundles/agent"
             },
             {
-              "description": "Research rate: -25",
+              "description": "Research rate: -20",
               "key": "wh_main_effect_technology_research_points",
               "icon": "vanilla3/campaign_ui/effect_bundles/technology"
             }
@@ -2523,12 +2617,12 @@
           "short_description": "“Da best part of bein’ a greenskin: ‘dere’s always more greenskins ta bash! Da problem wiff dem humies, ‘dere so squishy, and ‘dere’s never enuff of ‘em ta go around.”",
           "effects": [
             {
-              "description": "Diplomatic relations: +50 with Greenskins",
+              "description": "Diplomatic relations: -25 with Greenskins",
               "key": "wh_main_faction_political_diplomacy_mod_technology_greenskins",
               "icon": "vanilla3/campaign_ui/effect_bundles/diplomacy"
             },
             {
-              "description": "Magic item drop chance from battle: -25%",
+              "description": "Magic item drop chance from battle: +50%",
               "key": "wh_main_effect_character_mod_ancillary_drop",
               "icon": "vanilla3/campaign_ui/effect_bundles/item_ability"
             }
@@ -2550,14 +2644,14 @@
           "short_description": "So many greenskins are arriving to join the tribe that the gobbos can hardly keep up building space for them!",
           "effects": [
             {
-              "description": "Growth: +60",
+              "description": "Growth: +75",
               "key": "wh_main_effect_province_growth_tech",
               "icon": "vanilla3/campaign_ui/effect_bundles/growth"
             },
             {
-              "description": "Construction cost: +10% for all buildings",
-              "key": "wh_main_effect_building_construction_cost_mod",
-              "icon": "vanilla3/campaign_ui/effect_bundles/treasury"
+              "description": "Construction time: +25% for all buildings",
+              "key": "wh2_main_effect_building_construction_time_mod_all",
+              "icon": "vanilla3/campaign_ui/effect_bundles/construction"
             }
           ]
         },

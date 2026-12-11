@@ -747,11 +747,6 @@
                           "effect_state": "positive"
                         },
                         {
-                          "key": "wh_projectile_number_3",
-                          "localised_text": "Projectiles: 3",
-                          "effect_state": "positive"
-                        },
-                        {
                           "key": "wh_projectile_aoe_6",
                           "localised_text": "Explosion area of effect: 6m",
                           "effect_state": "positive"
@@ -1078,11 +1073,6 @@
                           "effect_state": "positive"
                         },
                         {
-                          "key": "wh_projectile_number_5",
-                          "localised_text": "Projectiles: 5",
-                          "effect_state": "positive"
-                        },
-                        {
                           "key": "wh_projectile_aoe_7",
                           "localised_text": "Explosion area of effect: 7m",
                           "effect_state": "positive"
@@ -1160,11 +1150,6 @@
                         {
                           "key": "wh_main_all_strong_against_all",
                           "localised_text": "Strong vs single and multiple units",
-                          "effect_state": "positive"
-                        },
-                        {
-                          "key": "wh_projectile_number_5",
-                          "localised_text": "Projectiles: 5",
                           "effect_state": "positive"
                         },
                         {
@@ -2483,7 +2468,7 @@
           {
             "effects": [
               {
-                "description": "Defensive supplies: +200\n\t(local province)",
+                "description": "Defensive supplies: +400\n\t(local province)",
                 "key": "wh3_main_effect_building_settlement_initial_supply_points",
                 "icon": "vanilla3/campaign_ui/effect_bundles/supplies"
               }
@@ -2588,7 +2573,7 @@
           {
             "effects": [
               {
-                "description": "Construction cost: -5% for all buildings\n\t(local region)",
+                "description": "Construction cost: -6% for all buildings\n\t(local region)",
                 "key": "wh_main_effect_building_construction_cost_mod",
                 "icon": "vanilla3/campaign_ui/effect_bundles/treasury"
               }
@@ -2695,7 +2680,7 @@
       },
       {
         "key": "hero_engineer_6_skv_warlock_engineer",
-        "image_path": "vanilla3/campaign_ui/skills/campaign_technology",
+        "image_path": "vanilla3/campaign_ui/skills/character_construction",
         "character_skill_key": "hero_engineer_6",
         "tier": 15,
         "indent": 4,
@@ -2709,7 +2694,7 @@
           {
             "effects": [
               {
-                "description": "Construction time: -1 for all buildings (minimum of 1 turn)\n\t(local region)",
+                "description": "Construction time: -1 for all buildings (minimum of 1 turn)\n\t(local province)",
                 "key": "wh3_main_effect_building_construction_time_add_mod_all",
                 "icon": "vanilla3/campaign_ui/effect_bundles/construction"
               }
@@ -3545,7 +3530,7 @@
               "target_friends": false,
               "duration": 10,
               "effect_type": "negative",
-              "onscreen_name": "Contaminated!\r",
+              "onscreen_name": "Contaminated!",
               "is_hidden_in_ui": false,
               "stat_effects": [
                 {
@@ -3722,11 +3707,18 @@
                         "is_hidden_in_ui": false,
                         "stat_effects": [
                           {
-                            "value": -6,
+                            "value": -5,
                             "stat": "stat_melee_defence",
                             "how": "add",
-                            "description": "-6 Melee Defence",
+                            "description": "-5 Melee Defence",
                             "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": 0.9,
+                            "stat": "stat_armour",
+                            "how": "mult",
+                            "description": "x0.9 Armour",
+                            "icon": "vanilla3/skins/default/icon_stat_armour"
                           }
                         ]
                       }
@@ -4782,6 +4774,65 @@
               "description": "Magic item drop chance from battle: +25%\n\t(accompanying Lord)",
               "key": "wh_main_effect_character_mod_ancillary_drop",
               "icon": "vanilla3/campaign_ui/effect_bundles/item_ability"
+            },
+            {
+              "description": "Ability: \"Breathe In...\"",
+              "key": "wh_effect_enable_wh_active_accuracy",
+              "icon": "vanilla3/campaign_ui/effect_bundles/melee",
+              "related_abilities": [
+                {
+                  "effect": "wh_effect_enable_wh_active_accuracy",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_active_accuracy",
+                    "icon_name": "sfo3/battle_ui/ability_icons/wh_active_accuracy",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Breathe In...",
+                    "active_time": 45,
+                    "effect_range": 0,
+                    "recharge_time": 120,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/wh_active_accuracy",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": 45,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 100,
+                            "stat": "stat_accuracy",
+                            "how": "add",
+                            "description": "+100 Accuracy",
+                            "icon": "vanilla3/skins/default/icon_stat_range"
+                          },
+                          {
+                            "value": 20,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "+20 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
             }
           ]
         }

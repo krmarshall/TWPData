@@ -131,11 +131,6 @@
                         "effect_state": "positive"
                       },
                       {
-                        "key": "wh_projectile_number_5",
-                        "localised_text": "Projectiles: 5",
-                        "effect_state": "positive"
-                      },
-                      {
                         "key": "wh_projectile_aoe_10",
                         "localised_text": "Explosion area of effect: 10m",
                         "effect_state": "positive"
@@ -727,7 +722,7 @@
                           "duration": 60,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
-                          "heal_amount": 0.0017,
+                          "heal_amount": 0.0015,
                           "hp_change_frequency": 1,
                           "stat_effects": [
                             {
@@ -784,7 +779,7 @@
                 "icon": ""
               },
               {
-                "description": "Lord recruit rank: +4\n\t(all provinces)",
+                "description": "Lord recruit rank: +2\n\t(all provinces)",
                 "key": "wh_main_faction_xp_increase_generals",
                 "icon": "vanilla3/campaign_ui/effect_bundles/army"
               },
@@ -792,6 +787,83 @@
                 "description": "Enemy leadership: -2\n\t(enemy armies in region)",
                 "key": "wh_main_effect_force_stat_leadership_enemy_unit",
                 "icon": "vanilla3/campaign_ui/effect_bundles/morale"
+              },
+              {
+                "description": "Ability: \"Keelhaul\"",
+                "key": "wh_effect_enable_cst_active_admiral_buff",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_character",
+                "related_abilities": [
+                  {
+                    "effect": "wh_effect_enable_cst_active_admiral_buff",
+                    "bonus_value_id": "enable",
+                    "unit_ability": {
+                      "key": "cst_active_admiral_buff",
+                      "icon_name": "sfo3/battle_ui/ability_icons/cst_active_admiral_buff",
+                      "overpower_option": "",
+                      "type": {
+                        "key": "wh_type_area_of_augments",
+                        "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                        "onscreen_name": "Augment (Area)"
+                      },
+                      "is_hidden_in_ui": false,
+                      "onscreen_name": "Keelhaul ",
+                      "active_time": 30,
+                      "effect_range": 60,
+                      "recharge_time": 120,
+                      "target_enemies": false,
+                      "target_friends": false,
+                      "target_ground": false,
+                      "target_self": false,
+                      "target_intercept_range": 0,
+                      "phases": [
+                        {
+                          "icon": "cst_active_admiral_buff_self",
+                          "order": 1,
+                          "target_enemies": false,
+                          "target_self": true,
+                          "target_friends": false,
+                          "duration": 30,
+                          "effect_type": "positive",
+                          "is_hidden_in_ui": false,
+                          "attributes": [
+                            {
+                              "key": "executor",
+                              "description": "Executioner",
+                              "bullet_text": "A unit with Executioner will execute units in combat below a 20% hit points threshold.",
+                              "icon": "sfo3/campaign_ui/effect_bundles/attribute_executor"
+                            }
+                          ]
+                        },
+                        {
+                          "icon": "cst_active_admiral_buff_ally",
+                          "order": 1,
+                          "target_enemies": false,
+                          "target_self": false,
+                          "target_friends": true,
+                          "duration": 30,
+                          "effect_type": "positive",
+                          "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": 15,
+                              "stat": "stat_melee_attack",
+                              "how": "add",
+                              "description": "+15 Melee Attack",
+                              "icon": "vanilla3/skins/default/icon_stat_attack"
+                            },
+                            {
+                              "value": 15,
+                              "stat": "stat_melee_damage_ap",
+                              "how": "add",
+                              "description": "+15 Armour-Piercing Weapon Damage",
+                              "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             ],
             "unlocked_at_rank": 12
@@ -1116,7 +1188,10 @@
                 "icon": "vanilla3/campaign_ui/effect_bundles/defence"
               }
             ],
-            "unlocked_at_rank": 12
+            "unlocked_at_rank": 12,
+            "related_unit_cards": [
+              "vmp_zombie_dragon"
+            ]
           },
           {
             "effects": [
@@ -1130,6 +1205,9 @@
                 "key": "wh2_dlc11_effect_force_stat_melee_defence_depth_guard_shriek_terrorgheist_deck_droppers",
                 "icon": "vanilla3/campaign_ui/effect_bundles/defence"
               }
+            ],
+            "related_unit_cards": [
+              "vmp_zombie_dragon"
             ]
           }
         ],
@@ -1689,7 +1767,7 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "Taunt",
-                      "active_time": 15,
+                      "active_time": 30,
                       "effect_range": 0,
                       "num_effected_enemy_units": 1,
                       "recharge_time": 60,
@@ -1705,7 +1783,7 @@
                           "target_enemies": true,
                           "target_self": false,
                           "target_friends": false,
-                          "duration": 15,
+                          "duration": 30,
                           "effect_type": "negative",
                           "is_hidden_in_ui": false,
                           "stat_effects": [
@@ -1717,17 +1795,17 @@
                               "icon": "vanilla3/skins/default/icon_stat_speed"
                             },
                             {
-                              "value": -25,
+                              "value": -20,
                               "stat": "stat_melee_defence",
                               "how": "add",
-                              "description": "-25 Melee Defence",
+                              "description": "-20 Melee Defence",
                               "icon": "vanilla3/skins/default/icon_stat_defence"
                             },
                             {
-                              "value": -30,
+                              "value": -20,
                               "stat": "stat_armour",
                               "how": "add",
-                              "description": "-30 Armour",
+                              "description": "-20 Armour",
                               "icon": "vanilla3/skins/default/icon_stat_armour"
                             }
                           ]
@@ -1937,12 +2015,11 @@
                       "is_hidden_in_ui": false,
                       "onscreen_name": "Hornswaggle",
                       "active_time": 30,
-                      "effect_range": 0,
-                      "num_effected_enemy_units": 1,
+                      "effect_range": 30,
                       "recharge_time": 90,
-                      "target_enemies": true,
+                      "target_enemies": false,
                       "target_friends": false,
-                      "target_ground": false,
+                      "target_ground": true,
                       "target_self": false,
                       "target_intercept_range": 100,
                       "phases": [
@@ -1957,24 +2034,24 @@
                           "is_hidden_in_ui": false,
                           "stat_effects": [
                             {
-                              "value": 0.7,
+                              "value": 0.75,
                               "stat": "scalar_speed",
                               "how": "mult",
-                              "description": "x0.7 Speed",
+                              "description": "x0.75 Speed",
                               "icon": "vanilla3/skins/default/icon_stat_speed"
                             },
                             {
-                              "value": -30,
+                              "value": -25,
                               "stat": "stat_melee_defence",
                               "how": "add",
-                              "description": "-30 Melee Defence",
+                              "description": "-25 Melee Defence",
                               "icon": "vanilla3/skins/default/icon_stat_defence"
                             },
                             {
-                              "value": -30,
+                              "value": -25,
                               "stat": "stat_armour",
                               "how": "add",
-                              "description": "-30 Armour",
+                              "description": "-25 Armour",
                               "icon": "vanilla3/skins/default/icon_stat_armour"
                             }
                           ]
@@ -2377,8 +2454,8 @@
                       ],
                       "ui_effects": [
                         {
-                          "key": "wh_heal_total_15",
-                          "localised_text": "Restores up to 15% Hit Points",
+                          "key": "wh_heal_total_20",
+                          "localised_text": "Restores up to 20% Hit Points",
                           "effect_state": "positive"
                         },
                         {
@@ -2474,8 +2551,8 @@
                       ],
                       "ui_effects": [
                         {
-                          "key": "wh_heal_total_15",
-                          "localised_text": "Restores up to 15% Hit Points",
+                          "key": "wh_heal_total_20",
+                          "localised_text": "Restores up to 20% Hit Points",
                           "effect_state": "positive"
                         },
                         {
@@ -3893,9 +3970,6 @@
                 "key": "wh2_dlc11_effect_force_stat_melee_defence_deckhand_depth_guard",
                 "icon": "vanilla3/campaign_ui/effect_bundles/defence"
               }
-            ],
-            "related_unit_cards": [
-              "cst_boarding_crew"
             ]
           },
           {
@@ -3910,9 +3984,6 @@
                 "key": "wh2_dlc11_effect_force_stat_melee_defence_deckhand_depth_guard",
                 "icon": "vanilla3/campaign_ui/effect_bundles/defence"
               }
-            ],
-            "related_unit_cards": [
-              "cst_boarding_crew"
             ]
           },
           {
@@ -3927,9 +3998,6 @@
                 "key": "wh2_dlc11_effect_force_stat_melee_defence_deckhand_depth_guard",
                 "icon": "vanilla3/campaign_ui/effect_bundles/defence"
               }
-            ],
-            "related_unit_cards": [
-              "cst_boarding_crew"
             ]
           }
         ],
@@ -3958,6 +4026,10 @@
                 "key": "wh2_dlc11_effect_force_stat_ammunition_gunnery_mobs_deck_gunner",
                 "icon": "vanilla3/campaign_ui/effect_bundles/ammo"
               }
+            ],
+            "related_unit_cards": [
+              "cst_boarding_crew",
+              "cst_deck_cleaners"
             ]
           },
           {
@@ -3972,6 +4044,10 @@
                 "key": "wh2_dlc11_effect_force_stat_missile_damage_gunnery_mobs_deck_gunners",
                 "icon": "vanilla3/campaign_ui/effect_bundles/ranged_damage"
               }
+            ],
+            "related_unit_cards": [
+              "cst_boarding_crew",
+              "cst_deck_cleaners"
             ]
           },
           {
@@ -3986,6 +4062,10 @@
                 "key": "wh2_dlc11_effect_force_stat_missile_damage_gunnery_mobs_deck_gunners",
                 "icon": "vanilla3/campaign_ui/effect_bundles/ranged_damage"
               }
+            ],
+            "related_unit_cards": [
+              "cst_boarding_crew",
+              "cst_deck_cleaners"
             ]
           }
         ],
@@ -4154,6 +4234,9 @@
                 "key": "wh2_dlc11_effect_force_stat_missile_damage_deck_droppers",
                 "icon": "vanilla3/campaign_ui/effect_bundles/ranged_damage"
               }
+            ],
+            "related_unit_cards": [
+              "vmp_zombie_dragon"
             ]
           },
           {
@@ -4173,6 +4256,9 @@
                 "key": "wh2_dlc11_effect_force_stat_missile_damage_deck_droppers",
                 "icon": "vanilla3/campaign_ui/effect_bundles/ranged_damage"
               }
+            ],
+            "related_unit_cards": [
+              "vmp_zombie_dragon"
             ]
           }
         ],
@@ -4377,9 +4463,6 @@
                 "key": "wh2_dlc11_effect_force_stat_missile_resistance_cst_missile_infantry_rank7",
                 "icon": "sfo3/campaign_ui/effect_bundles/resistance_missile"
               }
-            ],
-            "related_unit_cards": [
-              "cst_boarding_crew"
             ]
           }
         ],
@@ -4420,7 +4503,9 @@
               }
             ],
             "related_unit_cards": [
-              "cst_carronade"
+              "cst_boarding_crew",
+              "cst_carronade",
+              "cst_deck_cleaners"
             ]
           }
         ],
@@ -4459,6 +4544,9 @@
                 "key": "wh2_dlc11_effect_force_stat_melee_defence_cst_monsters_rank7",
                 "icon": "vanilla3/campaign_ui/effect_bundles/defence"
               }
+            ],
+            "related_unit_cards": [
+              "vmp_zombie_dragon"
             ]
           }
         ],
@@ -5289,11 +5377,6 @@
               "effect_state": "positive"
             },
             {
-              "key": "wh_projectile_number_5",
-              "localised_text": "Projectiles: 5",
-              "effect_state": "positive"
-            },
-            {
               "key": "wh_projectile_aoe_10",
               "localised_text": "Explosion area of effect: 10m",
               "effect_state": "positive"
@@ -5849,10 +5932,10 @@
       }
     ],
     "related_unit_cards": [
-      "cst_boarding_crew",
       "cst_pirate_merc",
       "cst_raiders",
-      "cst_carronade"
+      "cst_carronade",
+      "cst_deck_cleaners"
     ]
   },
   "items": [
@@ -6072,8 +6155,8 @@
                     ],
                     "ui_effects": [
                       {
-                        "key": "wh_heal_total_15",
-                        "localised_text": "Restores up to 15% Hit Points",
+                        "key": "wh_heal_total_20",
+                        "localised_text": "Restores up to 20% Hit Points",
                         "effect_state": "positive"
                       },
                       {
@@ -6161,6 +6244,9 @@
               "key": "wh2_dlc11_effect_force_stat_weapon_strength_cst_large_units",
               "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage"
             }
+          ],
+          "related_unit_cards": [
+            "vmp_zombie_dragon"
           ]
         }
       ]

@@ -29,7 +29,7 @@
               "size": "medium",
               "hit_points": 10,
               "bonus_hit_points": 4440,
-              "armour": 28,
+              "armour": 34,
               "missile_block_chance": 0,
               "morale": 60,
               "damage_mod_flame": 0,
@@ -71,6 +71,187 @@
                   "description": "Undead",
                   "bullet_text": "Undead units cannot be routed, but take damage when their Leadership is broken.\n\t\n\tUndead units also have:\n\t Fear and Terror Immunity\n\t\n\tUndead units may also have their hit points restored by special characters such as the Vampire Counts Necromancer.",
                   "icon": "vanilla3/campaign_ui/effect_bundles/attribute_undead"
+                }
+              ],
+              "abilities": [
+                {
+                  "unit_ability": {
+                    "key": "wh3_main_unit_passive_single_entity",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_hex",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+                      "onscreen_name": "Hex"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Wounds",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "onscreen_name": "Wounded!",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.9,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.9 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 0.9,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x0.9 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 0.9,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x0.9 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh_main_unit_passive_unstable",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Crumbling",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is broken",
+                      "Leadership is wavering or lower"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 20,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 1,
+                        "stat_effects": [
+                          {
+                            "value": 0.95,
+                            "stat": "stat_melee_attack",
+                            "how": "mult",
+                            "description": "x0.95 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          },
+                          {
+                            "value": 0.95,
+                            "stat": "stat_melee_defence",
+                            "how": "mult",
+                            "description": "x0.95 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh_main_unit_passive_unstable_mark_ii",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Disintegrating",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is shattered"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self_high",
+                        "localised_text": "Causes severe damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 80,
+                        "hp_change_frequency": 0.2,
+                        "max_damaged_entities": 5,
+                        "stat_effects": [
+                          {
+                            "value": 0.85,
+                            "stat": "stat_melee_attack",
+                            "how": "mult",
+                            "description": "x0.85 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          },
+                          {
+                            "value": 0.85,
+                            "stat": "stat_melee_defence",
+                            "how": "mult",
+                            "description": "x0.85 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          }
+                        ]
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -3512,7 +3693,7 @@
                       "onscreen_name": "The Dark Riders",
                       "active_time": 5,
                       "effect_range": 0,
-                      "mana_cost": 18,
+                      "mana_cost": 17,
                       "recharge_time": 54,
                       "target_enemies": true,
                       "target_friends": false,
@@ -3620,7 +3801,7 @@
                       "onscreen_name": "The Dark Riders",
                       "active_time": 5,
                       "effect_range": 0,
-                      "mana_cost": 18,
+                      "mana_cost": 17,
                       "recharge_time": 54,
                       "target_enemies": true,
                       "target_friends": false,
@@ -3733,7 +3914,7 @@
                       "onscreen_name": "The Dark Riders",
                       "active_time": 5,
                       "effect_range": 0,
-                      "mana_cost": 18,
+                      "mana_cost": 17,
                       "recharge_time": 54,
                       "target_enemies": true,
                       "target_friends": false,
@@ -5495,7 +5676,7 @@
         {
           "effects": [
             {
-              "description": "Corpses gained from battle: +15%\n\t(Lord's army)",
+              "description": "Corpses gained from battle: +15%\n\t(own army)",
               "key": "wh3_main_effect_corpse_gain_from_battle",
               "icon": "vanilla3/campaign_ui/effect_bundles/wh3_dlc29_vmp_corpses"
             },

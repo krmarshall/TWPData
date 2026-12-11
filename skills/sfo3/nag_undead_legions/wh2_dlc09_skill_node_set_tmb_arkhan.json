@@ -32,7 +32,7 @@
               "armour": 90,
               "missile_block_chance": 0,
               "morale": 80,
-              "damage_mod_flame": -25,
+              "damage_mod_flame": -20,
               "damage_mod_magic": 0,
               "damage_mod_physical": 0,
               "damage_mod_missile": 15,
@@ -423,10 +423,10 @@
               "size": "large",
               "hit_points": 0,
               "bonus_hit_points": 7000,
-              "armour": 95,
+              "armour": 100,
               "missile_block_chance": 0,
               "morale": 80,
-              "damage_mod_flame": -25,
+              "damage_mod_flame": -20,
               "damage_mod_magic": 0,
               "damage_mod_physical": 0,
               "damage_mod_missile": 15,
@@ -826,29 +826,30 @@
               }
             ],
             "mount_unit_stats": {
-              "run_speed": 6.8,
-              "mass": 2000,
+              "run_speed": 7,
+              "mass": 3000,
               "size": "large",
-              "hit_points": 8,
-              "bonus_hit_points": 6528,
+              "hit_points": 0,
+              "bonus_hit_points": 7500,
               "armour": 90,
               "missile_block_chance": 0,
               "morale": 80,
               "damage_mod_flame": 0,
               "damage_mod_magic": 0,
               "damage_mod_physical": 0,
-              "damage_mod_missile": 25,
+              "damage_mod_missile": 20,
               "damage_mod_all": 0,
               "melee_attack": 50,
               "melee_defence": 50,
               "charge_bonus": 50,
               "bonus_v_large": 0,
               "bonus_v_infantry": 0,
-              "damage": 160,
+              "damage": 150,
               "ap_damage": 400,
               "splash_target_size_limit": "large",
               "splash_attack_max_attacks": 5,
-              "melee_attack_interval": 3.8,
+              "melee_attack_interval": 3.5,
+              "barrier": 1000,
               "can_siege": true,
               "attributes": [
                 {
@@ -880,6 +881,371 @@
                   "description": "Undead",
                   "bullet_text": "Undead units cannot be routed, but take damage when their Leadership is broken.\n\t\n\tUndead units also have:\n\t Fear and Terror Immunity\n\t\n\tUndead units may also have their hit points restored by special characters such as the Vampire Counts Necromancer.",
                   "icon": "sfo3/campaign_ui/effect_bundles/attribute_undead"
+                }
+              ],
+              "abilities": [
+                {
+                  "unit_ability": {
+                    "key": "wh_passive_arcane",
+                    "icon_name": "sfo3/battle_ui/ability_icons/wh_passive_arcane",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Arcane Mastery",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/wh_passive_arcane",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.75,
+                            "stat": "scalar_miscast_chance",
+                            "how": "mult",
+                            "description": "x0.75 Miscast Chance",
+                            "icon": "vanilla3/skins/default/icon_stat_miscast"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh2_dlc09_lord_abilities_the_liber_mortis",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc09_lord_abilities_the_liber_mortis",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_ward_save",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_ward_saves",
+                      "onscreen_name": "Ward Save (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "The Liber Mortis",
+                    "active_time": 30,
+                    "effect_range": 40,
+                    "num_uses": 3,
+                    "recharge_time": 120,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": true,
+                    "target_self": true,
+                    "target_intercept_range": 150,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc09_lord_abilities_the_liber_mortis",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": true,
+                        "duration": 30,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 50,
+                            "stat": "stat_resistance_physical",
+                            "how": "add",
+                            "description": "+50 Physical Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_physical"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh2_dlc09_lord_passive_my_will_be_done",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc09_lord_passive_my_will_be_done",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "My Will Be Done",
+                    "effect_range": 30,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc09_lord_passive_my_will_be_done",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 5,
+                            "stat": "stat_melee_attack",
+                            "how": "add",
+                            "description": "+5 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          },
+                          {
+                            "value": 5,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "+5 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh2_dlc09_unit_passive_unstable_mark_ii_sand",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Disintegrating",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is shattered"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "wh2_dlc09_unit_passive_unstable_mark_ii_sand",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 50,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh2_dlc09_unit_passive_unstable_sand",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Crumbling",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is broken"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "wh2_dlc09_unit_passive_unstable_sand",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 5,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2,
+                        "stat_effects": [
+                          {
+                            "value": 0.75,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.75 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "-25 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_armour",
+                            "how": "add",
+                            "description": "-25 Armour",
+                            "icon": "vanilla3/skins/default/icon_stat_armour"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_dlc29_mount_abilities_feaster_of_souls",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc29_mount_abilities_feaster_of_souls",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_direct_damage",
+                      "onscreen_name": "Direct Damage (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Feaster of Souls",
+                    "active_time": 5,
+                    "effect_range": 15,
+                    "num_effected_enemy_units": 1,
+                    "num_uses": 3,
+                    "recharge_time": 120,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "wind_up_time": 1,
+                    "ui_effects": [
+                      {
+                        "key": "wh3_dlc29_damage_to_health_conversion",
+                        "localised_text": "Converts damage dealt into health in targeting self",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_mount_abilities_feaster_of_souls",
+                        "order": 1,
+                        "target_enemies": true,
+                        "target_self": false,
+                        "target_friends": false,
+                        "duration": 5,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 20,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 20
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_main_unit_passive_single_entity",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_hex",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+                      "onscreen_name": "Hex"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Wounds",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "onscreen_name": "Wounded!",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.8,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.8 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x0.8 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 1.1,
+                            "stat": "scalar_miscast_chance",
+                            "how": "mult",
+                            "description": "x1.1 Miscast Chance",
+                            "icon": "vanilla3/skins/default/icon_stat_miscast"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x0.8 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          },
+                          {
+                            "value": -20,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "-20 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ]
+                      }
+                    ]
+                  }
                 }
               ],
               "fly_speed": 9
@@ -1580,33 +1946,24 @@
                 "icon": "vanilla3/campaign_ui/effect_bundles/morale"
               },
               {
-                "description": "Melee attack: +7 for Cairn Wraiths, Spirit Host, Fell Bats and Crypt Ghouls units\n\t(all armies factionwide)",
+                "description": "Melee attack: +5 for Cairn Wraiths, Spirit Host, Fell Bats and Crypt Ghouls units\n\t(all armies factionwide)",
                 "key": "wh2_dlc10_effect_force_stat_melee_attack_fell_bats_crypt_ghoul_horror_cairn_wraith",
                 "icon": "vanilla3/campaign_ui/effect_bundles/melee"
               },
               {
-                "description": "Charge bonus: +12 for Dire Wolves, Crypt Horrors, Morghasts and Hexwraiths units\n\t(all armies factionwide)",
+                "description": "Charge bonus: +10 for Dire Wolves, Crypt Horrors, Morghasts and Hexwraiths units\n\t(all armies factionwide)",
                 "key": "wh2_dlc10_effect_force_stat_charge_bonus_add_dire_wolves_hexwraiths_horrors_morghasts",
                 "icon": "vanilla3/campaign_ui/effect_bundles/charge"
-              },
-              {
-                "key": "invalid_effect",
-                "description": "Invalid Effect",
-                "icon": "vanilla3/campaign_ui/effect_bundles/0_placeholder_effect_bundle"
-              },
-              {
-                "key": "invalid_effect",
-                "description": "Invalid Effect",
-                "icon": "vanilla3/campaign_ui/effect_bundles/0_placeholder_effect_bundle"
               }
             ],
             "unlocked_at_rank": 10,
             "related_unit_cards": [
-              "vmp_spirit_hosts",
+              "tmb_cairn_wraiths",
               "wh2_dlc09_tmb_crypt_ghouls",
               "wh2_dlc09_tmb_fell_bats",
               "vmp_spectre_wood",
               "wh2_dlc09_tmb_cav_hexwraiths",
+              "tmb_crypt_horrors",
               "wh2_dlc09_tmb_dire_wolves"
             ]
           },
@@ -1618,7 +1975,7 @@
                 "icon": "vanilla3/campaign_ui/effect_bundles/morale"
               },
               {
-                "description": "Melee attack: +15 for Cairn Wraiths, Spirit Host, Fell Bats and Crypt Ghouls units\n\t(all armies factionwide)",
+                "description": "Melee attack: +10 for Cairn Wraiths, Spirit Host, Fell Bats and Crypt Ghouls units\n\t(all armies factionwide)",
                 "key": "wh2_dlc10_effect_force_stat_melee_attack_fell_bats_crypt_ghoul_horror_cairn_wraith",
                 "icon": "vanilla3/campaign_ui/effect_bundles/melee"
               },
@@ -1626,24 +1983,15 @@
                 "description": "Charge bonus: +20 for Dire Wolves, Crypt Horrors, Morghasts and Hexwraiths units\n\t(all armies factionwide)",
                 "key": "wh2_dlc10_effect_force_stat_charge_bonus_add_dire_wolves_hexwraiths_horrors_morghasts",
                 "icon": "vanilla3/campaign_ui/effect_bundles/charge"
-              },
-              {
-                "key": "invalid_effect",
-                "description": "Invalid Effect",
-                "icon": "vanilla3/campaign_ui/effect_bundles/0_placeholder_effect_bundle"
-              },
-              {
-                "key": "invalid_effect",
-                "description": "Invalid Effect",
-                "icon": "vanilla3/campaign_ui/effect_bundles/0_placeholder_effect_bundle"
               }
             ],
             "related_unit_cards": [
-              "vmp_spirit_hosts",
+              "tmb_cairn_wraiths",
               "wh2_dlc09_tmb_crypt_ghouls",
               "wh2_dlc09_tmb_fell_bats",
               "vmp_spectre_wood",
               "wh2_dlc09_tmb_cav_hexwraiths",
+              "tmb_crypt_horrors",
               "wh2_dlc09_tmb_dire_wolves"
             ]
           }
@@ -1723,7 +2071,7 @@
                 "icon": "vanilla3/campaign_ui/effect_bundles/health_character"
               },
               {
-                "description": "Recruit rank: +2 for Vampiric units\n\t(all armies factionwide)",
+                "description": "Recruit rank: +4 for Vampiric units\n\t(all armies factionwide)",
                 "key": "wh2_dlc10_effect_skill_rank_increase_vampire_count_units",
                 "icon": "vanilla3/campaign_ui/effect_bundles/experience"
               },
@@ -1731,11 +2079,6 @@
                 "description": "Winds of Magic power reserve capacity: +25",
                 "key": "wh3_main_effect_winds_of_magic_pool_cap",
                 "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
-              },
-              {
-                "key": "invalid_effect",
-                "description": "Invalid Effect",
-                "icon": "vanilla3/campaign_ui/effect_bundles/0_placeholder_effect_bundle"
               },
               {
                 "description": "Enemy vigour loss reduction: +25%\n\t(enemy armies in region)",
@@ -1746,19 +2089,23 @@
             "unlocked_at_rank": 10,
             "related_unit_cards": [
               "wh_dlc04_vmp_vereks_reavers",
-              "vmp_black_grail",
               "vmp_blood_dragon",
+              "vmp_red_death_knights",
+              "vmp_black_grail",
               "vmp_drakenhof_guard",
               "vmp_grave_halberd",
-              "vmp_red_death_knights",
               "vmp_spectre_wood",
-              "vmp_spirit_hosts",
-              "vmp_zombie_dragon",
               "vmp_cha_vlad_bat",
               "wh2_dlc09_tmb_cav_hexwraiths",
+              "tmb_cairn_wraiths",
               "wh2_dlc09_tmb_crypt_ghouls",
+              "tmb_crypt_horrors",
               "wh2_dlc09_tmb_dire_wolves",
-              "wh2_dlc09_tmb_fell_bats"
+              "wh2_dlc09_tmb_fell_bats",
+              "tmb_ghouls",
+              "tmb_mortis_engine",
+              "tmb_nagashguard",
+              "tmb_wights"
             ]
           }
         ],
@@ -1822,8 +2169,8 @@
                       ],
                       "ui_effects": [
                         {
-                          "key": "wh_heal_total_15",
-                          "localised_text": "Restores up to 15% Hit Points",
+                          "key": "wh_heal_total_20",
+                          "localised_text": "Restores up to 20% Hit Points",
                           "effect_state": "positive"
                         },
                         {
@@ -1919,8 +2266,8 @@
                       ],
                       "ui_effects": [
                         {
-                          "key": "wh_heal_total_15",
-                          "localised_text": "Restores up to 15% Hit Points",
+                          "key": "wh_heal_total_20",
+                          "localised_text": "Restores up to 20% Hit Points",
                           "effect_state": "positive"
                         },
                         {
@@ -2059,10 +2406,10 @@
                               "icon": "vanilla3/skins/default/icon_stat_speed"
                             },
                             {
-                              "value": 35,
+                              "value": 40,
                               "stat": "stat_melee_attack",
                               "how": "add",
-                              "description": "+35 Melee Attack",
+                              "description": "+40 Melee Attack",
                               "icon": "vanilla3/skins/default/icon_stat_attack"
                             }
                           ]
@@ -2131,10 +2478,10 @@
                               "icon": "vanilla3/skins/default/icon_stat_speed"
                             },
                             {
-                              "value": 35,
+                              "value": 40,
                               "stat": "stat_melee_attack",
                               "how": "add",
-                              "description": "+35 Melee Attack",
+                              "description": "+40 Melee Attack",
                               "icon": "vanilla3/skins/default/icon_stat_attack"
                             }
                           ]
@@ -2223,11 +2570,6 @@
                           "effect_state": "positive"
                         },
                         {
-                          "key": "wh_projectile_number_5",
-                          "localised_text": "Projectiles: 5",
-                          "effect_state": "positive"
-                        },
-                        {
                           "key": "wh_projectile_aoe_2",
                           "localised_text": "Explosion area of effect: 2m",
                           "effect_state": "positive"
@@ -2303,11 +2645,6 @@
                         {
                           "key": "wh_main_all_strong_against_single",
                           "localised_text": "Strong vs a single unit",
-                          "effect_state": "positive"
-                        },
-                        {
-                          "key": "wh_projectile_number_5",
-                          "localised_text": "Projectiles: 5",
                           "effect_state": "positive"
                         },
                         {
@@ -2877,7 +3214,7 @@
           {
             "effects": [
               {
-                "description": "Unit capacity: +1\n\tfor Fell Bats, Dire Wolves, Carrion, all Skeleton Horsemen and Skeleton Archer units",
+                "description": "Unit capacity: +1\n\tfor Crypt Ghouls, Fell Bats, Dire Wolves, Carrion, all Skeleton Horsemen and Skeleton Archer units",
                 "key": "cap_tmb_low",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
               }
@@ -2885,18 +3222,19 @@
             "auto_unlock_at_rank": 10,
             "related_unit_cards": [
               "wh2_dlc09_tmb_fell_bats",
-              "wh2_dlc09_tmb_dire_wolves"
+              "wh2_dlc09_tmb_dire_wolves",
+              "wh2_dlc09_tmb_crypt_ghouls"
             ]
           },
           {
             "effects": [
               {
-                "description": "Unit capacity: +2\n\tfor Fell Bats, Dire Wolves, Carrion, all Skeleton Horsemen and Skeleton Archer units",
+                "description": "Unit capacity: +2\n\tfor Crypt Ghouls, Fell Bats, Dire Wolves, Carrion, all Skeleton Horsemen and Skeleton Archer units",
                 "key": "cap_tmb_low",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
               },
               {
-                "description": "Unit capacity: +1\n\tfor all Skeleton Chariots, Sepulchral Stalkers, Nehekhara Horsemen, Crypt Ghouls, Nehekhara Warriors, Screaming Skull Catapults, Cairn Wraiths and Crypt Horrors units",
+                "description": "Unit capacity: +1\n\tfor all Skeleton Chariots, Sepulchral Stalkers, Nehekhara Horsemen, Crypt Ghouls, Nehekhara Warriors, Screaming Skull Catapults, Spirit Hosts, Cairn Wraiths and Crypt Horrors units",
                 "key": "cap_tmb_medium",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
               }
@@ -2913,17 +3251,17 @@
           {
             "effects": [
               {
-                "description": "Unit capacity: +3\n\tfor Fell Bats, Dire Wolves, Carrion, all Skeleton Horsemen and Skeleton Archer units",
+                "description": "Unit capacity: +3\n\tfor Crypt Ghouls, Fell Bats, Dire Wolves, Carrion, all Skeleton Horsemen and Skeleton Archer units",
                 "key": "cap_tmb_low",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
               },
               {
-                "description": "Unit capacity: +2\n\tfor all Skeleton Chariots, Sepulchral Stalkers, Nehekhara Horsemen, Crypt Ghouls, Nehekhara Warriors, Screaming Skull Catapults, Cairn Wraiths and Crypt Horrors units",
+                "description": "Unit capacity: +2\n\tfor all Skeleton Chariots, Sepulchral Stalkers, Nehekhara Horsemen, Crypt Ghouls, Nehekhara Warriors, Screaming Skull Catapults, Spirit Hosts, Cairn Wraiths and Crypt Horrors units",
                 "key": "cap_tmb_medium",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
               },
               {
-                "description": "Unit capacity: +1\n\tfor all Ushabti, Tomb Scorpion, all Necropolis Knights, Hexwraiths and all Tomb Guard units",
+                "description": "Unit capacity: +1\n\tfor all Ushabti, Morghast, Tomb Scorpion, all Necropolis Knights, Hexwraiths and all Tomb Guard units",
                 "key": "cap_tmb_high",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
               }
@@ -2942,22 +3280,22 @@
           {
             "effects": [
               {
-                "description": "Unit capacity: +4\n\tfor Fell Bats, Dire Wolves, Carrion, all Skeleton Horsemen and Skeleton Archer units",
+                "description": "Unit capacity: +4\n\tfor Crypt Ghouls, Fell Bats, Dire Wolves, Carrion, all Skeleton Horsemen and Skeleton Archer units",
                 "key": "cap_tmb_low",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
               },
               {
-                "description": "Unit capacity: +3\n\tfor all Skeleton Chariots, Sepulchral Stalkers, Nehekhara Horsemen, Crypt Ghouls, Nehekhara Warriors, Screaming Skull Catapults, Cairn Wraiths and Crypt Horrors units",
+                "description": "Unit capacity: +3\n\tfor all Skeleton Chariots, Sepulchral Stalkers, Nehekhara Horsemen, Crypt Ghouls, Nehekhara Warriors, Screaming Skull Catapults, Spirit Hosts, Cairn Wraiths and Crypt Horrors units",
                 "key": "cap_tmb_medium",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
               },
               {
-                "description": "Unit capacity: +2\n\tfor all Ushabti, Tomb Scorpion, all Necropolis Knights, Hexwraiths and all Tomb Guard units",
+                "description": "Unit capacity: +2\n\tfor all Ushabti, Morghast, Tomb Scorpion, all Necropolis Knights, Hexwraiths and all Tomb Guard units",
                 "key": "cap_tmb_high",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
               },
               {
-                "description": "Unit capacity: +1\n\tfor Khemrian Warsphinx, Necrosphinx, Hierotitan, Bone Giant and Mortis Engine units",
+                "description": "Unit capacity: +1\n\tfor Khemric Titan, Khemrian Warsphinx, Necrosphinx, Hierotitan, Bone Giant and Mortis Engine units",
                 "key": "cap_tmb_monster",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
               }
@@ -2977,22 +3315,22 @@
           {
             "effects": [
               {
-                "description": "Unit capacity: +5\n\tfor Fell Bats, Dire Wolves, Carrion, all Skeleton Horsemen and Skeleton Archer units",
+                "description": "Unit capacity: +5\n\tfor Crypt Ghouls, Fell Bats, Dire Wolves, Carrion, all Skeleton Horsemen and Skeleton Archer units",
                 "key": "cap_tmb_low",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
               },
               {
-                "description": "Unit capacity: +4\n\tfor all Skeleton Chariots, Sepulchral Stalkers, Nehekhara Horsemen, Crypt Ghouls, Nehekhara Warriors, Screaming Skull Catapults, Cairn Wraiths and Crypt Horrors units",
+                "description": "Unit capacity: +4\n\tfor all Skeleton Chariots, Sepulchral Stalkers, Nehekhara Horsemen, Crypt Ghouls, Nehekhara Warriors, Screaming Skull Catapults, Spirit Hosts, Cairn Wraiths and Crypt Horrors units",
                 "key": "cap_tmb_medium",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
               },
               {
-                "description": "Unit capacity: +3\n\tfor all Ushabti, Tomb Scorpion, all Necropolis Knights, Hexwraiths and all Tomb Guard units",
+                "description": "Unit capacity: +3\n\tfor all Ushabti, Morghast, Tomb Scorpion, all Necropolis Knights, Hexwraiths and all Tomb Guard units",
                 "key": "cap_tmb_high",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
               },
               {
-                "description": "Unit capacity: +2\n\tfor Khemrian Warsphinx, Necrosphinx, Hierotitan, Bone Giant and Mortis Engine units",
+                "description": "Unit capacity: +2\n\tfor Khemric Titan, Khemrian Warsphinx, Necrosphinx, Hierotitan, Bone Giant and Mortis Engine units",
                 "key": "cap_tmb_monster",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
               }
@@ -3880,12 +4218,13 @@
                           "duration": 45,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
+                          "imbue_magical": true,
                           "stat_effects": [
                             {
-                              "value": 8,
+                              "value": 10,
                               "stat": "stat_morale",
                               "how": "add",
-                              "description": "+8 Leadership",
+                              "description": "+10 Leadership",
                               "icon": "vanilla3/skins/default/icon_stat_morale"
                             }
                           ],
@@ -3959,12 +4298,13 @@
                           "duration": 45,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
+                          "imbue_magical": true,
                           "stat_effects": [
                             {
-                              "value": 8,
+                              "value": 10,
                               "stat": "stat_morale",
                               "how": "add",
-                              "description": "+8 Leadership",
+                              "description": "+10 Leadership",
                               "icon": "vanilla3/skins/default/icon_stat_morale"
                             }
                           ],
@@ -4275,7 +4615,7 @@
                       "onscreen_name": "Doom & Darkness",
                       "active_time": 45,
                       "effect_range": 0,
-                      "mana_cost": 7,
+                      "mana_cost": 8,
                       "miscast_chance": 0.25,
                       "num_effected_enemy_units": 1,
                       "recharge_time": 60,
@@ -4285,6 +4625,18 @@
                       "target_self": false,
                       "target_intercept_range": 200,
                       "wind_up_time": 3,
+                      "ui_effects": [
+                        {
+                          "key": "wh3_dlc29_terrifies_unit",
+                          "localised_text": "Inflicts  Terror on the target.",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh3_dlc29_does_not_affect_terror_immune_units",
+                          "localised_text": "Does not affect units with immunity to  Terror.",
+                          "effect_state": "negative"
+                        }
+                      ],
                       "phases": [
                         {
                           "icon": "vanilla3/battle_ui/ability_icons/wh_main_spell_death_doom_and_darkness",
@@ -4345,7 +4697,7 @@
                       "onscreen_name": "Doom & Darkness",
                       "active_time": 45,
                       "effect_range": 0,
-                      "mana_cost": 7,
+                      "mana_cost": 8,
                       "miscast_chance": 0.25,
                       "num_effected_enemy_units": 1,
                       "recharge_time": 60,
@@ -4355,6 +4707,18 @@
                       "target_self": false,
                       "target_intercept_range": 200,
                       "wind_up_time": 3,
+                      "ui_effects": [
+                        {
+                          "key": "wh3_dlc29_terrifies_unit",
+                          "localised_text": "Inflicts  Terror on the target.",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh3_dlc29_does_not_affect_terror_immune_units",
+                          "localised_text": "Does not affect units with immunity to  Terror.",
+                          "effect_state": "negative"
+                        }
+                      ],
                       "phases": [
                         {
                           "icon": "vanilla3/battle_ui/ability_icons/wh_main_spell_death_doom_and_darkness",
@@ -5055,11 +5419,6 @@
           {
             "effects": [
               {
-                "key": "invalid_effect",
-                "description": "Invalid Effect",
-                "icon": "vanilla3/campaign_ui/effect_bundles/0_placeholder_effect_bundle"
-              },
-              {
                 "description": "Armour: +5 for all vampiric units\n\t(Lord's army)",
                 "key": "tmb_arkhan_units_armour",
                 "icon": "vanilla3/campaign_ui/effect_bundles/armour"
@@ -5076,8 +5435,6 @@
               }
             ],
             "related_unit_cards": [
-              "tmb_cairn_wraiths",
-              "tmb_crypt_horrors",
               "tmb_ghouls",
               "tmb_mortis_engine",
               "tmb_nagashguard",
@@ -5085,7 +5442,9 @@
               "wh2_dlc09_tmb_cav_hexwraiths",
               "wh2_dlc09_tmb_crypt_ghouls",
               "wh2_dlc09_tmb_dire_wolves",
-              "wh2_dlc09_tmb_fell_bats"
+              "wh2_dlc09_tmb_fell_bats",
+              "tmb_cairn_wraiths",
+              "tmb_crypt_horrors"
             ]
           }
         ],
@@ -5985,12 +6344,15 @@
             ],
             "related_unit_cards": [
               "wh2_dlc09_tmb_cav_hexwraiths",
+              "tmb_cairn_wraiths",
               "wh2_dlc09_tmb_crypt_ghouls",
               "wh2_dlc09_tmb_inf_nehekhara_warriors_ror",
               "wh2_dlc09_tmb_skeleton_archers_ror",
+              "tmb_crypt_horrors",
               "wh2_dlc09_tmb_dire_wolves",
               "wh2_dlc09_tmb_fell_bats",
               "wh_dlc04_vmp_vereks_reavers",
+              "cst_boarding_crew",
               "tmb_black",
               "tmb_bright",
               "tmb_skulls",
@@ -6013,9 +6375,14 @@
               "tmb_cha_alkhazaar",
               "tmb_cha_arch_liche_1",
               "tmb_serpent_guard",
-              "tmb_cairn_wraiths",
-              "tmb_crypt_horrors",
-              "tmb_mortis_engine"
+              "tmb_mortis_engine",
+              "vmp_zombie_dragon",
+              "vmp_blood_dragon",
+              "vmp_red_death_knights",
+              "vmp_black_grail",
+              "vmp_drakenhof_guard",
+              "vmp_grave_halberd",
+              "vmp_spectre_wood"
             ]
           },
           {
@@ -6033,12 +6400,15 @@
             ],
             "related_unit_cards": [
               "wh2_dlc09_tmb_cav_hexwraiths",
+              "tmb_cairn_wraiths",
               "wh2_dlc09_tmb_crypt_ghouls",
               "wh2_dlc09_tmb_inf_nehekhara_warriors_ror",
               "wh2_dlc09_tmb_skeleton_archers_ror",
+              "tmb_crypt_horrors",
               "wh2_dlc09_tmb_dire_wolves",
               "wh2_dlc09_tmb_fell_bats",
               "wh_dlc04_vmp_vereks_reavers",
+              "cst_boarding_crew",
               "tmb_black",
               "tmb_bright",
               "tmb_skulls",
@@ -6061,9 +6431,14 @@
               "tmb_cha_alkhazaar",
               "tmb_cha_arch_liche_1",
               "tmb_serpent_guard",
-              "tmb_cairn_wraiths",
-              "tmb_crypt_horrors",
-              "tmb_mortis_engine"
+              "tmb_mortis_engine",
+              "vmp_zombie_dragon",
+              "vmp_blood_dragon",
+              "vmp_red_death_knights",
+              "vmp_black_grail",
+              "vmp_drakenhof_guard",
+              "vmp_grave_halberd",
+              "vmp_spectre_wood"
             ]
           },
           {
@@ -6081,12 +6456,15 @@
             ],
             "related_unit_cards": [
               "wh2_dlc09_tmb_cav_hexwraiths",
+              "tmb_cairn_wraiths",
               "wh2_dlc09_tmb_crypt_ghouls",
               "wh2_dlc09_tmb_inf_nehekhara_warriors_ror",
               "wh2_dlc09_tmb_skeleton_archers_ror",
+              "tmb_crypt_horrors",
               "wh2_dlc09_tmb_dire_wolves",
               "wh2_dlc09_tmb_fell_bats",
               "wh_dlc04_vmp_vereks_reavers",
+              "cst_boarding_crew",
               "tmb_black",
               "tmb_bright",
               "tmb_skulls",
@@ -6109,9 +6487,14 @@
               "tmb_cha_alkhazaar",
               "tmb_cha_arch_liche_1",
               "tmb_serpent_guard",
-              "tmb_cairn_wraiths",
-              "tmb_crypt_horrors",
-              "tmb_mortis_engine"
+              "tmb_mortis_engine",
+              "vmp_zombie_dragon",
+              "vmp_blood_dragon",
+              "vmp_red_death_knights",
+              "vmp_black_grail",
+              "vmp_drakenhof_guard",
+              "vmp_grave_halberd",
+              "vmp_spectre_wood"
             ]
           }
         ],
@@ -6645,7 +7028,7 @@
     "armour": 90,
     "missile_block_chance": 0,
     "morale": 80,
-    "damage_mod_flame": -25,
+    "damage_mod_flame": -20,
     "damage_mod_magic": 0,
     "damage_mod_physical": 0,
     "damage_mod_missile": 15,
@@ -7081,6 +7464,11 @@
         "description": " Vampire Counts units\n\t  Vampiric corruption\n\t  Corrupted Tomb Kings landmarks and technologies\n\t  Unique army stance",
         "key": "wh2_dlc09_effect_book_vampire_units",
         "icon": "vanilla3/campaign_ui/effect_bundles/wh_main_vmp_vampire_counts/variable_upkeep"
+      },
+      {
+        "description": "Starts with the 9th Book of Nagash in his possession",
+        "key": "wh3_dlc29_effect_arkhan_starting_book_dummy",
+        "icon": "vanilla3/campaign_ui/effect_bundles/books_of_nagash"
       },
       {
         "description": "Army capacity: +1",
@@ -7548,12 +7936,13 @@
                         "duration": 45,
                         "effect_type": "positive",
                         "is_hidden_in_ui": false,
+                        "imbue_magical": true,
                         "stat_effects": [
                           {
-                            "value": 8,
+                            "value": 10,
                             "stat": "stat_morale",
                             "how": "add",
-                            "description": "+8 Leadership",
+                            "description": "+10 Leadership",
                             "icon": "vanilla3/skins/default/icon_stat_morale"
                           }
                         ],
@@ -7703,8 +8092,8 @@
                     ],
                     "ui_effects": [
                       {
-                        "key": "wh_heal_total_15",
-                        "localised_text": "Restores up to 15% Hit Points",
+                        "key": "wh_heal_total_20",
+                        "localised_text": "Restores up to 20% Hit Points",
                         "effect_state": "positive"
                       },
                       {
@@ -7779,7 +8168,7 @@
             {
               "effects": [
                 {
-                  "description": "Casualty replenishment rate: +6%\n\t(Lord's army)",
+                  "description": "Casualty replenishment rate: +5%\n\t(Lord's army)",
                   "key": "wh_main_effect_force_all_campaign_replenishment_rate",
                   "icon": "vanilla3/campaign_ui/effect_bundles/replenishment"
                 },
@@ -7789,7 +8178,7 @@
                   "icon": "vanilla3/campaign_ui/effect_bundles/army"
                 },
                 {
-                  "description": "Missile strength: +15% for Casket of Souls units\n\t(Lord's army)",
+                  "description": "Missile strength: +20% for Casket of Souls units\n\t(Lord's army)",
                   "key": "wh2_dlc09_effect_force_stat_missile_damage_tmb_casket_of_souls",
                   "icon": "vanilla3/campaign_ui/effect_bundles/ranged_damage"
                 }

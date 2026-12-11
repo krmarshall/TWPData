@@ -63,11 +63,6 @@
                         "effect_state": "positive"
                       },
                       {
-                        "key": "wh_projectile_number_8",
-                        "localised_text": "Projectiles: 8",
-                        "effect_state": "positive"
-                      },
-                      {
                         "key": "wh_projectile_aoe_6",
                         "localised_text": "Explosion area of effect: 6m",
                         "effect_state": "positive"
@@ -95,6 +90,9 @@
                 }
               ]
             }
+          ],
+          "related_unit_cards": [
+            "chd_great_taurus_ror"
           ]
         },
         "required_tech_node_keys": [
@@ -118,7 +116,103 @@
               "description": "Maximum active Hell-Forge Forgecraft Options: +2",
               "key": "wh3_dlc23_effect_chd_hellforge_cap_mod_all",
               "icon": "vanilla3/campaign_ui/effect_bundles/chd_hellforge"
+            },
+            {
+              "description": "Passive ability: \"Final Sacrifice\" for Labourers units",
+              "key": "wh_effect_enable_chd_passive_death_explode_labourer",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_character",
+              "related_abilities": [
+                {
+                  "effect": "wh_effect_enable_chd_passive_death_explode_labourer",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "chd_passive_death_explode",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc11_unit_passive_gaseous_demise",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Final Sacrifice",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "ui_effects": [
+                      {
+                        "key": "wh3_dlc24_explode_on_entity_death",
+                        "localised_text": "Entities explode on death",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh2_dlc12_spell_friendly_fire_aoe",
+                        "localised_text": "Does not affect friendly troops",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "vortex": {
+                      "vortex_key": "chd_passive_death_explode",
+                      "duration": 1,
+                      "damage": 10,
+                      "damage_ap": 0,
+                      "goal_radius": 5,
+                      "movement_speed": 0,
+                      "delay": 0,
+                      "affects_allies": false,
+                      "is_flaming": true,
+                      "contact_effect": {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_dlc06_unit_contact_flammable",
+                        "order": 1,
+                        "target_enemies": true,
+                        "target_self": false,
+                        "target_friends": false,
+                        "duration": 10,
+                        "effect_type": "negative",
+                        "onscreen_name": "On Fire!",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.8,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.8 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": -15,
+                            "stat": "stat_weakness_flame",
+                            "how": "add",
+                            "description": "-15 Weakness to Fire Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_flaming"
+                          },
+                          {
+                            "value": 0.9,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x0.9 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 0.9,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x0.9 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
             }
+          ],
+          "related_unit_cards": [
+            "chd_orc_labourers_ror"
           ]
         },
         "required_tech_node_keys": [
@@ -274,19 +368,14 @@
                     "wind_up_time": 3,
                     "ui_effects": [
                       {
-                        "key": "wh2_main_all_magical_and_flaming_medium",
-                        "localised_text": "Causes moderate magical & fire damage",
-                        "effect_state": "positive"
-                      },
-                      {
                         "key": "wh_main_all_strong_against_units",
                         "localised_text": "Strong vs multiple units",
                         "effect_state": "positive"
                       },
                       {
-                        "key": "wh_main_all_weak_against_single",
-                        "localised_text": "Weak vs a single combatant",
-                        "effect_state": "negative"
+                        "key": "wh_projectile_aoe_7",
+                        "localised_text": "Explosion area of effect: 7m",
+                        "effect_state": "positive"
                       }
                     ],
                     "bombardment": {
@@ -296,8 +385,8 @@
                       "start_time": 0.1,
                       "projectile_type": {
                         "key": "wh3_dlc23_lord_abilities_flame_and_shadow",
-                        "damage": 12,
-                        "ap_damage": 24,
+                        "damage": 10,
+                        "ap_damage": 30,
                         "shockwave_radius": 1,
                         "effective_range": 40,
                         "base_reload_time": 1,
@@ -314,7 +403,7 @@
                           "is_flaming": true
                         }
                       },
-                      "num_projectiles": 6
+                      "num_projectiles": 10
                     }
                   }
                 },
@@ -505,11 +594,6 @@
                         "effect_state": "positive"
                       },
                       {
-                        "key": "wh_projectile_number_1",
-                        "localised_text": "Projectiles: 1",
-                        "effect_state": "positive"
-                      },
-                      {
                         "key": "wh_projectile_aoe_25",
                         "localised_text": "Explosion area of effect: 25m",
                         "effect_state": "positive"
@@ -571,11 +655,6 @@
                       {
                         "key": "wh_main_all_strong_against_units",
                         "localised_text": "Strong vs multiple units",
-                        "effect_state": "positive"
-                      },
-                      {
-                        "key": "wh_projectile_number_1",
-                        "localised_text": "Projectiles: 1",
                         "effect_state": "positive"
                       },
                       {
@@ -701,11 +780,6 @@
                       {
                         "key": "wh_main_all_strong_against_units",
                         "localised_text": "Strong vs multiple units",
-                        "effect_state": "positive"
-                      },
-                      {
-                        "key": "wh_projectile_number_1",
-                        "localised_text": "Projectiles: 1",
                         "effect_state": "positive"
                       },
                       {
@@ -944,6 +1018,9 @@
               "key": "wh3_dlc23_effect_force_stat_ward_save_chd_lammasu_taurus",
               "icon": "sfo3/campaign_ui/effect_bundles/resistance_ward_save"
             }
+          ],
+          "related_unit_cards": [
+            "chd_great_taurus_ror"
           ]
         },
         "required_tech_node_keys": [
@@ -1099,7 +1176,7 @@
                     "onscreen_name": "Aspect of the Dread Knight Upgraded",
                     "active_time": 30,
                     "effect_range": 40,
-                    "mana_cost": 9,
+                    "mana_cost": 8,
                     "miscast_chance": 0.5,
                     "recharge_time": 30,
                     "target_enemies": false,
@@ -1113,11 +1190,6 @@
                         "key": "wh_main_spell_upgraded_added_effect_range",
                         "localised_text": "Added effect area",
                         "effect_state": "magic"
-                      },
-                      {
-                        "key": "wh_main_spell_upgraded_duration",
-                        "localised_text": "Extended effect duration",
-                        "effect_state": "magic"
                       }
                     ],
                     "phases": [
@@ -1130,12 +1202,13 @@
                         "duration": 30,
                         "effect_type": "positive",
                         "is_hidden_in_ui": false,
+                        "imbue_magical": true,
                         "stat_effects": [
                           {
-                            "value": 16,
+                            "value": 20,
                             "stat": "stat_morale",
                             "how": "add",
-                            "description": "+16 Leadership",
+                            "description": "+20 Leadership",
                             "icon": "vanilla3/skins/default/icon_stat_morale"
                           }
                         ],
@@ -1187,6 +1260,16 @@
                         "key": "wh_main_spell_upgraded_added_effect_range",
                         "localised_text": "Added effect area",
                         "effect_state": "magic"
+                      },
+                      {
+                        "key": "wh3_dlc29_terrifies_unit",
+                        "localised_text": "Inflicts  Terror on the target.",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh3_dlc29_does_not_affect_terror_immune_units",
+                        "localised_text": "Does not affect units with immunity to  Terror.",
+                        "effect_state": "negative"
                       }
                     ],
                     "phases": [
@@ -1272,7 +1355,7 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/chd_conclave_influence"
             },
             {
-              "description": "Winds of Magic power reserve: +1 per turn",
+              "description": "Winds of Magic power reserve: +2 per turn",
               "key": "wh3_main_effect_winds_of_magic_technology",
               "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
             }
@@ -1544,6 +1627,13 @@
                         "stat_effects": [
                           {
                             "value": 0.5,
+                            "stat": "scalar_charge_speed",
+                            "how": "mult",
+                            "description": "x0.5 Charge Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 0.5,
                             "stat": "scalar_speed",
                             "how": "mult",
                             "description": "x0.5 Speed",
@@ -1606,11 +1696,6 @@
                       {
                         "key": "wh_main_all_strong_against_units",
                         "localised_text": "Strong vs multiple units",
-                        "effect_state": "positive"
-                      },
-                      {
-                        "key": "wh_projectile_number_4",
-                        "localised_text": "Projectiles: 4",
                         "effect_state": "positive"
                       },
                       {
@@ -1733,6 +1818,7 @@
                     "effect_range": 0,
                     "mana_cost": 26,
                     "miscast_chance": 0.5,
+                    "num_effected_enemy_units": 1,
                     "recharge_time": 100,
                     "target_enemies": true,
                     "target_friends": false,
@@ -2178,6 +2264,10 @@
               "key": "wh3_dlc23_effect_physical_resist_chd_kdaai",
               "icon": "sfo3/campaign_ui/effect_bundles/resistance_physical"
             }
+          ],
+          "related_unit_cards": [
+            "chd_kdaai_fireborn_ror",
+            "chd_kdaai_destroyer_ror"
           ]
         },
         "required_tech_node_keys": [
@@ -2360,10 +2450,73 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/military_spending"
             },
             {
-              "description": "Leadership: +10 for Labourer units",
+              "description": "Leadership: +5 for Labourer units",
               "key": "wh3_dlc23_effect_force_stat_leadership_chd_labourers",
               "icon": "vanilla3/campaign_ui/effect_bundles/morale"
+            },
+            {
+              "description": "Passive ability: \"Overzealous Defence\" for Labour units",
+              "key": "wh_effect_enable_wh_passive_healthy_defence_wh3_dlc23_chd_labourer_units",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_character",
+              "related_abilities": [
+                {
+                  "effect": "wh_effect_enable_wh_passive_healthy_defence_wh3_dlc23_chd_labourer_units",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_passive_healthy_defence",
+                    "icon_name": "sfo3/battle_ui/ability_icons/wh_passive_healthy_defence",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Overzealous Defence",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Hit Points greater than 75%"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/wh_passive_healthy_defence",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 10,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "+10 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": 10,
+                            "stat": "stat_resistance_physical",
+                            "how": "add",
+                            "description": "+10 Physical Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_physical"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
             }
+          ],
+          "related_unit_cards": [
+            "chd_orc_labourers_ror"
           ]
         }
       },
@@ -2390,6 +2543,10 @@
               "key": "wh3_dlc23_effect_force_stat_weapon_strength_chd_kdaai_destroyer",
               "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage"
             }
+          ],
+          "related_unit_cards": [
+            "chd_kdaai_fireborn_ror",
+            "chd_kdaai_destroyer_ror"
           ]
         },
         "required_tech_node_keys": [
@@ -2486,6 +2643,10 @@
               "key": "wh3_dlc23_effect_force_stat_melee_defence_chd_labourers_hobgoblins",
               "icon": "vanilla3/campaign_ui/effect_bundles/defence"
             }
+          ],
+          "related_unit_cards": [
+            "chd_hobgoblin_archers_ror",
+            "chd_orc_labourers_ror"
           ]
         },
         "required_tech_node_keys": [
@@ -2523,6 +2684,9 @@
               "key": "wh3_dlc23_effect_force_recruit_rank_chd_chaos_dwarf_infantry",
               "icon": "vanilla3/campaign_ui/effect_bundles/experience"
             }
+          ],
+          "related_unit_cards": [
+            "chd_chaos_dwarf_warriors_zhatan"
           ]
         },
         "required_tech_node_keys": [
@@ -2696,6 +2860,11 @@
               "description": "Attrition: -10% when under siege",
               "key": "wh_main_effect_force_army_campaign_siege_defend_attrition",
               "icon": "vanilla3/campaign_ui/effect_bundles/attrition"
+            },
+            {
+              "description": "Physical resistance: 5% when defending",
+              "key": "wh_effect_defending_res_physical",
+              "icon": "sfo3/campaign_ui/effect_bundles/resistance_physical"
             }
           ]
         },
@@ -2733,6 +2902,14 @@
               "key": "chd_effect_allied_reload",
               "icon": "vanilla3/campaign_ui/effect_bundles/icon_stat_reload_time_force"
             }
+          ],
+          "related_unit_cards": [
+            "chd_great_taurus_ror",
+            "chd_kdaai_fireborn_ror",
+            "chd_hobgoblin_archers_ror",
+            "chd_orc_labourers_ror",
+            "chd_kdaai_destroyer_ror",
+            "chd_chaos_dwarf_warriors_zhatan"
           ]
         },
         "required_tech_node_keys": [
@@ -2768,6 +2945,14 @@
               "key": "chd_effect_allied_reload",
               "icon": "vanilla3/campaign_ui/effect_bundles/icon_stat_reload_time_force"
             }
+          ],
+          "related_unit_cards": [
+            "chd_great_taurus_ror",
+            "chd_kdaai_fireborn_ror",
+            "chd_hobgoblin_archers_ror",
+            "chd_orc_labourers_ror",
+            "chd_kdaai_destroyer_ror",
+            "chd_chaos_dwarf_warriors_zhatan"
           ]
         },
         "required_tech_node_keys": [
@@ -2791,6 +2976,11 @@
           "onscreen_name": "Finest Leaders",
           "short_description": "\"Now we'll see what remains of this world. Only the strong will survive.\"",
           "effects": [
+            {
+              "description": "[HIDDEN - do not translate] Used to increase lord rank when replacing a lord (target the effect at forces factionwide) - use in conjunction with a shown effect that targets provinces factionwide",
+              "key": "wh_main_faction_xp_increase_generals_hidden",
+              "icon": ""
+            },
             {
               "description": "Lord recruit rank: +2",
               "key": "wh_main_faction_xp_increase_generals",
@@ -2864,6 +3054,14 @@
               "key": "chd_effect_allied_upkeep",
               "icon": "vanilla3/campaign_ui/effect_bundles/military_spending"
             }
+          ],
+          "related_unit_cards": [
+            "chd_great_taurus_ror",
+            "chd_kdaai_fireborn_ror",
+            "chd_hobgoblin_archers_ror",
+            "chd_orc_labourers_ror",
+            "chd_kdaai_destroyer_ror",
+            "chd_chaos_dwarf_warriors_zhatan"
           ]
         },
         "required_tech_node_keys": [
@@ -2914,7 +3112,7 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/public_order"
             },
             {
-              "description": "Income from raiding: +10%",
+              "description": "Income from raiding: +20%",
               "key": "wh_main_effect_force_all_campaign_raid_income",
               "icon": "vanilla3/campaign_ui/effect_bundles/income"
             }
@@ -3000,6 +3198,14 @@
               "key": "chd_effect_allied_upkeep",
               "icon": "vanilla3/campaign_ui/effect_bundles/military_spending"
             }
+          ],
+          "related_unit_cards": [
+            "chd_great_taurus_ror",
+            "chd_kdaai_fireborn_ror",
+            "chd_hobgoblin_archers_ror",
+            "chd_orc_labourers_ror",
+            "chd_kdaai_destroyer_ror",
+            "chd_chaos_dwarf_warriors_zhatan"
           ]
         },
         "required_tech_node_keys": [
@@ -3234,7 +3440,7 @@
           "short_description": "A very hungry wild animal moves quicker and savages their prey with greatly increased vigour.",
           "effects": [
             {
-              "description": "Speed: +5% for Hobgoblin Wolf Raiders units",
+              "description": "Speed: +10% for Hobgoblin Wolf Raiders units",
               "key": "wh3_dlc23_effect_force_stat_speed_chd_hobgoblin_wolf_raiders",
               "icon": "vanilla3/campaign_ui/effect_bundles/battle_movement"
             },
@@ -3271,10 +3477,19 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/military_spending"
             },
             {
+              "description": "Leadership: +5 for Labourer units",
+              "key": "wh3_dlc23_effect_force_stat_leadership_chd_labourers",
+              "icon": "vanilla3/campaign_ui/effect_bundles/morale"
+            },
+            {
               "description": "Melee attack: +4 for Labourers and Hobgoblin Infantry units",
               "key": "wh3_dlc23_effect_force_stat_melee_attack_chd_labourer_hobgoblin_infantry",
               "icon": "vanilla3/campaign_ui/effect_bundles/melee"
             }
+          ],
+          "related_unit_cards": [
+            "chd_hobgoblin_archers_ror",
+            "chd_orc_labourers_ror"
           ]
         }
       },
@@ -3307,6 +3522,9 @@
               "key": "wh3_dlc23_effect_force_stat_melee_defence_chd_melee_chaos_dwarfs",
               "icon": "vanilla3/campaign_ui/effect_bundles/defence"
             }
+          ],
+          "related_unit_cards": [
+            "chd_chaos_dwarf_warriors_zhatan"
           ]
         }
       },

@@ -28,22 +28,22 @@
               "mass": 1750,
               "size": "medium",
               "hit_points": 0,
-              "bonus_hit_points": 4432,
-              "armour": 55,
+              "bonus_hit_points": 6500,
+              "armour": 50,
               "missile_block_chance": 0,
-              "morale": 65,
-              "damage_mod_flame": -15,
+              "morale": 75,
+              "damage_mod_flame": -20,
               "damage_mod_magic": 0,
               "damage_mod_physical": 0,
               "damage_mod_missile": 15,
               "damage_mod_all": 0,
               "melee_attack": 45,
-              "melee_defence": 40,
+              "melee_defence": 35,
               "charge_bonus": 45,
               "bonus_v_large": 0,
               "bonus_v_infantry": 0,
-              "damage": 240,
-              "ap_damage": 160,
+              "damage": 250,
+              "ap_damage": 150,
               "splash_target_size_limit": "small",
               "splash_attack_max_attacks": 4,
               "melee_attack_interval": 4,
@@ -71,6 +71,373 @@
                   "description": "Undead",
                   "bullet_text": "Undead units cannot be routed, but take damage when their Leadership is broken.\n\t\n\tUndead units also have:\n\t Fear and Terror Immunity\n\t\n\tUndead units may also have their hit points restored by special characters such as the Vampire Counts Necromancer.",
                   "icon": "sfo3/campaign_ui/effect_bundles/attribute_undead"
+                },
+                {
+                  "key": "flanking_immune",
+                  "description": "Immune to Flanking",
+                  "bullet_text": "This unit takes no penalties when flanked.",
+                  "icon": "sfo3/battle_ui/ability_icons/flanking_immune"
+                }
+              ],
+              "abilities": [
+                {
+                  "unit_ability": {
+                    "key": "tmb_active_herald_1",
+                    "icon_name": "sfo3/battle_ui/ability_icons/tmb_active_herald_1",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Banner of Usirian",
+                    "effect_range": 75,
+                    "recharge_time": 60,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 75,
+                    "ui_effects": [
+                      {
+                        "key": "tmb_active_herald_1_exclusive",
+                        "localised_text": "Mutually exclusive with Banner of Ptra",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh_self_not",
+                        "localised_text": "Does not affect self",
+                        "effect_state": "negative"
+                      },
+                      {
+                        "key": "wh_intensity_kills_nearby_300",
+                        "localised_text": "Effect intensity increases with each nearby entity death (300)",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/tmb_active_herald_1",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": false,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 1.2,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x1.2 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 20,
+                            "stat": "stat_resistance_missile",
+                            "how": "add",
+                            "description": "+20 Missile Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_missile"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "tmb_active_herald_2",
+                    "icon_name": "sfo3/battle_ui/ability_icons/tmb_active_herald_2",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Banner of Ptra",
+                    "effect_range": 75,
+                    "recharge_time": 60,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 75,
+                    "ui_effects": [
+                      {
+                        "key": "tmb_active_herald_2_exclusive",
+                        "localised_text": "Mutually exclusive with Banner of Usirian",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh_self_not",
+                        "localised_text": "Does not affect self",
+                        "effect_state": "negative"
+                      },
+                      {
+                        "key": "wh_intensity_kills_nearby_300",
+                        "localised_text": "Effect intensity increases with each nearby entity death (300)",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/tmb_active_herald_2",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": false,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 10,
+                            "stat": "stat_damage_reflection",
+                            "how": "add",
+                            "description": "+10 Melee Damage Reflection",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_reflection"
+                          },
+                          {
+                            "value": 30,
+                            "stat": "stat_resistance_flame",
+                            "how": "add",
+                            "description": "+30 Flame Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_fire"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh2_dlc09_unit_passive_guardian",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc09_unit_passive_guardian",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_ward_save",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_ward_saves",
+                      "onscreen_name": "Ward Save (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Guardian",
+                    "effect_range": 40,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "target_if": [
+                      "Unit is a Lord or Hero"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "wh_pro04_unit_passive_guardian",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": false,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 15,
+                            "stat": "stat_resistance_physical",
+                            "how": "add",
+                            "description": "+15 Physical Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_physical"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh2_dlc09_unit_passive_unstable_mark_ii_sand",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Disintegrating",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is shattered"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "wh2_dlc09_unit_passive_unstable_mark_ii_sand",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 50,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh2_dlc09_unit_passive_unstable_sand",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Crumbling",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is broken"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "wh2_dlc09_unit_passive_unstable_sand",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 5,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2,
+                        "stat_effects": [
+                          {
+                            "value": 0.75,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.75 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "-25 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_armour",
+                            "how": "add",
+                            "description": "-25 Armour",
+                            "icon": "vanilla3/skins/default/icon_stat_armour"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_main_unit_passive_single_entity",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_hex",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+                      "onscreen_name": "Hex"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Wounds",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "onscreen_name": "Wounded!",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.8,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.8 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x0.8 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 1.1,
+                            "stat": "scalar_miscast_chance",
+                            "how": "mult",
+                            "description": "x1.1 Miscast Chance",
+                            "icon": "vanilla3/skins/default/icon_stat_miscast"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x0.8 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          },
+                          {
+                            "value": -20,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "-20 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ]
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -104,17 +471,17 @@
               "mass": 1500,
               "size": "medium",
               "hit_points": 0,
-              "bonus_hit_points": 4888,
+              "bonus_hit_points": 7250,
               "armour": 80,
               "missile_block_chance": 0,
-              "morale": 65,
-              "damage_mod_flame": -15,
+              "morale": 75,
+              "damage_mod_flame": -20,
               "damage_mod_magic": 0,
               "damage_mod_physical": 0,
               "damage_mod_missile": 15,
               "damage_mod_all": 0,
-              "melee_attack": 30,
-              "melee_defence": 24,
+              "melee_attack": 35,
+              "melee_defence": 35,
               "charge_bonus": 80,
               "bonus_v_large": 0,
               "bonus_v_infantry": 30,
@@ -147,6 +514,373 @@
                   "description": "Undead",
                   "bullet_text": "Undead units cannot be routed, but take damage when their Leadership is broken.\n\t\n\tUndead units also have:\n\t Fear and Terror Immunity\n\t\n\tUndead units may also have their hit points restored by special characters such as the Vampire Counts Necromancer.",
                   "icon": "sfo3/campaign_ui/effect_bundles/attribute_undead"
+                },
+                {
+                  "key": "flanking_immune",
+                  "description": "Immune to Flanking",
+                  "bullet_text": "This unit takes no penalties when flanked.",
+                  "icon": "sfo3/battle_ui/ability_icons/flanking_immune"
+                }
+              ],
+              "abilities": [
+                {
+                  "unit_ability": {
+                    "key": "tmb_active_herald_1",
+                    "icon_name": "sfo3/battle_ui/ability_icons/tmb_active_herald_1",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Banner of Usirian",
+                    "effect_range": 75,
+                    "recharge_time": 60,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 75,
+                    "ui_effects": [
+                      {
+                        "key": "tmb_active_herald_1_exclusive",
+                        "localised_text": "Mutually exclusive with Banner of Ptra",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh_self_not",
+                        "localised_text": "Does not affect self",
+                        "effect_state": "negative"
+                      },
+                      {
+                        "key": "wh_intensity_kills_nearby_300",
+                        "localised_text": "Effect intensity increases with each nearby entity death (300)",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/tmb_active_herald_1",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": false,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 1.2,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x1.2 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 20,
+                            "stat": "stat_resistance_missile",
+                            "how": "add",
+                            "description": "+20 Missile Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_missile"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "tmb_active_herald_2",
+                    "icon_name": "sfo3/battle_ui/ability_icons/tmb_active_herald_2",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Banner of Ptra",
+                    "effect_range": 75,
+                    "recharge_time": 60,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 75,
+                    "ui_effects": [
+                      {
+                        "key": "tmb_active_herald_2_exclusive",
+                        "localised_text": "Mutually exclusive with Banner of Usirian",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh_self_not",
+                        "localised_text": "Does not affect self",
+                        "effect_state": "negative"
+                      },
+                      {
+                        "key": "wh_intensity_kills_nearby_300",
+                        "localised_text": "Effect intensity increases with each nearby entity death (300)",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/tmb_active_herald_2",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": false,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 10,
+                            "stat": "stat_damage_reflection",
+                            "how": "add",
+                            "description": "+10 Melee Damage Reflection",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_reflection"
+                          },
+                          {
+                            "value": 30,
+                            "stat": "stat_resistance_flame",
+                            "how": "add",
+                            "description": "+30 Flame Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_fire"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh2_dlc09_unit_passive_guardian",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc09_unit_passive_guardian",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_ward_save",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_ward_saves",
+                      "onscreen_name": "Ward Save (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Guardian",
+                    "effect_range": 40,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "target_if": [
+                      "Unit is a Lord or Hero"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "wh_pro04_unit_passive_guardian",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": false,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 15,
+                            "stat": "stat_resistance_physical",
+                            "how": "add",
+                            "description": "+15 Physical Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_physical"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh2_dlc09_unit_passive_unstable_mark_ii_sand",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Disintegrating",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is shattered"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "wh2_dlc09_unit_passive_unstable_mark_ii_sand",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 50,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh2_dlc09_unit_passive_unstable_sand",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Crumbling",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is broken"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "wh2_dlc09_unit_passive_unstable_sand",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 5,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2,
+                        "stat_effects": [
+                          {
+                            "value": 0.75,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.75 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "-25 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_armour",
+                            "how": "add",
+                            "description": "-25 Armour",
+                            "icon": "vanilla3/skins/default/icon_stat_armour"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_main_unit_passive_single_entity",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_hex",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+                      "onscreen_name": "Hex"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Wounds",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "onscreen_name": "Wounded!",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.8,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.8 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x0.8 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 1.1,
+                            "stat": "scalar_miscast_chance",
+                            "how": "mult",
+                            "description": "x1.1 Miscast Chance",
+                            "icon": "vanilla3/skins/default/icon_stat_miscast"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x0.8 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          },
+                          {
+                            "value": -20,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "-20 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ]
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -356,7 +1090,7 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "Last in Defeat",
-                      "effect_range": 35,
+                      "effect_range": 30,
                       "num_effected_friendly_units": 1,
                       "target_enemies": false,
                       "target_friends": false,
@@ -364,7 +1098,10 @@
                       "target_self": false,
                       "target_intercept_range": 0,
                       "target_if": [
-                        "Unit is a Lord or Hero"
+                        "Unit is a Lord or Hero",
+                        "Entity size is small",
+                        "Unit is not Lord or Hero",
+                        "Leadership is higher than 50% of base"
                       ],
                       "phases": [
                         {
@@ -376,6 +1113,15 @@
                           "duration": -1,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": 10,
+                              "stat": "stat_resistance_all",
+                              "how": "add",
+                              "description": "+10 Damage Resistance ",
+                              "icon": "vanilla3/battle_ui/ability_icons/resistance_ward_save"
+                            }
+                          ],
                           "attributes": [
                             {
                               "key": "cannot_die",
@@ -442,7 +1188,11 @@
                       "target_friends": false,
                       "target_ground": false,
                       "target_self": false,
-                      "target_intercept_range": 0,
+                      "target_intercept_range": 20,
+                      "enabled_if": [
+                        "In melee",
+                        "Terror causing unit in range"
+                      ],
                       "phases": [
                         {
                           "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_hero_passive_lethal_duelist",
@@ -452,7 +1202,24 @@
                           "target_friends": false,
                           "duration": -1,
                           "effect_type": "positive",
-                          "is_hidden_in_ui": false
+                          "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": 200,
+                              "stat": "stat_melee_damage_ap",
+                              "how": "add",
+                              "description": "+200 Armour-Piercing Weapon Damage",
+                              "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                            }
+                          ],
+                          "attributes": [
+                            {
+                              "key": "encourages",
+                              "description": "Removes Encourage",
+                              "bullet_text": "This unit provides a leadership bonus to nearby allies. Units within range of both the Lord's aura and an encouraging unit will receive the larger of the two bonuses.",
+                              "icon": "sfo3/campaign_ui/effect_bundles/attribute_encourages"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -512,6 +1279,9 @@
                       "target_ground": false,
                       "target_self": false,
                       "target_intercept_range": 0,
+                      "enabled_if": [
+                        "The Lord has not been routed or killed"
+                      ],
                       "phases": [
                         {
                           "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_hero_passive_sacred_oath",
@@ -595,12 +1365,19 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "Endless Service",
-                      "effect_range": 55,
+                      "effect_range": 75,
                       "target_enemies": false,
                       "target_friends": false,
                       "target_ground": false,
                       "target_self": false,
                       "target_intercept_range": 0,
+                      "ui_effects": [
+                        {
+                          "key": "wh_intensity_time_melee_120",
+                          "localised_text": "Effect intensity increases with time spent engaged in melee (120s)",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "phases": [
                         {
                           "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_hero_passive_champion_of_service",
@@ -610,7 +1387,16 @@
                           "target_friends": true,
                           "duration": -1,
                           "effect_type": "positive",
-                          "is_hidden_in_ui": false
+                          "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": 15,
+                              "stat": "stat_morale",
+                              "how": "add",
+                              "description": "+15 Leadership",
+                              "icon": "vanilla3/skins/default/icon_stat_morale"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -647,9 +1433,69 @@
                 "icon": "sfo3/campaign_ui/effect_bundles/resistance_ward_save"
               },
               {
-                "description": "Casualty replenishment rate: +10%\n\t(accompanying Lord)",
+                "description": "Casualty replenishment rate: +5%\n\t(accompanying Lord)",
                 "key": "wh_main_effect_force_all_campaign_replenishment_rate",
                 "icon": "vanilla3/campaign_ui/effect_bundles/replenishment"
+              },
+              {
+                "description": "Ability: \"Icon of the King\"",
+                "key": "wh3_dlc29_effect_ability_enable_icon_of_the_king",
+                "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+                "related_abilities": [
+                  {
+                    "effect": "wh3_dlc29_effect_ability_enable_icon_of_the_king",
+                    "bonus_value_id": "enable",
+                    "unit_ability": {
+                      "key": "wh3_dlc29_item_abilities_icon_of_the_king",
+                      "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc29_item_abilities_icon_of_the_king",
+                      "overpower_option": "",
+                      "type": {
+                        "key": "wh_type_regeneration",
+                        "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_regeneration",
+                        "onscreen_name": "Regeneration"
+                      },
+                      "is_hidden_in_ui": false,
+                      "onscreen_name": "Icon of the King",
+                      "active_time": 30,
+                      "effect_range": 40,
+                      "num_uses": 3,
+                      "recharge_time": 120,
+                      "target_enemies": false,
+                      "target_friends": false,
+                      "target_ground": false,
+                      "target_self": false,
+                      "target_intercept_range": 0,
+                      "target_if": [
+                        "Undead",
+                        "Unit is not Lord or Hero"
+                      ],
+                      "ui_effects": [
+                        {
+                          "key": "wh_heal_total_12",
+                          "localised_text": "Restores up to 12% Hit Points",
+                          "effect_state": "positive"
+                        }
+                      ],
+                      "phases": [
+                        {
+                          "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_item_abilities_icon_of_the_king",
+                          "order": 1,
+                          "target_enemies": false,
+                          "target_self": true,
+                          "target_friends": true,
+                          "duration": 30,
+                          "effect_type": "positive",
+                          "is_hidden_in_ui": false,
+                          "fatigue_change_ratio": -0.01,
+                          "heal_amount": 0.004,
+                          "hp_change_frequency": 1,
+                          "resurrect": true,
+                          "max_damaged_entities": 25
+                        }
+                      ]
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -1426,7 +2272,254 @@
         ]
       }
     ],
-    [],
+    [
+      {
+        "key": "hero_champion_1_tmb_herald",
+        "image_path": "vanilla3/campaign_ui/skills/character_ward_save",
+        "character_skill_key": "hero_dignitary_1",
+        "tier": 10,
+        "indent": 4,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Renowned",
+        "localised_description": "A legendary presence, on the battlefield and off.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Vigour loss reduction: -10%",
+                "key": "wh_main_effect_force_stat_vigour_loss_reduction",
+                "icon": "vanilla3/campaign_ui/effect_bundles/vigour"
+              },
+              {
+                "description": "Spell resistance: 10%",
+                "key": "wh_main_effect_character_stat_magic_resistance",
+                "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
+              }
+            ],
+            "unlocked_at_rank": 10
+          }
+        ],
+        "right_arrow": true
+      },
+      {
+        "key": "hero_champion_2_tmb_herald",
+        "image_path": "vanilla3/campaign_ui/skills/character_agent",
+        "character_skill_key": "hero_champion_2",
+        "tier": 11,
+        "indent": 4,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Intimidating",
+        "localised_description": "You think a dagger in my back is going to kill me? Ha! It’s just going to make me mad.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Enemy Hero action success chance: -3%",
+                "key": "wh_main_effect_agent_action_success_chance_enemy",
+                "icon": "vanilla3/campaign_ui/effect_bundles/agent"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Enemy Hero action success chance: -6%",
+                "key": "wh_main_effect_agent_action_success_chance_enemy",
+                "icon": "vanilla3/campaign_ui/effect_bundles/agent"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Enemy Hero action success chance: -12%",
+                "key": "wh_main_effect_agent_action_success_chance_enemy",
+                "icon": "vanilla3/campaign_ui/effect_bundles/agent"
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "hero_champion_1_tmb_herald"
+        ],
+        "boxed": true
+      },
+      {
+        "key": "hero_champion_3_tmb_herald",
+        "image_path": "vanilla3/campaign_ui/skills/character_morale",
+        "character_skill_key": "hero_dignitary_3",
+        "tier": 12,
+        "indent": 4,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Inspirational",
+        "localised_description": "We all must fight, no matter our station.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Character's aura leadership effect: +2",
+                "key": "wh_main_effect_character_stat_aura_leadership_effect",
+                "icon": "vanilla3/campaign_ui/effect_bundles/morale_character"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Character's aura leadership effect: +4",
+                "key": "wh_main_effect_character_stat_aura_leadership_effect",
+                "icon": "vanilla3/campaign_ui/effect_bundles/morale_character"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Character's aura leadership effect: +8",
+                "key": "wh_main_effect_character_stat_aura_leadership_effect",
+                "icon": "vanilla3/campaign_ui/effect_bundles/morale_character"
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "hero_champion_1_tmb_herald"
+        ],
+        "boxed": true
+      },
+      {
+        "key": "hero_champion_4_tmb_herald",
+        "image_path": "vanilla3/campaign_ui/skills/campaign_wound_time",
+        "character_skill_key": "hero_dignitary_4",
+        "tier": 13,
+        "indent": 4,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Retinue: Quartermaster",
+        "localised_description": "I’ve managed to procure some additional supplies for the troops, my lord.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Attrition: -6% casualties suffered from all attrition\n\t(own armies in region)",
+                "key": "wh_main_effect_force_army_campaign_attrition_all_resistance",
+                "icon": "vanilla3/campaign_ui/effect_bundles/attrition"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Attrition: -12% casualties suffered from all attrition\n\t(own armies in region)",
+                "key": "wh_main_effect_force_army_campaign_attrition_all_resistance",
+                "icon": "vanilla3/campaign_ui/effect_bundles/attrition"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Attrition: -25% casualties suffered from all attrition\n\t(own armies in region)",
+                "key": "wh_main_effect_force_army_campaign_attrition_all_resistance",
+                "icon": "vanilla3/campaign_ui/effect_bundles/attrition"
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "hero_champion_1_tmb_herald"
+        ],
+        "boxed": true
+      },
+      {
+        "key": "hero_champion_5_tmb_herald",
+        "image_path": "vanilla3/campaign_ui/skills/battle_morale",
+        "character_skill_key": "hero_dignitary_5",
+        "tier": 14,
+        "indent": 4,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Great Orator",
+        "localised_description": "We will not allow them to take our homes, our lands!",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Leadership: +1 when defending\n\t(Hero's army)",
+                "key": "wh_main_effect_force_stat_leadership_defending",
+                "icon": "vanilla3/campaign_ui/effect_bundles/morale"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Leadership: +2 when defending\n\t(Hero's army)",
+                "key": "wh_main_effect_force_stat_leadership_defending",
+                "icon": "vanilla3/campaign_ui/effect_bundles/morale"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Leadership: +4 when defending\n\t(Hero's army)",
+                "key": "wh_main_effect_force_stat_leadership_defending",
+                "icon": "vanilla3/campaign_ui/effect_bundles/morale"
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "hero_champion_1_tmb_herald"
+        ],
+        "right_arrow": true,
+        "boxed": true
+      },
+      {
+        "key": "hero_champion_6_tmb_herald",
+        "image_path": "vanilla3/campaign_ui/skills/campaign_replenishment",
+        "character_skill_key": "hero_dignitary_6",
+        "tier": 15,
+        "indent": 4,
+        "points_on_creation": 0,
+        "required_num_parents": 4,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Retinue: Physician",
+        "localised_description": "We will establish triage and treatment centers as soon as we make camp, my lord.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Casualty replenishment rate: +4%\n\t(own armies in region)",
+                "key": "wh_main_effect_force_all_campaign_replenishment_rate",
+                "icon": "vanilla3/campaign_ui/effect_bundles/replenishment"
+              }
+            ]
+          }
+        ],
+        "parent_subset_required": [
+          "hero_champion_5_tmb_herald",
+          "hero_champion_4_tmb_herald",
+          "hero_champion_3_tmb_herald",
+          "hero_champion_2_tmb_herald"
+        ]
+      }
+    ],
     [
       {
         "key": "wh3_dlc29_skill_node_tmb_tomb_herald_campaign_01",
@@ -1783,25 +2876,25 @@
   ],
   "unitStats": {
     "run_speed": 3.5,
-    "mass": 1000,
+    "mass": 1250,
     "size": "small",
     "hit_points": 0,
-    "bonus_hit_points": 3960,
-    "armour": 55,
+    "bonus_hit_points": 6000,
+    "armour": 50,
     "missile_block_chance": 0,
-    "morale": 65,
-    "damage_mod_flame": -15,
+    "morale": 75,
+    "damage_mod_flame": -20,
     "damage_mod_magic": 0,
     "damage_mod_physical": 0,
     "damage_mod_missile": 15,
     "damage_mod_all": 0,
     "melee_attack": 45,
-    "melee_defence": 40,
+    "melee_defence": 45,
     "charge_bonus": 15,
     "bonus_v_large": 0,
     "bonus_v_infantry": 0,
-    "damage": 240,
-    "ap_damage": 160,
+    "damage": 250,
+    "ap_damage": 150,
     "splash_target_size_limit": "small",
     "splash_attack_max_attacks": 4,
     "melee_attack_interval": 4,
@@ -1829,6 +2922,373 @@
         "description": "Undead",
         "bullet_text": "Undead units cannot be routed, but take damage when their Leadership is broken.\n\t\n\tUndead units also have:\n\t Fear and Terror Immunity\n\t\n\tUndead units may also have their hit points restored by special characters such as the Vampire Counts Necromancer.",
         "icon": "sfo3/campaign_ui/effect_bundles/attribute_undead"
+      },
+      {
+        "key": "flanking_immune",
+        "description": "Immune to Flanking",
+        "bullet_text": "This unit takes no penalties when flanked.",
+        "icon": "sfo3/battle_ui/ability_icons/flanking_immune"
+      }
+    ],
+    "abilities": [
+      {
+        "unit_ability": {
+          "key": "tmb_active_herald_1",
+          "icon_name": "sfo3/battle_ui/ability_icons/tmb_active_herald_1",
+          "overpower_option": "",
+          "type": {
+            "key": "wh_type_area_of_augments",
+            "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+            "onscreen_name": "Augment (Area)"
+          },
+          "is_hidden_in_ui": false,
+          "onscreen_name": "Banner of Usirian",
+          "effect_range": 75,
+          "recharge_time": 60,
+          "target_enemies": false,
+          "target_friends": false,
+          "target_ground": false,
+          "target_self": false,
+          "target_intercept_range": 75,
+          "ui_effects": [
+            {
+              "key": "tmb_active_herald_1_exclusive",
+              "localised_text": "Mutually exclusive with Banner of Ptra",
+              "effect_state": "positive"
+            },
+            {
+              "key": "wh_self_not",
+              "localised_text": "Does not affect self",
+              "effect_state": "negative"
+            },
+            {
+              "key": "wh_intensity_kills_nearby_300",
+              "localised_text": "Effect intensity increases with each nearby entity death (300)",
+              "effect_state": "positive"
+            }
+          ],
+          "phases": [
+            {
+              "icon": "sfo3/battle_ui/ability_icons/tmb_active_herald_1",
+              "order": 1,
+              "target_enemies": false,
+              "target_self": false,
+              "target_friends": true,
+              "duration": -1,
+              "effect_type": "positive",
+              "is_hidden_in_ui": false,
+              "stat_effects": [
+                {
+                  "value": 1.2,
+                  "stat": "scalar_speed",
+                  "how": "mult",
+                  "description": "x1.2 Speed",
+                  "icon": "vanilla3/skins/default/icon_stat_speed"
+                },
+                {
+                  "value": 20,
+                  "stat": "stat_resistance_missile",
+                  "how": "add",
+                  "description": "+20 Missile Resistance",
+                  "icon": "vanilla3/battle_ui/ability_icons/resistance_missile"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "unit_ability": {
+          "key": "tmb_active_herald_2",
+          "icon_name": "sfo3/battle_ui/ability_icons/tmb_active_herald_2",
+          "overpower_option": "",
+          "type": {
+            "key": "wh_type_area_of_augments",
+            "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+            "onscreen_name": "Augment (Area)"
+          },
+          "is_hidden_in_ui": false,
+          "onscreen_name": "Banner of Ptra",
+          "effect_range": 75,
+          "recharge_time": 60,
+          "target_enemies": false,
+          "target_friends": false,
+          "target_ground": false,
+          "target_self": false,
+          "target_intercept_range": 75,
+          "ui_effects": [
+            {
+              "key": "tmb_active_herald_2_exclusive",
+              "localised_text": "Mutually exclusive with Banner of Usirian",
+              "effect_state": "positive"
+            },
+            {
+              "key": "wh_self_not",
+              "localised_text": "Does not affect self",
+              "effect_state": "negative"
+            },
+            {
+              "key": "wh_intensity_kills_nearby_300",
+              "localised_text": "Effect intensity increases with each nearby entity death (300)",
+              "effect_state": "positive"
+            }
+          ],
+          "phases": [
+            {
+              "icon": "sfo3/battle_ui/ability_icons/tmb_active_herald_2",
+              "order": 1,
+              "target_enemies": false,
+              "target_self": false,
+              "target_friends": true,
+              "duration": -1,
+              "effect_type": "positive",
+              "is_hidden_in_ui": false,
+              "stat_effects": [
+                {
+                  "value": 10,
+                  "stat": "stat_damage_reflection",
+                  "how": "add",
+                  "description": "+10 Melee Damage Reflection",
+                  "icon": "vanilla3/skins/default/icon_stat_damage_reflection"
+                },
+                {
+                  "value": 30,
+                  "stat": "stat_resistance_flame",
+                  "how": "add",
+                  "description": "+30 Flame Resistance",
+                  "icon": "vanilla3/battle_ui/ability_icons/resistance_fire"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "unit_ability": {
+          "key": "wh2_dlc09_unit_passive_guardian",
+          "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc09_unit_passive_guardian",
+          "overpower_option": "",
+          "type": {
+            "key": "wh_type_area_of_ward_save",
+            "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_ward_saves",
+            "onscreen_name": "Ward Save (Area)"
+          },
+          "is_hidden_in_ui": false,
+          "onscreen_name": "Guardian",
+          "effect_range": 40,
+          "target_enemies": false,
+          "target_friends": false,
+          "target_ground": false,
+          "target_self": false,
+          "target_intercept_range": 0,
+          "target_if": [
+            "Unit is a Lord or Hero"
+          ],
+          "phases": [
+            {
+              "icon": "wh_pro04_unit_passive_guardian",
+              "order": 1,
+              "target_enemies": false,
+              "target_self": false,
+              "target_friends": true,
+              "duration": -1,
+              "effect_type": "positive",
+              "is_hidden_in_ui": false,
+              "stat_effects": [
+                {
+                  "value": 15,
+                  "stat": "stat_resistance_physical",
+                  "how": "add",
+                  "description": "+15 Physical Resistance",
+                  "icon": "vanilla3/battle_ui/ability_icons/resistance_physical"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "unit_ability": {
+          "key": "wh2_dlc09_unit_passive_unstable_mark_ii_sand",
+          "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+          "overpower_option": "",
+          "type": {
+            "key": "wh_type_direct_damage",
+            "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+            "onscreen_name": "Direct Damage"
+          },
+          "is_hidden_in_ui": false,
+          "onscreen_name": "Disintegrating",
+          "effect_range": 0,
+          "target_enemies": false,
+          "target_friends": false,
+          "target_ground": false,
+          "target_self": false,
+          "target_intercept_range": 0,
+          "enabled_if": [
+            "Leadership is shattered"
+          ],
+          "ui_effects": [
+            {
+              "key": "wh_main_all_direct_damage_self",
+              "localised_text": "Causes damage to self",
+              "effect_state": "negative"
+            }
+          ],
+          "phases": [
+            {
+              "icon": "wh2_dlc09_unit_passive_unstable_mark_ii_sand",
+              "order": 1,
+              "target_enemies": false,
+              "target_self": true,
+              "target_friends": false,
+              "duration": -1,
+              "effect_type": "negative",
+              "is_hidden_in_ui": false,
+              "damage_amount": 50,
+              "hp_change_frequency": 1,
+              "max_damaged_entities": 2
+            }
+          ]
+        }
+      },
+      {
+        "unit_ability": {
+          "key": "wh2_dlc09_unit_passive_unstable_sand",
+          "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+          "overpower_option": "",
+          "type": {
+            "key": "wh_type_direct_damage",
+            "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+            "onscreen_name": "Direct Damage"
+          },
+          "is_hidden_in_ui": false,
+          "onscreen_name": "Crumbling",
+          "effect_range": 0,
+          "target_enemies": false,
+          "target_friends": false,
+          "target_ground": false,
+          "target_self": false,
+          "target_intercept_range": 0,
+          "enabled_if": [
+            "Leadership is broken"
+          ],
+          "ui_effects": [
+            {
+              "key": "wh_main_all_direct_damage_self",
+              "localised_text": "Causes damage to self",
+              "effect_state": "negative"
+            }
+          ],
+          "phases": [
+            {
+              "icon": "wh2_dlc09_unit_passive_unstable_sand",
+              "order": 1,
+              "target_enemies": false,
+              "target_self": true,
+              "target_friends": false,
+              "duration": -1,
+              "effect_type": "negative",
+              "is_hidden_in_ui": false,
+              "damage_amount": 5,
+              "hp_change_frequency": 1,
+              "max_damaged_entities": 2,
+              "stat_effects": [
+                {
+                  "value": 0.75,
+                  "stat": "scalar_speed",
+                  "how": "mult",
+                  "description": "x0.75 Speed",
+                  "icon": "vanilla3/skins/default/icon_stat_speed"
+                },
+                {
+                  "value": -25,
+                  "stat": "stat_melee_defence",
+                  "how": "add",
+                  "description": "-25 Melee Defence",
+                  "icon": "vanilla3/skins/default/icon_stat_defence"
+                },
+                {
+                  "value": -25,
+                  "stat": "stat_armour",
+                  "how": "add",
+                  "description": "-25 Armour",
+                  "icon": "vanilla3/skins/default/icon_stat_armour"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "unit_ability": {
+          "key": "wh3_main_unit_passive_single_entity",
+          "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+          "overpower_option": "",
+          "type": {
+            "key": "wh_type_hex",
+            "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+            "onscreen_name": "Hex"
+          },
+          "is_hidden_in_ui": false,
+          "onscreen_name": "Wounds",
+          "effect_range": 0,
+          "target_enemies": false,
+          "target_friends": false,
+          "target_ground": false,
+          "target_self": false,
+          "target_intercept_range": 0,
+          "phases": [
+            {
+              "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+              "order": 1,
+              "target_enemies": false,
+              "target_self": true,
+              "target_friends": false,
+              "duration": -1,
+              "effect_type": "negative",
+              "onscreen_name": "Wounded!",
+              "is_hidden_in_ui": false,
+              "stat_effects": [
+                {
+                  "value": 0.8,
+                  "stat": "scalar_speed",
+                  "how": "mult",
+                  "description": "x0.8 Speed",
+                  "icon": "vanilla3/skins/default/icon_stat_speed"
+                },
+                {
+                  "value": 0.8,
+                  "stat": "stat_melee_damage_base",
+                  "how": "mult",
+                  "description": "x0.8 Base Weapon Damage",
+                  "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                },
+                {
+                  "value": 1.1,
+                  "stat": "scalar_miscast_chance",
+                  "how": "mult",
+                  "description": "x1.1 Miscast Chance",
+                  "icon": "vanilla3/skins/default/icon_stat_miscast"
+                },
+                {
+                  "value": 0.8,
+                  "stat": "stat_melee_damage_ap",
+                  "how": "mult",
+                  "description": "x0.8 Armour-Piercing Weapon Damage",
+                  "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                },
+                {
+                  "value": -20,
+                  "stat": "stat_reloading",
+                  "how": "add",
+                  "description": "-20 Reload Skill",
+                  "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                }
+              ]
+            }
+          ]
+        }
       }
     ]
   },
@@ -1868,9 +3328,9 @@
                 },
                 "is_hidden_in_ui": false,
                 "onscreen_name": "Icon of the King",
-                "active_time": 16,
-                "effect_range": 35,
-                "num_uses": 2,
+                "active_time": 30,
+                "effect_range": 40,
+                "num_uses": 3,
                 "recharge_time": 120,
                 "target_enemies": false,
                 "target_friends": false,
@@ -1878,7 +3338,15 @@
                 "target_self": false,
                 "target_intercept_range": 0,
                 "target_if": [
-                  "Undead"
+                  "Undead",
+                  "Unit is not Lord or Hero"
+                ],
+                "ui_effects": [
+                  {
+                    "key": "wh_heal_total_12",
+                    "localised_text": "Restores up to 12% Hit Points",
+                    "effect_state": "positive"
+                  }
                 ],
                 "phases": [
                   {
@@ -1887,11 +3355,11 @@
                     "target_enemies": false,
                     "target_self": true,
                     "target_friends": true,
-                    "duration": 16,
+                    "duration": 30,
                     "effect_type": "positive",
                     "is_hidden_in_ui": false,
                     "fatigue_change_ratio": -0.01,
-                    "heal_amount": 0.008,
+                    "heal_amount": 0.004,
                     "hp_change_frequency": 1,
                     "resurrect": true,
                     "max_damaged_entities": 25
@@ -2102,6 +3570,7 @@
       "is_background_skill": true,
       "localised_name": "Wise",
       "localised_description": "Benevolent Tahoth imparts sacred knowledge and timeless wisdom to his people.",
+      "subculture": "wh2_dlc09_sc_tmb_tomb_kings",
       "levels": [
         {
           "effects": [
@@ -2116,7 +3585,7 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/experience"
             },
             {
-              "description": "Character experience gain per turn: +100",
+              "description": "Character experience gain per turn: +250",
               "key": "wh3_main_effect_character_experience_per_turn",
               "icon": "vanilla3/campaign_ui/effect_bundles/experience"
             },
@@ -2616,39 +4085,56 @@
       ]
     },
     {
-      "key": "wh2_main_skill_innate_all_weapon_master",
+      "key": "wh2_main_skill_innate_all_weapon_master_melee_only",
       "image_path": "vanilla3/campaign_ui/skills/trait_personality",
-      "character_skill_key": "wh2_main_skill_innate_all_weapon_master",
-      "tier": 12,
+      "character_skill_key": "wh2_main_skill_innate_all_weapon_master_melee_only",
+      "tier": 19,
       "indent": 6,
       "points_on_creation": 0,
       "required_num_parents": 0,
       "visible_in_ui": false,
       "is_background_skill": true,
       "localised_name": "Weapon Master",
-      "localised_description": "If you can swing, slash, stab, gouge, or shoot it, this warrior has mastered every aspect of its use.",
+      "localised_description": "If you can swing, slash, stab or gouge, it, this warrior has mastered every aspect of its use.",
       "levels": [
         {
           "effects": [
             {
-              "description": "Melee attack: +10",
+              "description": "Melee attack: +8",
               "key": "wh_main_effect_character_stat_melee_attack",
               "icon": "vanilla3/campaign_ui/effect_bundles/melee_character"
             },
             {
-              "description": "Armour-piercing weapon damage: +50",
+              "description": "Enables sundering attacks",
+              "key": "wh2_dlc10_effect_character_stat_enable_sundering_attacks",
+              "icon": "vanilla3/campaign_ui/effect_bundles/phase_sunder_armour",
+              "related_phases": [
+                {
+                  "icon": "vanilla3/battle_ui/ability_icons/wh_dlc06_unit_contact_sundered_armour",
+                  "order": 0,
+                  "target_enemies": true,
+                  "target_self": false,
+                  "target_friends": false,
+                  "duration": 10,
+                  "effect_type": "negative",
+                  "onscreen_name": "Sundered Armour",
+                  "is_hidden_in_ui": false,
+                  "stat_effects": [
+                    {
+                      "value": -30,
+                      "stat": "stat_armour",
+                      "how": "add",
+                      "description": "-30 Armour",
+                      "icon": "vanilla3/skins/default/icon_stat_armour"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": "Armour-piercing weapon damage: +75",
               "key": "wh_main_effect_character_stat_ap_damage",
               "icon": "vanilla3/campaign_ui/effect_bundles/armour_piercing_character"
-            },
-            {
-              "description": "Missile strength: +10%",
-              "key": "wh_main_effect_character_stat_missile_damage",
-              "icon": "vanilla3/campaign_ui/effect_bundles/ranged_damage_character"
-            },
-            {
-              "description": "Reload time reduction: +10%",
-              "key": "wh_main_effect_character_stat_reload_time_reduction",
-              "icon": "vanilla3/campaign_ui/effect_bundles/icon_stat_reload_time_character"
             }
           ]
         }
@@ -2706,6 +4192,1221 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/corruption"
             }
           ]
+        }
+      ]
+    },
+    {
+      "key": "tmb_skill_trait_herald_1",
+      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
+      "character_skill_key": "tmb_skill_trait_herald_1",
+      "tier": 1,
+      "indent": 25,
+      "points_on_creation": 0,
+      "required_num_parents": 0,
+      "visible_in_ui": true,
+      "is_background_skill": true,
+      "localised_name": "Bulwark",
+      "localised_description": "Obedient to a fault to their Tomb King lords, these mummified warriors cut down their lord's enemies without pause or hesitation, slicing through flesh and bone with every strike until all their foes lie dead or dying at their feet.",
+      "levels": [
+        {
+          "effects": [
+            {
+              "description": "Attribute: Expert Charge Defence\n\t(Hero's army)",
+              "key": "wh_main_effect_attribute_enable_expert_charge_defence",
+              "icon": "sfo3/campaign_ui/effect_bundles/charge_reflector",
+              "related_attributes": [
+                {
+                  "key": "charge_defense_vs_large",
+                  "description": " Charge Defence vs. Large",
+                  "bullet_text": "When bracing, this unit negates the charge bonus of any large attacker.",
+                  "icon": "sfo3/battle_ui/ability_icons/charge_defense_vs_large"
+                },
+                {
+                  "key": "charge_defense",
+                  "description": " Expert Charge Defence",
+                  "bullet_text": "When bracing, this unit negates the charge bonus of any attacker.",
+                  "icon": "sfo3/battle_ui/ability_icons/charge_defense"
+                }
+              ]
+            },
+            {
+              "description": "Passive ability: \"Bolstered Armour\"",
+              "key": "wh_effect_enable_wh_passive_aura_buff_armour",
+              "icon": "vanilla3/campaign_ui/effect_bundles/melee",
+              "related_abilities": [
+                {
+                  "effect": "wh_effect_enable_wh_passive_aura_buff_armour",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_passive_aura_buff_armour",
+                    "icon_name": "sfo3/battle_ui/ability_icons/wh_passive_aura_buff_armour",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Bolstered Armour",
+                    "effect_range": 50,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is higher than broken"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/wh_passive_aura_buff_armour",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 10,
+                            "stat": "stat_armour",
+                            "how": "add",
+                            "description": "+10 Armour",
+                            "icon": "vanilla3/skins/default/icon_stat_armour"
+                          },
+                          {
+                            "value": 5,
+                            "stat": "stat_resistance_physical",
+                            "how": "add",
+                            "description": "+5 Physical Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_physical"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "description": "Attribute: Ballistic Plating\n\t(accompanying Lord)",
+              "key": "wh_effect_attribute_ballistic_plating",
+              "icon": "sfo3/campaign_ui/effect_bundles/attribute_ballistic_plating",
+              "related_attributes": [
+                {
+                  "key": "ballistic_plating",
+                  "description": "Ballistic Plating",
+                  "bullet_text": "Clad in heavy plates designed specifically to protect against projectiles, this unit is capable of deflecting even direct cannon fire!",
+                  "icon": "sfo3/campaign_ui/effect_bundles/attribute_ballistic_plating"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tmb_skill_trait_herald_2",
+      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
+      "character_skill_key": "tmb_skill_trait_herald_2",
+      "tier": 2,
+      "indent": 25,
+      "points_on_creation": 0,
+      "required_num_parents": 0,
+      "visible_in_ui": true,
+      "is_background_skill": true,
+      "localised_name": "Thaumaturge",
+      "localised_description": "Obedient to a fault to their Tomb King lords, these mummified warriors cut down their lord's enemies without pause or hesitation, slicing through flesh and bone with every strike until all their foes lie dead or dying at their feet.",
+      "levels": [
+        {
+          "effects": [
+            {
+              "description": "Spell resistance: 10%\n\t(Hero's army)",
+              "key": "wh_main_effect_force_stat_magic_resistance",
+              "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
+            },
+            {
+              "description": "Passive ability: \"Bolstered Arcanum\"",
+              "key": "wh_effect_enable_wh_passive_aura_buff_magic",
+              "icon": "vanilla3/campaign_ui/effect_bundles/melee",
+              "related_abilities": [
+                {
+                  "effect": "wh_effect_enable_wh_passive_aura_buff_magic",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_passive_aura_buff_magic",
+                    "icon_name": "sfo3/battle_ui/ability_icons/wh_passive_aura_buff_magic",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Bolstered Arcanum",
+                    "effect_range": 50,
+                    "num_effected_friendly_units": 4,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is higher than broken"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_self_not",
+                        "localised_text": "Does not affect self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/wh_passive_aura_buff_magic",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": false,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "imbue_magical": true,
+                        "stat_effects": [
+                          {
+                            "value": 10,
+                            "stat": "stat_resistance_magic",
+                            "how": "add",
+                            "description": "+10 Spell Resistance",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_magic"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "description": "Passive ability: \"Greater Magic Bond\"\n\t(accompanying Lord)",
+              "key": "wh_effect_enable_wh_passive_magic_buff",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_cooldown_character",
+              "related_abilities": [
+                {
+                  "effect": "wh_effect_enable_wh_passive_magic_buff",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_passive_magic_buff",
+                    "icon_name": "sfo3/battle_ui/ability_icons/wh_passive_magic_buff_character",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment_of_the_winds",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment_of_the_winds",
+                      "onscreen_name": "Augment of the Winds"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Greater Magic Bond",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is higher than broken"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "wh_passive_magic_buff",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "onscreen_name": "Greater Magic Bond",
+                        "is_hidden_in_ui": false,
+                        "mana_max_depletion_mod": 0.05,
+                        "mana_regen_mod": 0.25
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tmb_skill_trait_herald_3",
+      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
+      "character_skill_key": "tmb_skill_trait_herald_3",
+      "tier": 3,
+      "indent": 25,
+      "points_on_creation": 0,
+      "required_num_parents": 0,
+      "visible_in_ui": true,
+      "is_background_skill": true,
+      "localised_name": "Zealot",
+      "localised_description": "Obedient to a fault to their Tomb King lords, these mummified warriors cut down their lord's enemies without pause or hesitation, slicing through flesh and bone with every strike until all their foes lie dead or dying at their feet.",
+      "levels": [
+        {
+          "effects": [
+            {
+              "description": "Fire resistance: 50%\n\t(accompanying Lord)",
+              "key": "wh_main_effect_character_stat_fire_resistance",
+              "icon": "sfo3/campaign_ui/effect_bundles/resistance_fire"
+            },
+            {
+              "description": "Passive ability: \"Banner of Eternal Flame\"",
+              "key": "wh_main_effect_ability_enable_banner_of_eternal_flame",
+              "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+              "related_abilities": [
+                {
+                  "effect": "wh_main_effect_ability_enable_banner_of_eternal_flame",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_main_banner_passive_banner_of_eternal_flame",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_banner_passive_banner_of_eternal_flame",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Banner of Eternal Flame",
+                    "effect_range": 40,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_banner_passive_banner_of_eternal_flame",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "imbue_ignition": true,
+                        "stat_effects": [
+                          {
+                            "value": 1.2,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x1.2 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "description": "Enable contact effect: \"Searing Flame\"\n\t(Hero's army)",
+              "key": "wh_effect_enable_contact_searing_fire",
+              "icon": "sfo3/campaign_ui/effect_bundles/wh_main_unit_contact_searing_fire",
+              "related_phases": [
+                {
+                  "icon": "sfo3/battle_ui/ability_icons/wh_main_unit_contact_searing_fire",
+                  "order": 0,
+                  "target_enemies": true,
+                  "target_self": false,
+                  "target_friends": false,
+                  "duration": 10,
+                  "effect_type": "negative",
+                  "onscreen_name": "Searing Flame - 1 damage, 5 entities",
+                  "is_hidden_in_ui": false,
+                  "damage_amount": 1,
+                  "hp_change_frequency": 1,
+                  "max_damaged_entities": 5,
+                  "stat_effects": [
+                    {
+                      "value": -5,
+                      "stat": "stat_weakness_flame",
+                      "how": "add",
+                      "description": "-5 Weakness to Fire Damage",
+                      "icon": "vanilla3/skins/default/modifier_icon_flaming"
+                    },
+                    {
+                      "value": 0.9,
+                      "stat": "stat_melee_attack",
+                      "how": "mult",
+                      "description": "x0.9 Melee Attack",
+                      "icon": "vanilla3/skins/default/icon_stat_attack"
+                    },
+                    {
+                      "value": -10,
+                      "stat": "stat_armour",
+                      "how": "add",
+                      "description": "-10 Armour",
+                      "icon": "vanilla3/skins/default/icon_stat_armour"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tmb_skill_trait_herald_4",
+      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
+      "character_skill_key": "tmb_skill_trait_herald_4",
+      "tier": 4,
+      "indent": 25,
+      "points_on_creation": 0,
+      "required_num_parents": 0,
+      "visible_in_ui": true,
+      "is_background_skill": true,
+      "localised_name": "Fletcher",
+      "localised_description": "Obedient to a fault to their Tomb King lords, these mummified warriors cut down their lord's enemies without pause or hesitation, slicing through flesh and bone with every strike until all their foes lie dead or dying at their feet.",
+      "levels": [
+        {
+          "effects": [
+            {
+              "description": "Enables Shieldbreaker\n\t(Hero's army)",
+              "key": "wh3_main_effect_contact_phase_shield_breaker",
+              "icon": "vanilla3/campaign_ui/effect_bundles/wh2_dlc09_unit_contact_shieldbreaker",
+              "related_phases": [
+                {
+                  "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc09_unit_contact_shieldbreaker",
+                  "order": 0,
+                  "target_enemies": true,
+                  "target_self": false,
+                  "target_friends": false,
+                  "duration": 10,
+                  "effect_type": "negative",
+                  "onscreen_name": "Shieldbreaker",
+                  "is_hidden_in_ui": false,
+                  "stat_effects": [
+                    {
+                      "value": -25,
+                      "stat": "stat_missile_block_chance",
+                      "how": "add",
+                      "description": "-25 Missile Block Chance",
+                      "icon": "vanilla3/skins/default/icon_stat_missile_block_chance"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": "Ability: \"Volley of Dark Arrows\"\n\t(accompanying Lord)",
+              "key": "wh2_main_effect_ability_enable_volley_of_dark_arrows",
+              "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+              "related_abilities": [
+                {
+                  "effect": "wh2_main_effect_ability_enable_volley_of_dark_arrows",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh2_main_character_abilities_volley_of_dark_arrows",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_main_character_abilities_volley_of_dark_arrows",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_magic_missiles",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_magic_missiles",
+                      "onscreen_name": "Magic Missiles"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Volley of Dark Arrows",
+                    "effect_range": 0,
+                    "num_uses": 3,
+                    "recharge_time": 90,
+                    "target_enemies": true,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 200,
+                    "wind_up_time": 1,
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_strong_against_all",
+                        "localised_text": "Strong vs single and multiple units",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh_projectile_aoe_5",
+                        "localised_text": "Explosion area of effect: 5m",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh3_main_projectile_requires_line_of_sight",
+                        "localised_text": "Requires line of sight to the target",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "activated_projectile": {
+                      "key": "wh2_main_character_abilities_volley_of_dark_arrows",
+                      "damage": 0,
+                      "ap_damage": 400,
+                      "shockwave_radius": 0.5,
+                      "effective_range": 200,
+                      "base_reload_time": 20,
+                      "projectile_number": 3,
+                      "can_damage_allies": true,
+                      "explosion_type": {
+                        "key": "wh2_main_character_abilities_volley_of_dark_arrows",
+                        "affects_allies": true,
+                        "detonation_damage": 0,
+                        "detonation_damage_ap": 200,
+                        "detonation_radius": 5,
+                        "is_magical": true
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "description": "Passive ability: \"Bolstered Marksmanship\"",
+              "key": "wh_effect_enable_wh_passive_aura_buff_attack_range",
+              "icon": "vanilla3/campaign_ui/effect_bundles/melee",
+              "related_abilities": [
+                {
+                  "effect": "wh_effect_enable_wh_passive_aura_buff_attack_range",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_passive_aura_buff_attack_range",
+                    "icon_name": "sfo3/battle_ui/ability_icons/wh_passive_aura_buff_attack_range",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Bolstered Marksmanship",
+                    "effect_range": 60,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is higher than broken"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/wh_passive_aura_buff_attack_range",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 1.1,
+                            "stat": "scalar_missile_damage_ap",
+                            "how": "mult",
+                            "description": "x1.1 Armour-Piercing Missile Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing_ranged"
+                          },
+                          {
+                            "value": 1.1,
+                            "stat": "scalar_missile_damage_base",
+                            "how": "mult",
+                            "description": "x1.1 Base Missile Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_ranged_damage_base"
+                          },
+                          {
+                            "value": 10,
+                            "stat": "stat_accuracy",
+                            "how": "add",
+                            "description": "+10 Accuracy",
+                            "icon": "vanilla3/skins/default/icon_stat_range"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tmb_skill_trait_herald_5",
+      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
+      "character_skill_key": "tmb_skill_trait_herald_5",
+      "tier": 5,
+      "indent": 25,
+      "points_on_creation": 0,
+      "required_num_parents": 0,
+      "visible_in_ui": true,
+      "is_background_skill": true,
+      "localised_name": "Braggart",
+      "localised_description": "Obedient to a fault to their Tomb King lords, these mummified warriors cut down their lord's enemies without pause or hesitation, slicing through flesh and bone with every strike until all their foes lie dead or dying at their feet.",
+      "levels": [
+        {
+          "effects": [
+            {
+              "description": "Ability: \"Heroic Killing Blow\"\n\t(accompanying Lord)",
+              "key": "wh_main_effect_ability_enable_heroic_killing_blow",
+              "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+              "related_abilities": [
+                {
+                  "effect": "wh_main_effect_ability_enable_heroic_killing_blow",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_main_character_abilities_heroic_killing_blow",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_character_abilities_heroic_killing_blow",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Heroic Killing Blow",
+                    "active_time": 30,
+                    "effect_range": 0,
+                    "recharge_time": 120,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_character_abilities_heroic_killing_blow",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": 30,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 1.6,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x1.6 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 1.6,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x1.6 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "description": "Attribute: Strider\n\t(Hero's army)",
+              "key": "wh_main_effect_attribute_enable_strider",
+              "icon": "sfo3/campaign_ui/effect_bundles/attribute_ignore_forest_penalties",
+              "related_attributes": [
+                {
+                  "key": "strider",
+                  "description": " Strider",
+                  "bullet_text": "Speed and combat penalties caused by terrain are ignored by this unit.",
+                  "icon": "sfo3/battle_ui/ability_icons/strider"
+                }
+              ]
+            },
+            {
+              "description": "Passive ability: \"Bolstered Attack\"",
+              "key": "wh_effect_enable_wh_passive_aura_buff_attack",
+              "icon": "vanilla3/campaign_ui/effect_bundles/melee",
+              "related_abilities": [
+                {
+                  "effect": "wh_effect_enable_wh_passive_aura_buff_attack",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_passive_aura_buff_attack",
+                    "icon_name": "sfo3/battle_ui/ability_icons/wh_passive_aura_buff_attack",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Bolstered Attack",
+                    "effect_range": 50,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is higher than broken"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "sfo3/battle_ui/ability_icons/wh_passive_aura_buff_attack",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 1.1,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x1.1 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 5,
+                            "stat": "stat_melee_attack",
+                            "how": "add",
+                            "description": "+5 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          },
+                          {
+                            "value": 1.1,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x1.1 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wh_skill_automated_movement",
+      "image_path": "vanilla3/campaign_ui/skills/campaign_movement",
+      "character_skill_key": "wh_skill_automated_movement",
+      "tier": 50,
+      "indent": 50,
+      "points_on_creation": 1,
+      "required_num_parents": 0,
+      "visible_in_ui": false,
+      "is_background_skill": false,
+      "localised_name": "",
+      "localised_description": "",
+      "levels": [
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +1%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ]
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +2%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 2
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +3%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 3
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +4%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 4
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +5%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 5
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +6%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 6
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +7%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 7
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +8%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 8
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +9%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 9
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +10%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 10
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +11%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 11
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +12%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 12
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +13%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 13
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +14%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 14
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +15%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 15
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +16%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 16
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +17%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 17
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +18%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 18
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +19%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 19
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +20%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 20
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +21%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 21
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +22%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 22
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +23%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 23
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +24%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 24
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +25%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 25
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +26%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 26
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +27%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 27
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +28%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 28
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +29%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 29
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +30%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 30
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +31%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 31
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +32%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 32
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +33%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 33
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +34%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 34
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +35%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 35
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +36%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 36
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +37%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 37
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +38%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 38
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +39%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 39
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +40%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 40
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +41%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 41
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +42%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 42
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +43%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 43
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +44%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 44
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +45%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 45
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +46%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 46
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +47%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 47
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +48%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 48
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +49%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 49
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +50%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 50
         }
       ]
     }

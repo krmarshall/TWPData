@@ -584,6 +584,51 @@
             "auto_unlock_at_rank": 50
           }
         ]
+      },
+      {
+        "key": "wh3_main_skill_node_all_army_of_renown_lord",
+        "image_path": "vanilla3/campaign_ui/skills/character_unit_capacity",
+        "character_skill_key": "wh3_main_skill_all_army_of_renown_lord",
+        "tier": 28,
+        "indent": 0,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Soldiers of Renown",
+        "localised_description": "Their renown shall further elevate the one under whose command they march.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Regiments of Renown army capacity: +1\n\t(own army)",
+                "key": "wh3_main_effect_recruitment_cap_ror_units",
+                "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
+              }
+            ],
+            "auto_unlock_at_rank": 10
+          },
+          {
+            "effects": [
+              {
+                "description": "Regiments of Renown army capacity: +2\n\t(own army)",
+                "key": "wh3_main_effect_recruitment_cap_ror_units",
+                "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
+              }
+            ],
+            "auto_unlock_at_rank": 20
+          },
+          {
+            "effects": [
+              {
+                "description": "Regiments of Renown army capacity: +3\n\t(own army)",
+                "key": "wh3_main_effect_recruitment_cap_ror_units",
+                "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
+              }
+            ],
+            "auto_unlock_at_rank": 30
+          }
+        ]
       }
     ],
     [
@@ -1151,11 +1196,6 @@
                           "effect_state": "positive"
                         },
                         {
-                          "key": "wh_projectile_number_5",
-                          "localised_text": "Projectiles: 5",
-                          "effect_state": "positive"
-                        },
-                        {
                           "key": "wh_projectile_aoe_2",
                           "localised_text": "Explosion area of effect: 2m",
                           "effect_state": "positive"
@@ -1231,11 +1271,6 @@
                         {
                           "key": "wh_main_all_strong_against_single",
                           "localised_text": "Strong vs a single unit",
-                          "effect_state": "positive"
-                        },
-                        {
-                          "key": "wh_projectile_number_5",
-                          "localised_text": "Projectiles: 5",
                           "effect_state": "positive"
                         },
                         {
@@ -1556,10 +1591,10 @@
                           },
                           "stat_effects": [
                             {
-                              "value": 1.25,
+                              "value": 1.3,
                               "stat": "stat_melee_damage_base",
                               "how": "mult",
-                              "description": "x1.25 Base Weapon Damage",
+                              "description": "x1.3 Base Weapon Damage",
                               "icon": "vanilla3/skins/default/icon_stat_damage_base"
                             },
                             {
@@ -4213,11 +4248,6 @@
                         "effect_state": "positive"
                       },
                       {
-                        "key": "wh_projectile_number_5",
-                        "localised_text": "Projectiles: 5",
-                        "effect_state": "positive"
-                      },
-                      {
                         "key": "wh_projectile_aoe_2",
                         "localised_text": "Explosion area of effect: 2m",
                         "effect_state": "positive"
@@ -4338,45 +4368,9 @@
         {
           "effects": [
             {
-              "description": "Hidden effect for granting Siege Attacker via a secret army ability. Use this instead of wh_dlc04_effect_unit_enable_can_siege_dummy if you actually want it to do something!\n\t(Lord's army)",
-              "key": "wh2_dlc16_effect_siege_attacker_hidden",
-              "icon": "",
-              "related_abilities": [
-                {
-                  "effect": "wh2_dlc16_effect_siege_attacker_hidden",
-                  "bonus_value_id": "enable",
-                  "unit_ability": {
-                    "key": "wh2_dlc16_army_abilities_siege_attacker_hidden",
-                    "icon_name": "vanilla3/battle_ui/ability_icons/placeholder",
-                    "overpower_option": "",
-                    "type": {
-                      "key": "wh_type_augment",
-                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
-                      "onscreen_name": "Augment"
-                    },
-                    "is_hidden_in_ui": true,
-                    "onscreen_name": "placeholder",
-                    "effect_range": 0,
-                    "target_enemies": false,
-                    "target_friends": false,
-                    "target_ground": false,
-                    "target_self": true,
-                    "target_intercept_range": 0,
-                    "phases": [
-                      {
-                        "icon": "wh2_dlc16_army_abilities_siege_attacker_hidden",
-                        "order": 1,
-                        "target_enemies": true,
-                        "target_self": false,
-                        "target_friends": false,
-                        "duration": -1,
-                        "effect_type": "positive",
-                        "is_hidden_in_ui": false
-                      }
-                    ]
-                  }
-                }
-              ]
+              "description": "Attrition: +20% when under siege\n\t(enemy armies in local region)",
+              "key": "wh_main_effect_force_army_campaign_siege_defend_attrition_bad",
+              "icon": "vanilla3/campaign_ui/effect_bundles/attrition"
             },
             {
               "description": "Passive ability: \"Banner of Eternal Flame\"",
@@ -4426,19 +4420,6 @@
                       }
                     ]
                   }
-                }
-              ]
-            },
-            {
-              "description": "Attribute: Siege Attacker",
-              "key": "wh_dlc04_effect_attribute_enable_can_siege_dummy",
-              "icon": "sfo3/campaign_ui/effect_bundles/attribute_can_siege",
-              "related_attributes": [
-                {
-                  "key": "can_siege",
-                  "description": "",
-                  "bullet_text": "This unit can attack city gates, allowing you to instantly launch a siege battle without having to wait for towers or battering rams to be built.",
-                  "icon": "sfo3/campaign_ui/effect_bundles/attribute_can_siege"
                 }
               ]
             },

@@ -28,7 +28,7 @@
               "mass": 2000,
               "size": "medium",
               "hit_points": 0,
-              "bonus_hit_points": 5264,
+              "bonus_hit_points": 6000,
               "armour": 90,
               "missile_block_chance": 0,
               "morale": 80,
@@ -38,16 +38,15 @@
               "damage_mod_missile": 0,
               "damage_mod_all": 0,
               "melee_attack": 70,
-              "melee_defence": 60,
+              "melee_defence": 50,
               "charge_bonus": 50,
               "bonus_v_large": 0,
               "bonus_v_infantry": 0,
-              "damage": 290,
-              "ap_damage": 190,
+              "damage": 300,
+              "ap_damage": 200,
               "splash_target_size_limit": "medium",
               "splash_attack_max_attacks": 5,
               "melee_attack_interval": 4,
-              "can_siege": true,
               "attributes": [
                 {
                   "key": "causes_fear",
@@ -72,6 +71,191 @@
                   "description": "Undead",
                   "bullet_text": "Undead units cannot be routed, but take damage when their Leadership is broken.\n\t\n\tUndead units also have:\n\t Fear and Terror Immunity\n\t\n\tUndead units may also have their hit points restored by special characters such as the Vampire Counts Necromancer.",
                   "icon": "sfo3/campaign_ui/effect_bundles/attribute_undead"
+                }
+              ],
+              "abilities": [
+                {
+                  "unit_ability": {
+                    "key": "wh3_main_unit_passive_single_entity",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_hex",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+                      "onscreen_name": "Hex"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Wounds",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "onscreen_name": "Wounded!",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.8,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.8 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x0.8 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 1.1,
+                            "stat": "scalar_miscast_chance",
+                            "how": "mult",
+                            "description": "x1.1 Miscast Chance",
+                            "icon": "vanilla3/skins/default/icon_stat_miscast"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x0.8 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          },
+                          {
+                            "value": -20,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "-20 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh_main_unit_passive_unstable",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Crumbling",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is broken"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 20,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2,
+                        "stat_effects": [
+                          {
+                            "value": 0.75,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.75 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "-25 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_armour",
+                            "how": "add",
+                            "description": "-25 Armour",
+                            "icon": "vanilla3/skins/default/icon_stat_armour"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh_main_unit_passive_unstable_mark_ii",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Disintegrating",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is shattered"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 200,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -105,7 +289,7 @@
               "mass": 1000,
               "size": "medium",
               "hit_points": 0,
-              "bonus_hit_points": 5264,
+              "bonus_hit_points": 6500,
               "armour": 70,
               "missile_block_chance": 0,
               "morale": 80,
@@ -115,12 +299,12 @@
               "damage_mod_missile": 0,
               "damage_mod_all": 0,
               "melee_attack": 70,
-              "melee_defence": 60,
+              "melee_defence": 50,
               "charge_bonus": 50,
               "bonus_v_large": 0,
               "bonus_v_infantry": 0,
-              "damage": 290,
-              "ap_damage": 190,
+              "damage": 300,
+              "ap_damage": 200,
               "splash_target_size_limit": "medium",
               "splash_attack_max_attacks": 5,
               "melee_attack_interval": 4,
@@ -149,6 +333,191 @@
                   "description": "Undead",
                   "bullet_text": "Undead units cannot be routed, but take damage when their Leadership is broken.\n\t\n\tUndead units also have:\n\t Fear and Terror Immunity\n\t\n\tUndead units may also have their hit points restored by special characters such as the Vampire Counts Necromancer.",
                   "icon": "sfo3/campaign_ui/effect_bundles/attribute_undead"
+                }
+              ],
+              "abilities": [
+                {
+                  "unit_ability": {
+                    "key": "wh3_main_unit_passive_single_entity",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_hex",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+                      "onscreen_name": "Hex"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Wounds",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "onscreen_name": "Wounded!",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.8,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.8 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x0.8 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 1.1,
+                            "stat": "scalar_miscast_chance",
+                            "how": "mult",
+                            "description": "x1.1 Miscast Chance",
+                            "icon": "vanilla3/skins/default/icon_stat_miscast"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x0.8 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          },
+                          {
+                            "value": -20,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "-20 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh_main_unit_passive_unstable",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Crumbling",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is broken"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 20,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2,
+                        "stat_effects": [
+                          {
+                            "value": 0.75,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.75 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "-25 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_armour",
+                            "how": "add",
+                            "description": "-25 Armour",
+                            "icon": "vanilla3/skins/default/icon_stat_armour"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh_main_unit_passive_unstable_mark_ii",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Disintegrating",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is shattered"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 200,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2
+                      }
+                    ]
+                  }
                 }
               ],
               "fly_speed": 11
@@ -182,18 +551,18 @@
               "run_speed": 6.5,
               "mass": 5000,
               "size": "very_large",
-              "hit_points": 8,
-              "bonus_hit_points": 8228,
-              "armour": 90,
+              "hit_points": 0,
+              "bonus_hit_points": 10500,
+              "armour": 70,
               "missile_block_chance": 0,
               "morale": 80,
-              "damage_mod_flame": 0,
+              "damage_mod_flame": -10,
               "damage_mod_magic": 0,
               "damage_mod_physical": 20,
-              "damage_mod_missile": 25,
+              "damage_mod_missile": 20,
               "damage_mod_all": 0,
-              "melee_attack": 52,
-              "melee_defence": 54,
+              "melee_attack": 60,
+              "melee_defence": 50,
               "charge_bonus": 40,
               "bonus_v_large": 0,
               "bonus_v_infantry": 0,
@@ -236,6 +605,326 @@
                   "icon": "sfo3/campaign_ui/effect_bundles/attribute_undead"
                 }
               ],
+              "abilities": [
+                {
+                  "unit_ability": {
+                    "key": "wh2_main_unit_abilities_pestilential_breath",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_main_unit_abilities_pestilential_breath",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_magic_missiles",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_magic_missiles",
+                      "onscreen_name": "Magic Missiles"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Pestilential Breath",
+                    "effect_range": 0,
+                    "num_uses": 3,
+                    "recharge_time": 120,
+                    "target_enemies": true,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 80,
+                    "wind_up_time": 1.3,
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_strong_against_units",
+                        "localised_text": "Strong vs multiple units",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh_projectile_aoe_10",
+                        "localised_text": "Explosion area of effect: 10m",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "activated_projectile": {
+                      "key": "wh2_main_vmp_zombie_dragon_breath",
+                      "damage": 50,
+                      "ap_damage": 100,
+                      "shockwave_radius": 1.5,
+                      "effective_range": 90,
+                      "base_reload_time": 6,
+                      "shots_per_volley": 8,
+                      "can_damage_allies": true,
+                      "explosion_type": {
+                        "key": "wh2_main_vmp_zombie_dragon_explosion",
+                        "affects_allies": true,
+                        "detonation_damage": 25,
+                        "detonation_damage_ap": 50,
+                        "detonation_radius": 10,
+                        "contact_phase_effect": {
+                          "icon": "vanilla3/battle_ui/ability_icons/wh2_main_unit_contact_noxious_breath",
+                          "order": 1,
+                          "target_enemies": true,
+                          "target_self": false,
+                          "target_friends": true,
+                          "duration": 20,
+                          "effect_type": "negative",
+                          "onscreen_name": "Noxious Gas!",
+                          "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": 0.7,
+                              "stat": "stat_melee_attack",
+                              "how": "mult",
+                              "description": "x0.7 Melee Attack",
+                              "icon": "vanilla3/skins/default/icon_stat_attack"
+                            },
+                            {
+                              "value": -30,
+                              "stat": "stat_reloading",
+                              "how": "add",
+                              "description": "-30 Reload Skill",
+                              "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_main_unit_passive_single_entity",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_hex",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+                      "onscreen_name": "Hex"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Wounds",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "onscreen_name": "Wounded!",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.8,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.8 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x0.8 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 1.1,
+                            "stat": "scalar_miscast_chance",
+                            "how": "mult",
+                            "description": "x1.1 Miscast Chance",
+                            "icon": "vanilla3/skins/default/icon_stat_miscast"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x0.8 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          },
+                          {
+                            "value": -20,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "-20 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh_main_hero_passive_swarm_of_flies",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_hero_passive_swarm_of_flies",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_hexes",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_hexes",
+                      "onscreen_name": "Hex (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Swarm of Flies",
+                    "effect_range": 30,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage",
+                        "localised_text": "Causes damage to combatants",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh_damaged_entities_4",
+                        "localised_text": "Affect up to 4 entities",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_hero_passive_swarm_of_flies",
+                        "order": 1,
+                        "target_enemies": true,
+                        "target_self": false,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 2,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 4,
+                        "stat_effects": [
+                          {
+                            "value": -8,
+                            "stat": "stat_melee_attack",
+                            "how": "add",
+                            "description": "-8 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh_main_unit_passive_unstable",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Crumbling",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is broken"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 20,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2,
+                        "stat_effects": [
+                          {
+                            "value": 0.75,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.75 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "-25 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_armour",
+                            "how": "add",
+                            "description": "-25 Armour",
+                            "icon": "vanilla3/skins/default/icon_stat_armour"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh_main_unit_passive_unstable_mark_ii",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Disintegrating",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is shattered"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 200,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2
+                      }
+                    ]
+                  }
+                }
+              ],
               "fly_speed": 9
             },
             "auto_unlock_at_rank": 18
@@ -264,30 +953,29 @@
               }
             ],
             "mount_unit_stats": {
-              "run_speed": 5,
-              "mass": 600,
+              "run_speed": 5.5,
+              "mass": 1000,
               "size": "small",
-              "hit_points": 8,
-              "bonus_hit_points": 7084,
+              "hit_points": 0,
+              "bonus_hit_points": 8000,
               "armour": 40,
               "missile_block_chance": 0,
               "morale": 80,
               "damage_mod_flame": 0,
               "damage_mod_magic": 0,
-              "damage_mod_physical": 20,
-              "damage_mod_missile": 0,
+              "damage_mod_physical": 0,
+              "damage_mod_missile": 20,
               "damage_mod_all": 0,
-              "melee_attack": 38,
-              "melee_defence": 38,
-              "charge_bonus": 35,
+              "melee_attack": 40,
+              "melee_defence": 30,
+              "charge_bonus": 30,
               "bonus_v_large": 0,
               "bonus_v_infantry": 20,
-              "damage": 80,
+              "damage": 100,
               "ap_damage": 200,
               "splash_target_size_limit": "very_large",
               "splash_attack_max_attacks": 4,
               "melee_attack_interval": 4,
-              "can_siege": true,
               "is_magical": true,
               "attributes": [
                 {
@@ -295,12 +983,6 @@
                   "description": " Can Cause Fear",
                   "bullet_text": "This unit frightens all enemy units, reducing their leadership when nearby. It is also immune to fear. Fear penalties do not stack.",
                   "icon": "sfo3/campaign_ui/effect_bundles/attribute_causes_fear"
-                },
-                {
-                  "key": "encourages",
-                  "description": "Encourage",
-                  "bullet_text": "This unit provides a leadership bonus to nearby allies. Units within range of both the Lord's aura and an encouraging unit will receive the larger of the two bonuses.",
-                  "icon": "sfo3/campaign_ui/effect_bundles/attribute_encourages"
                 },
                 {
                   "key": "strider",
@@ -313,6 +995,396 @@
                   "description": "Undead",
                   "bullet_text": "Undead units cannot be routed, but take damage when their Leadership is broken.\n\t\n\tUndead units also have:\n\t Fear and Terror Immunity\n\t\n\tUndead units may also have their hit points restored by special characters such as the Vampire Counts Necromancer.",
                   "icon": "sfo3/campaign_ui/effect_bundles/attribute_undead"
+                },
+                {
+                  "key": "causes_terror",
+                  "description": " Can Cause Terror",
+                  "bullet_text": "This unit can cause terror, making its melee target rout for a short time. Units that cause terror are immune to terror and fear themselves.",
+                  "icon": "sfo3/campaign_ui/effect_bundles/attribute_causes_terror"
+                },
+                {
+                  "key": "encourages",
+                  "description": "Encourage",
+                  "bullet_text": "This unit provides a leadership bonus to nearby allies. Units within range of both the Lord's aura and an encouraging unit will receive the larger of the two bonuses.",
+                  "icon": "sfo3/campaign_ui/effect_bundles/attribute_encourages"
+                }
+              ],
+              "abilities": [
+                {
+                  "unit_ability": {
+                    "key": "wh3_dlc29_unit_abilities_battle_of_wills",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc29_unit_abilities_battle_of_wills",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_hexes",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_hexes",
+                      "onscreen_name": "Hex (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Battle of Wills",
+                    "active_time": 30,
+                    "effect_range": 50,
+                    "recharge_time": 120,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "wind_up_time": 5,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_unit_abilities_battle_of_wills",
+                        "order": 1,
+                        "target_enemies": true,
+                        "target_self": false,
+                        "target_friends": false,
+                        "duration": 30,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": -10,
+                            "stat": "stat_morale",
+                            "how": "add",
+                            "description": "-10 Leadership",
+                            "icon": "vanilla3/skins/default/icon_stat_morale"
+                          },
+                          {
+                            "value": -20,
+                            "stat": "stat_melee_attack",
+                            "how": "add",
+                            "description": "-20 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          },
+                          {
+                            "value": -40,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "-40 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ],
+                        "attributes": [
+                          {
+                            "key": "must_resist",
+                            "description": "Must Resist",
+                            "bullet_text": " Gives the effected unit Rampage if their Leadership drops below 50%.",
+                            "icon": "sfo3/battle_ui/ability_icons/must_resist"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_dlc29_unit_abilities_blood_omens",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc29_unit_abilities_blood_omens",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_hex",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+                      "onscreen_name": "Hex"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Blood Omens",
+                    "active_time": 30,
+                    "effect_range": -1,
+                    "num_uses": 1,
+                    "recharge_time": 120,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "wh3_dlc29_unit_abilities_blood_omens_enemies",
+                        "order": 1,
+                        "target_enemies": true,
+                        "target_self": false,
+                        "target_friends": false,
+                        "duration": 30,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.75,
+                            "stat": "scalar_charge_speed",
+                            "how": "mult",
+                            "description": "x0.75 Charge Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 0.75,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.75 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          }
+                        ],
+                        "attributes": [
+                          {
+                            "key": "revealed",
+                            "description": "Reveals Unit",
+                            "bullet_text": "This unit is permanently visible to the enemy, regardless of line of sight.\n\t\n\tRevealed units are not affected by the following attributes:\n\t Hide Forest\n\t Stalk\n\t Unspottable",
+                            "icon": "sfo3/battle_ui/ability_icons/revealed"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_dlc29_unit_passive_scrying_pool",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc29_unit_passive_scrying_pool",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_augments",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_augments",
+                      "onscreen_name": "Augment (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Scrying Pool",
+                    "effect_range": 50,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_unit_passive_scrying_pool",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": false,
+                        "target_friends": true,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "imbue_contact": {
+                          "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_unit_contact_shadowblood",
+                          "order": 1,
+                          "target_enemies": true,
+                          "target_self": false,
+                          "target_friends": false,
+                          "duration": 30,
+                          "effect_type": "negative",
+                          "onscreen_name": "Shadowblood!",
+                          "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": -5,
+                              "stat": "stat_resistance_all",
+                              "how": "add",
+                              "description": "-5 Damage Resistance ",
+                              "icon": "vanilla3/battle_ui/ability_icons/resistance_ward_save"
+                            },
+                            {
+                              "value": -10,
+                              "stat": "stat_melee_damage_base",
+                              "how": "add",
+                              "description": "-10 Base Weapon Damage",
+                              "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                            }
+                          ]
+                        },
+                        "stat_effects": [
+                          {
+                            "value": 1.25,
+                            "stat": "stat_mass",
+                            "how": "mult",
+                            "description": "x1.25  Mass",
+                            "icon": "vanilla3/skins/default/icon_stat_mass"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_main_unit_passive_single_entity",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_hex",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+                      "onscreen_name": "Hex"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Wounds",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "onscreen_name": "Wounded!",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.8,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.8 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x0.8 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 1.1,
+                            "stat": "scalar_miscast_chance",
+                            "how": "mult",
+                            "description": "x1.1 Miscast Chance",
+                            "icon": "vanilla3/skins/default/icon_stat_miscast"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x0.8 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          },
+                          {
+                            "value": -20,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "-20 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh_main_unit_passive_unstable",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Crumbling",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is broken"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 20,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2,
+                        "stat_effects": [
+                          {
+                            "value": 0.75,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.75 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "-25 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_armour",
+                            "how": "add",
+                            "description": "-25 Armour",
+                            "icon": "vanilla3/skins/default/icon_stat_armour"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh_main_unit_passive_unstable_mark_ii",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Disintegrating",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is shattered"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 200,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -625,7 +1697,7 @@
                 "icon": "vanilla3/campaign_ui/effect_bundles/vampire"
               },
               {
-                "description": "Hero recruit rank: +3 for Lahmian Vampires\n\t(all provinces)",
+                "description": "Hero recruit rank: +2 for Lahmian Vampires\n\t(all provinces)",
                 "key": "wh3_dlc29_effect_agent_recruit_rank_lahmian_heroes",
                 "icon": "vanilla3/campaign_ui/effect_bundles/experience"
               },
@@ -633,6 +1705,11 @@
                 "description": "Hero capacity: +2 for Lahmian Vampires\n\t(factionwide)",
                 "key": "wh3_main_effect_agent_cap_increase_engineer_vampire",
                 "icon": "vanilla3/campaign_ui/effect_bundles/vampire"
+              },
+              {
+                "description": "Blood: 50 per turn",
+                "key": "wh3_main_effect_shyish_per_turn_characters",
+                "icon": "vanilla3/campaign_ui/effect_bundles/wh3_dlc29_vmp_necrotic_power"
               }
             ],
             "unlocked_at_rank": 12
@@ -657,12 +1734,36 @@
           {
             "effects": [
               {
-                "description": "Vampire Lair related costs (Dark Magic): -5%",
+                "description": "Vampire Lair related costs (Dark Magic): -4%",
                 "key": "wh3_dlc29_vmp_construction_cost_vampire_lair_upgrades",
                 "icon": "vanilla3/campaign_ui/effect_bundles/treasury"
               },
               {
-                "description": "Vampire Lair related costs (Blood): -5%",
+                "description": "Vampire Lair related costs (Blood): -4%",
+                "key": "wh3_dlc29_vmp_construction_cost_vampire_lair_pooled_resource",
+                "icon": "vanilla3/campaign_ui/effect_bundles/wh3_dlc29_vmp_necrotic_power"
+              },
+              {
+                "description": "Control: +1\n\t(all provinces)",
+                "key": "wh3_main_effect_public_order_control_level",
+                "icon": "vanilla3/campaign_ui/effect_bundles/public_order"
+              },
+              {
+                "description": "Vampiric corruption: +1\n\t(all provinces)",
+                "key": "wh3_main_effect_corruption_vampiric_characters",
+                "icon": "vanilla3/campaign_ui/effect_bundles/corruption_vampiric"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Vampire Lair related costs (Dark Magic): -8%",
+                "key": "wh3_dlc29_vmp_construction_cost_vampire_lair_upgrades",
+                "icon": "vanilla3/campaign_ui/effect_bundles/treasury"
+              },
+              {
+                "description": "Vampire Lair related costs (Blood): -8%",
                 "key": "wh3_dlc29_vmp_construction_cost_vampire_lair_pooled_resource",
                 "icon": "vanilla3/campaign_ui/effect_bundles/wh3_dlc29_vmp_necrotic_power"
               },
@@ -701,12 +1802,12 @@
           {
             "effects": [
               {
-                "description": "Armour-piercing weapon damage: +8 for Lahmian Handmaiden units\n\t(Lord's army)",
+                "description": "Armour-piercing weapon damage: +5 for Lahmian Handmaiden units\n\t(Lord's army)",
                 "key": "wh3_dlc29_effect_force_stat_ap_damage_vmp_handmaidens",
                 "icon": "vanilla3/campaign_ui/effect_bundles/armour_piercing"
               },
               {
-                "description": "Physical resistance: 10% for Lahmian Handmaiden units\n\t(Lord's army)",
+                "description": "Physical resistance: 5% for Lahmian Handmaiden units\n\t(Lord's army)",
                 "key": "wh3_dlc29_effect_force_stat_physical_resistance_vmp_handmaidens",
                 "icon": "sfo3/campaign_ui/effect_bundles/resistance_physical"
               },
@@ -729,10 +1830,10 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "Curse of Years",
-                      "active_time": 35,
+                      "active_time": 30,
                       "effect_range": 0,
                       "num_uses": 2,
-                      "recharge_time": 47,
+                      "recharge_time": 120,
                       "target_enemies": false,
                       "target_friends": false,
                       "target_ground": false,
@@ -746,9 +1847,10 @@
                           "target_enemies": false,
                           "target_self": true,
                           "target_friends": false,
-                          "duration": 35,
+                          "duration": 0,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
+                          "ability_recharge_change": 25,
                           "imbue_contact": {
                             "icon": "wh3_dlc29_unit_contact_curse_of_years",
                             "order": 1,
@@ -758,6 +1860,29 @@
                             "duration": 10,
                             "effect_type": "negative",
                             "is_hidden_in_ui": false,
+                            "stat_effects": [
+                              {
+                                "value": 0.75,
+                                "stat": "scalar_speed",
+                                "how": "mult",
+                                "description": "x0.75 Speed",
+                                "icon": "vanilla3/skins/default/icon_stat_speed"
+                              },
+                              {
+                                "value": -25,
+                                "stat": "stat_melee_attack",
+                                "how": "add",
+                                "description": "-25 Melee Attack",
+                                "icon": "vanilla3/skins/default/icon_stat_attack"
+                              },
+                              {
+                                "value": 0.75,
+                                "stat": "stat_melee_damage_ap",
+                                "how": "mult",
+                                "description": "x0.75 Armour-Piercing Weapon Damage",
+                                "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                              }
+                            ],
                             "attributes": [
                               {
                                 "key": "silenced",
@@ -785,10 +1910,10 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "Invocation of Nehek",
-                      "active_time": 18,
+                      "active_time": 20,
                       "effect_range": 0,
                       "num_uses": 2,
-                      "recharge_time": 30,
+                      "recharge_time": 120,
                       "target_enemies": false,
                       "target_friends": false,
                       "target_ground": false,
@@ -797,6 +1922,23 @@
                       "wind_up_time": 1,
                       "target_if": [
                         "Hit point replenishment cap not reached"
+                      ],
+                      "ui_effects": [
+                        {
+                          "key": "wh_heal_total_20",
+                          "localised_text": "Restores up to 20% Hit Points",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_resurrect",
+                          "localised_text": "Resurrects dead combatants",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_resurrect_hp",
+                          "localised_text": "Heals injured before resurrecting",
+                          "effect_state": "positive"
+                        }
                       ],
                       "phases": [
                         {
@@ -836,7 +1978,7 @@
                     "bonus_value_id": "uses_mod",
                     "unit_ability": {
                       "key": "wh3_dlc29_spell_bound_okkams_mindrazor",
-                      "icon_name": "vanilla3/battle_ui/ability_icons/wh_dlc05_spell_shadow_okkams_mindrazor",
+                      "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_character_abilities_from_the_shadows",
                       "overpower_option": "",
                       "type": {
                         "key": "wh_type_augment",
@@ -844,49 +1986,60 @@
                         "onscreen_name": "Augment"
                       },
                       "is_hidden_in_ui": false,
-                      "onscreen_name": "Okkam's Mindrazor",
-                      "active_time": 32,
+                      "onscreen_name": "Shadowcloak",
+                      "active_time": 45,
                       "effect_range": 0,
-                      "num_uses": 2,
-                      "recharge_time": 46,
+                      "num_uses": 1,
+                      "recharge_time": 120,
                       "target_enemies": false,
                       "target_friends": false,
                       "target_ground": false,
                       "target_self": false,
                       "target_intercept_range": 0,
+                      "wind_up_time": 1,
                       "phases": [
                         {
-                          "icon": "vanilla3/battle_ui/ability_icons/wh_dlc05_spell_shadow_okkams_mindrazor",
+                          "icon": "wh3_dlc29_spell_bound_okkams_mindrazor",
                           "order": 1,
                           "target_enemies": false,
                           "target_self": true,
                           "target_friends": false,
-                          "duration": 40,
+                          "duration": 45,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
-                          "imbue_magical": true,
                           "stat_effects": [
                             {
-                              "value": 1.5,
-                              "stat": "stat_melee_damage_base",
+                              "value": 1.4,
+                              "stat": "scalar_speed",
                               "how": "mult",
-                              "description": "x1.5 Base Weapon Damage",
-                              "icon": "vanilla3/skins/default/icon_stat_damage_base"
-                            },
-                            {
-                              "value": 1.5,
-                              "stat": "stat_melee_damage_ap",
-                              "how": "mult",
-                              "description": "x1.5 Armour-Piercing Weapon Damage",
-                              "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                              "description": "x1.4 Speed",
+                              "icon": "vanilla3/skins/default/icon_stat_speed"
                             }
                           ],
                           "attributes": [
                             {
-                              "key": "unyielding_assault",
-                              "description": "Unyielding Assault",
-                              "bullet_text": "This unit can never have its Melee Attack reduced during battle.",
-                              "icon": "sfo3/campaign_ui/effect_bundles/attribute_unyielding_assault"
+                              "key": "unspottable",
+                              "description": " Unspottable",
+                              "bullet_text": "If this unit can hide at its current location it will not be spotted until the enemy is very close.",
+                              "icon": "sfo3/campaign_ui/effect_bundles/attribute_unspottable"
+                            },
+                            {
+                              "key": "shrouded",
+                              "description": "Shrouded",
+                              "bullet_text": " This unit is untargetable by spells",
+                              "icon": "sfo3/battle_ui/ability_icons/shrouded"
+                            },
+                            {
+                              "key": "ogre_charge",
+                              "description": "Unstoppable Charge",
+                              "bullet_text": "When attacking braced charge defenders, this unit only loses half of its charge bonus.",
+                              "icon": "sfo3/battle_ui/ability_icons/ogre_charge"
+                            },
+                            {
+                              "key": "stalk",
+                              "description": " Stalk",
+                              "bullet_text": "This unit can move hidden in any terrain.",
+                              "icon": "sfo3/campaign_ui/effect_bundles/attribute_stalk"
                             }
                           ]
                         }
@@ -907,10 +2060,10 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "Soulblight",
-                      "active_time": 20,
+                      "active_time": 30,
                       "effect_range": 0,
-                      "num_uses": 2,
-                      "recharge_time": 45,
+                      "num_uses": 1,
+                      "recharge_time": 120,
                       "target_enemies": false,
                       "target_friends": false,
                       "target_ground": false,
@@ -924,7 +2077,7 @@
                           "target_enemies": false,
                           "target_self": true,
                           "target_friends": false,
-                          "duration": 20,
+                          "duration": 30,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
                           "imbue_contact": {
@@ -933,11 +2086,18 @@
                             "target_enemies": true,
                             "target_self": false,
                             "target_friends": false,
-                            "duration": 18,
+                            "duration": 10,
                             "effect_type": "negative",
                             "onscreen_name": "Soulblight",
                             "is_hidden_in_ui": false,
                             "stat_effects": [
+                              {
+                                "value": 0.75,
+                                "stat": "scalar_missile_damage_base",
+                                "how": "mult",
+                                "description": "x0.75 Base Missile Damage",
+                                "icon": "vanilla3/skins/default/icon_stat_ranged_damage_base"
+                              },
                               {
                                 "value": 0.75,
                                 "stat": "stat_melee_damage_base",
@@ -946,11 +2106,111 @@
                                 "icon": "vanilla3/skins/default/icon_stat_damage_base"
                               },
                               {
-                                "value": -30,
-                                "stat": "stat_armour",
+                                "value": -8,
+                                "stat": "stat_morale",
                                 "how": "add",
-                                "description": "-30 Armour",
-                                "icon": "vanilla3/skins/default/icon_stat_armour"
+                                "description": "-8 Leadership",
+                                "icon": "vanilla3/skins/default/icon_stat_morale"
+                              },
+                              {
+                                "value": -8,
+                                "stat": "stat_melee_attack",
+                                "how": "add",
+                                "description": "-8 Melee Attack",
+                                "icon": "vanilla3/skins/default/icon_stat_attack"
+                              },
+                              {
+                                "value": -8,
+                                "stat": "stat_melee_defence",
+                                "how": "add",
+                                "description": "-8 Melee Defence",
+                                "icon": "vanilla3/skins/default/icon_stat_defence"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Armour-piercing weapon damage: +10 for Lahmian Handmaiden units\n\t(Lord's army)",
+                "key": "wh3_dlc29_effect_force_stat_ap_damage_vmp_handmaidens",
+                "icon": "vanilla3/campaign_ui/effect_bundles/armour_piercing"
+              },
+              {
+                "description": "Physical resistance: 10% for Lahmian Handmaiden units\n\t(Lord's army)",
+                "key": "wh3_dlc29_effect_force_stat_physical_resistance_vmp_handmaidens",
+                "icon": "sfo3/campaign_ui/effect_bundles/resistance_physical"
+              },
+              {
+                "description": "Ability number of uses: +2 for Lahmian Handmaidens bound spells\n\t(Lord's army)",
+                "key": "wh3_dlc29_effect_ability_uses_lahmian_handmaiden",
+                "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+                "related_abilities": [
+                  {
+                    "effect": "wh3_dlc29_effect_ability_uses_lahmian_handmaiden",
+                    "bonus_value_id": "uses_mod",
+                    "unit_ability": {
+                      "key": "wh3_dlc29_spell_bound_curse_of_years",
+                      "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_spell_vampires_curse_of_years",
+                      "overpower_option": "",
+                      "type": {
+                        "key": "wh_type_augment",
+                        "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                        "onscreen_name": "Augment"
+                      },
+                      "is_hidden_in_ui": false,
+                      "onscreen_name": "Curse of Years",
+                      "active_time": 30,
+                      "effect_range": 0,
+                      "num_uses": 2,
+                      "recharge_time": 120,
+                      "target_enemies": false,
+                      "target_friends": false,
+                      "target_ground": false,
+                      "target_self": false,
+                      "target_intercept_range": 0,
+                      "wind_up_time": 1,
+                      "phases": [
+                        {
+                          "icon": "wh3_dlc29_unit_abilities_bound_curse_of_years",
+                          "order": 1,
+                          "target_enemies": false,
+                          "target_self": true,
+                          "target_friends": false,
+                          "duration": 0,
+                          "effect_type": "positive",
+                          "is_hidden_in_ui": false,
+                          "ability_recharge_change": 25,
+                          "imbue_contact": {
+                            "icon": "wh3_dlc29_unit_contact_curse_of_years",
+                            "order": 1,
+                            "target_enemies": true,
+                            "target_self": false,
+                            "target_friends": false,
+                            "duration": 10,
+                            "effect_type": "negative",
+                            "is_hidden_in_ui": false,
+                            "stat_effects": [
+                              {
+                                "value": 0.75,
+                                "stat": "scalar_speed",
+                                "how": "mult",
+                                "description": "x0.75 Speed",
+                                "icon": "vanilla3/skins/default/icon_stat_speed"
+                              },
+                              {
+                                "value": -25,
+                                "stat": "stat_melee_attack",
+                                "how": "add",
+                                "description": "-25 Melee Attack",
+                                "icon": "vanilla3/skins/default/icon_stat_attack"
                               },
                               {
                                 "value": 0.75,
@@ -958,6 +2218,250 @@
                                 "how": "mult",
                                 "description": "x0.75 Armour-Piercing Weapon Damage",
                                 "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                              }
+                            ],
+                            "attributes": [
+                              {
+                                "key": "silenced",
+                                "description": "Silenced",
+                                "bullet_text": "This unit is unable to activate abilities or cast spells.",
+                                "icon": "sfo3/battle_ui/ability_icons/silenced"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "effect": "wh3_dlc29_effect_ability_uses_lahmian_handmaiden",
+                    "bonus_value_id": "uses_mod",
+                    "unit_ability": {
+                      "key": "wh3_dlc29_spell_bound_invocation_of_nehek",
+                      "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_spell_vampires_invocation_of_nehek",
+                      "overpower_option": "",
+                      "type": {
+                        "key": "wh_type_regeneration",
+                        "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_regeneration",
+                        "onscreen_name": "Regeneration"
+                      },
+                      "is_hidden_in_ui": false,
+                      "onscreen_name": "Invocation of Nehek",
+                      "active_time": 20,
+                      "effect_range": 0,
+                      "num_uses": 2,
+                      "recharge_time": 120,
+                      "target_enemies": false,
+                      "target_friends": false,
+                      "target_ground": false,
+                      "target_self": false,
+                      "target_intercept_range": 0,
+                      "wind_up_time": 1,
+                      "target_if": [
+                        "Hit point replenishment cap not reached"
+                      ],
+                      "ui_effects": [
+                        {
+                          "key": "wh_heal_total_20",
+                          "localised_text": "Restores up to 20% Hit Points",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_resurrect",
+                          "localised_text": "Resurrects dead combatants",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_resurrect_hp",
+                          "localised_text": "Heals injured before resurrecting",
+                          "effect_state": "positive"
+                        }
+                      ],
+                      "phases": [
+                        {
+                          "icon": "vanilla3/battle_ui/ability_icons/wh_main_spell_vampires_invocation_of_nehek",
+                          "order": 1,
+                          "target_enemies": false,
+                          "target_self": true,
+                          "target_friends": false,
+                          "duration": 20,
+                          "effect_type": "positive",
+                          "is_hidden_in_ui": false,
+                          "heal_amount": 0.01,
+                          "hp_change_frequency": 1,
+                          "resurrect": true,
+                          "stat_effects": [
+                            {
+                              "value": 0.75,
+                              "stat": "stat_melee_attack",
+                              "how": "mult",
+                              "description": "x0.75 Melee Attack",
+                              "icon": "vanilla3/skins/default/icon_stat_attack"
+                            },
+                            {
+                              "value": 10,
+                              "stat": "stat_resistance_magic",
+                              "how": "add",
+                              "description": "+10 Spell Resistance",
+                              "icon": "vanilla3/battle_ui/ability_icons/resistance_magic"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "effect": "wh3_dlc29_effect_ability_uses_lahmian_handmaiden",
+                    "bonus_value_id": "uses_mod",
+                    "unit_ability": {
+                      "key": "wh3_dlc29_spell_bound_okkams_mindrazor",
+                      "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_character_abilities_from_the_shadows",
+                      "overpower_option": "",
+                      "type": {
+                        "key": "wh_type_augment",
+                        "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                        "onscreen_name": "Augment"
+                      },
+                      "is_hidden_in_ui": false,
+                      "onscreen_name": "Shadowcloak",
+                      "active_time": 45,
+                      "effect_range": 0,
+                      "num_uses": 1,
+                      "recharge_time": 120,
+                      "target_enemies": false,
+                      "target_friends": false,
+                      "target_ground": false,
+                      "target_self": false,
+                      "target_intercept_range": 0,
+                      "wind_up_time": 1,
+                      "phases": [
+                        {
+                          "icon": "wh3_dlc29_spell_bound_okkams_mindrazor",
+                          "order": 1,
+                          "target_enemies": false,
+                          "target_self": true,
+                          "target_friends": false,
+                          "duration": 45,
+                          "effect_type": "positive",
+                          "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": 1.4,
+                              "stat": "scalar_speed",
+                              "how": "mult",
+                              "description": "x1.4 Speed",
+                              "icon": "vanilla3/skins/default/icon_stat_speed"
+                            }
+                          ],
+                          "attributes": [
+                            {
+                              "key": "unspottable",
+                              "description": " Unspottable",
+                              "bullet_text": "If this unit can hide at its current location it will not be spotted until the enemy is very close.",
+                              "icon": "sfo3/campaign_ui/effect_bundles/attribute_unspottable"
+                            },
+                            {
+                              "key": "shrouded",
+                              "description": "Shrouded",
+                              "bullet_text": " This unit is untargetable by spells",
+                              "icon": "sfo3/battle_ui/ability_icons/shrouded"
+                            },
+                            {
+                              "key": "ogre_charge",
+                              "description": "Unstoppable Charge",
+                              "bullet_text": "When attacking braced charge defenders, this unit only loses half of its charge bonus.",
+                              "icon": "sfo3/battle_ui/ability_icons/ogre_charge"
+                            },
+                            {
+                              "key": "stalk",
+                              "description": " Stalk",
+                              "bullet_text": "This unit can move hidden in any terrain.",
+                              "icon": "sfo3/campaign_ui/effect_bundles/attribute_stalk"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "effect": "wh3_dlc29_effect_ability_uses_lahmian_handmaiden",
+                    "bonus_value_id": "uses_mod",
+                    "unit_ability": {
+                      "key": "wh3_dlc29_spell_bound_soulblight",
+                      "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_spell_death_soulblight",
+                      "overpower_option": "",
+                      "type": {
+                        "key": "wh_type_augment",
+                        "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                        "onscreen_name": "Augment"
+                      },
+                      "is_hidden_in_ui": false,
+                      "onscreen_name": "Soulblight",
+                      "active_time": 30,
+                      "effect_range": 0,
+                      "num_uses": 1,
+                      "recharge_time": 120,
+                      "target_enemies": false,
+                      "target_friends": false,
+                      "target_ground": false,
+                      "target_self": false,
+                      "target_intercept_range": 0,
+                      "wind_up_time": 1,
+                      "phases": [
+                        {
+                          "icon": "wh3_dlc29_unit_abilities_bound_soulblight",
+                          "order": 1,
+                          "target_enemies": false,
+                          "target_self": true,
+                          "target_friends": false,
+                          "duration": 30,
+                          "effect_type": "positive",
+                          "is_hidden_in_ui": false,
+                          "imbue_contact": {
+                            "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc25_unit_contact_soulblight",
+                            "order": 1,
+                            "target_enemies": true,
+                            "target_self": false,
+                            "target_friends": false,
+                            "duration": 10,
+                            "effect_type": "negative",
+                            "onscreen_name": "Soulblight",
+                            "is_hidden_in_ui": false,
+                            "stat_effects": [
+                              {
+                                "value": 0.75,
+                                "stat": "scalar_missile_damage_base",
+                                "how": "mult",
+                                "description": "x0.75 Base Missile Damage",
+                                "icon": "vanilla3/skins/default/icon_stat_ranged_damage_base"
+                              },
+                              {
+                                "value": 0.75,
+                                "stat": "stat_melee_damage_base",
+                                "how": "mult",
+                                "description": "x0.75 Base Weapon Damage",
+                                "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                              },
+                              {
+                                "value": -8,
+                                "stat": "stat_morale",
+                                "how": "add",
+                                "description": "-8 Leadership",
+                                "icon": "vanilla3/skins/default/icon_stat_morale"
+                              },
+                              {
+                                "value": -8,
+                                "stat": "stat_melee_attack",
+                                "how": "add",
+                                "description": "-8 Melee Attack",
+                                "icon": "vanilla3/skins/default/icon_stat_attack"
+                              },
+                              {
+                                "value": -8,
+                                "stat": "stat_melee_defence",
+                                "how": "add",
+                                "description": "-8 Melee Defence",
+                                "icon": "vanilla3/skins/default/icon_stat_defence"
                               }
                             ]
                           }
@@ -992,6 +2496,25 @@
           {
             "effects": [
               {
+                "description": "Unit capacity: +1\n\t Lahmian Handmaidens",
+                "key": "wh3_unit_cap_vmp_inf_lahmian_handmaidens",
+                "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
+              },
+              {
+                "description": "Construction cost: -25% for Vampires chain buildings\n\t(local region)",
+                "key": "wh2_dlc11_vmp_skill_special_lahmian_construction_cost_vampire_lair_buildings",
+                "icon": "vanilla3/campaign_ui/effect_bundles/treasury"
+              },
+              {
+                "description": "Construction time: -1 for Vampires chain buildings\n\t(local region)",
+                "key": "wh2_dlc11_vmp_skill_special_lahmian_construction_time_vampire_lair_buildings",
+                "icon": "vanilla3/campaign_ui/effect_bundles/construction"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
                 "description": "Unit capacity: +2\n\t Lahmian Handmaidens",
                 "key": "wh3_unit_cap_vmp_inf_lahmian_handmaidens",
                 "icon": "vanilla3/campaign_ui/effect_bundles/unit_capacity"
@@ -1002,7 +2525,7 @@
                 "icon": "vanilla3/campaign_ui/effect_bundles/treasury"
               },
               {
-                "description": "Construction time: -1 for Vampires chain buildings\n\t(local region)",
+                "description": "Construction time: -2 for Vampires chain buildings\n\t(local region)",
                 "key": "wh2_dlc11_vmp_skill_special_lahmian_construction_time_vampire_lair_buildings",
                 "icon": "vanilla3/campaign_ui/effect_bundles/construction"
               }
@@ -1028,6 +2551,98 @@
         "localised_description": "Those who fall beneath the Eternal Queen's gaze are not slain – they are claimed.",
         "subculture": "wh_main_sc_vmp_vampire_counts",
         "levels": [
+          {
+            "effects": [
+              {
+                "description": "Enemy melee defence: -2\n\t(enemy armies in region)",
+                "key": "wh2_dlc17_effect_force_army_battle_enemy_unit_melee_defence",
+                "icon": "vanilla3/campaign_ui/effect_bundles/defence"
+              },
+              {
+                "description": "Enemy leadership: -2\n\t(enemy armies in region)",
+                "key": "wh_main_effect_force_stat_leadership_enemy_unit",
+                "icon": "vanilla3/campaign_ui/effect_bundles/morale"
+              },
+              {
+                "description": "Passive ability: \"Twilight's Allure\"",
+                "key": "wh3_dlc29_effect_ability_enable_twilight_allure",
+                "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+                "related_abilities": [
+                  {
+                    "effect": "wh3_dlc29_effect_ability_enable_twilight_allure",
+                    "bonus_value_id": "enable",
+                    "unit_ability": {
+                      "key": "wh3_dlc29_lord_passive_twilights_allure",
+                      "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc29_lord_passive_twilights_allure",
+                      "overpower_option": "",
+                      "type": {
+                        "key": "wh_type_area_of_hexes",
+                        "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_hexes",
+                        "onscreen_name": "Hex (Area)"
+                      },
+                      "is_hidden_in_ui": false,
+                      "onscreen_name": "Twilight's Allure",
+                      "effect_range": 40,
+                      "target_enemies": false,
+                      "target_friends": false,
+                      "target_ground": false,
+                      "target_self": false,
+                      "target_intercept_range": 0,
+                      "ui_effects": [
+                        {
+                          "key": "wh_intensity_time_melee_150",
+                          "localised_text": "Effect intensity increases with time spent engaged in melee (150s)",
+                          "effect_state": "positive"
+                        }
+                      ],
+                      "phases": [
+                        {
+                          "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_lord_passive_twilights_allure",
+                          "order": 1,
+                          "target_enemies": true,
+                          "target_self": false,
+                          "target_friends": false,
+                          "duration": -1,
+                          "effect_type": "negative",
+                          "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": 0.75,
+                              "stat": "scalar_charge_speed",
+                              "how": "mult",
+                              "description": "x0.75 Charge Speed",
+                              "icon": "vanilla3/skins/default/icon_stat_speed"
+                            },
+                            {
+                              "value": 0.75,
+                              "stat": "scalar_speed",
+                              "how": "mult",
+                              "description": "x0.75 Speed",
+                              "icon": "vanilla3/skins/default/icon_stat_speed"
+                            },
+                            {
+                              "value": -8,
+                              "stat": "stat_morale",
+                              "how": "add",
+                              "description": "-8 Leadership",
+                              "icon": "vanilla3/skins/default/icon_stat_morale"
+                            },
+                            {
+                              "value": -8,
+                              "stat": "stat_melee_attack",
+                              "how": "add",
+                              "description": "-8 Melee Attack",
+                              "icon": "vanilla3/skins/default/icon_stat_attack"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
           {
             "effects": [
               {
@@ -1059,12 +2674,19 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "Twilight's Allure",
-                      "effect_range": 35,
+                      "effect_range": 40,
                       "target_enemies": false,
                       "target_friends": false,
                       "target_ground": false,
                       "target_self": false,
                       "target_intercept_range": 0,
+                      "ui_effects": [
+                        {
+                          "key": "wh_intensity_time_melee_150",
+                          "localised_text": "Effect intensity increases with time spent engaged in melee (150s)",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "phases": [
                         {
                           "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_lord_passive_twilights_allure",
@@ -1074,7 +2696,37 @@
                           "target_friends": false,
                           "duration": -1,
                           "effect_type": "negative",
-                          "is_hidden_in_ui": false
+                          "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": 0.75,
+                              "stat": "scalar_charge_speed",
+                              "how": "mult",
+                              "description": "x0.75 Charge Speed",
+                              "icon": "vanilla3/skins/default/icon_stat_speed"
+                            },
+                            {
+                              "value": 0.75,
+                              "stat": "scalar_speed",
+                              "how": "mult",
+                              "description": "x0.75 Speed",
+                              "icon": "vanilla3/skins/default/icon_stat_speed"
+                            },
+                            {
+                              "value": -8,
+                              "stat": "stat_morale",
+                              "how": "add",
+                              "description": "-8 Leadership",
+                              "icon": "vanilla3/skins/default/icon_stat_morale"
+                            },
+                            {
+                              "value": -8,
+                              "stat": "stat_melee_attack",
+                              "how": "add",
+                              "description": "-8 Melee Attack",
+                              "icon": "vanilla3/skins/default/icon_stat_attack"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -1112,7 +2764,7 @@
                 "icon": "vanilla3/campaign_ui/effect_bundles/wizard"
               },
               {
-                "description": "Winds of Magic cost: -3 for \"Wind of Death\"",
+                "description": "Winds of Magic cost: -5 for \"Wind of Death\"",
                 "key": "wh2_main_effect_ability_wom_cost_wind_of_death",
                 "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
               },
@@ -1149,37 +2801,28 @@
                       "target_self": false,
                       "target_intercept_range": 150,
                       "wind_up_time": 3,
+                      "ui_effects": [
+                        {
+                          "key": "wh_main_all_strong_against_unit",
+                          "localised_text": "Strong vs a single unit",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh3_main_projectile_requires_line_of_sight",
+                          "localised_text": "Requires line of sight to the target",
+                          "effect_state": "negative"
+                        }
+                      ],
                       "activated_projectile": {
                         "key": "wh3_dlc29_neferata_abilities_shadowblood",
-                        "damage": 75,
-                        "ap_damage": 75,
+                        "damage": 0,
+                        "ap_damage": 500,
                         "shockwave_radius": 0.25,
                         "effective_range": 150,
                         "base_reload_time": 1,
-                        "bonus_v_large": 50,
                         "is_magical": true,
                         "is_flaming": true,
-                        "can_damage_allies": true,
-                        "explosion_type": {
-                          "key": "wh3_dlc29_lord_abilities_shadowblood",
-                          "affects_allies": true,
-                          "detonation_damage": 35,
-                          "detonation_damage_ap": 100,
-                          "detonation_radius": 9,
-                          "is_magical": true,
-                          "is_flaming": true,
-                          "contact_phase_effect": {
-                            "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_unit_contact_shadowblood",
-                            "order": 1,
-                            "target_enemies": true,
-                            "target_self": false,
-                            "target_friends": true,
-                            "duration": 30,
-                            "effect_type": "negative",
-                            "onscreen_name": "Shadowblood!",
-                            "is_hidden_in_ui": false
-                          }
-                        }
+                        "can_damage_allies": true
                       }
                     }
                   }
@@ -1259,7 +2902,7 @@
                           "duration": 60,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
-                          "heal_amount": 0.0017,
+                          "heal_amount": 0.0015,
                           "hp_change_frequency": 1,
                           "stat_effects": [
                             {
@@ -1496,6 +3139,15 @@
                           "duration": 20,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": 25,
+                              "stat": "stat_melee_attack",
+                              "how": "add",
+                              "description": "+25 Melee Attack",
+                              "icon": "vanilla3/skins/default/icon_stat_attack"
+                            }
+                          ],
                           "attributes": [
                             {
                               "key": "executor",
@@ -1704,7 +3356,7 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "Transfix",
-                      "active_time": 25,
+                      "active_time": 30,
                       "effect_range": 0,
                       "num_effected_enemy_units": 1,
                       "num_uses": 3,
@@ -1725,10 +3377,19 @@
                           "target_enemies": true,
                           "target_self": false,
                           "target_friends": false,
-                          "duration": 25,
+                          "duration": 30,
                           "effect_type": "negative",
                           "is_hidden_in_ui": false,
                           "cant_move": true,
+                          "stat_effects": [
+                            {
+                              "value": -40,
+                              "stat": "stat_melee_defence",
+                              "how": "add",
+                              "description": "-40 Melee Defence",
+                              "icon": "vanilla3/skins/default/icon_stat_defence"
+                            }
+                          ],
                           "attributes": [
                             {
                               "key": "silenced",
@@ -1808,8 +3469,8 @@
                       ],
                       "ui_effects": [
                         {
-                          "key": "wh_heal_total_15",
-                          "localised_text": "Restores up to 15% Hit Points",
+                          "key": "wh_heal_total_20",
+                          "localised_text": "Restores up to 20% Hit Points",
                           "effect_state": "positive"
                         },
                         {
@@ -1905,8 +3566,8 @@
                       ],
                       "ui_effects": [
                         {
-                          "key": "wh_heal_total_15",
-                          "localised_text": "Restores up to 15% Hit Points",
+                          "key": "wh_heal_total_20",
+                          "localised_text": "Restores up to 20% Hit Points",
                           "effect_state": "positive"
                         },
                         {
@@ -3650,6 +5311,9 @@
                 "key": "wh2_dlc11_effect_force_stat_magic_resistance_cairn_wraith_hex_wraith",
                 "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
               }
+            ],
+            "related_unit_cards": [
+              "vmp_spectre_wood"
             ]
           },
           {
@@ -3664,6 +5328,9 @@
                 "key": "wh2_dlc11_effect_force_stat_magic_resistance_cairn_wraith_hex_wraith",
                 "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
               }
+            ],
+            "related_unit_cards": [
+              "vmp_spectre_wood"
             ]
           },
           {
@@ -3678,6 +5345,9 @@
                 "key": "wh2_dlc11_effect_force_stat_magic_resistance_cairn_wraith_hex_wraith",
                 "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
               }
+            ],
+            "related_unit_cards": [
+              "vmp_spectre_wood"
             ]
           }
         ],
@@ -3764,7 +5434,10 @@
               }
             ],
             "related_unit_cards": [
-              "wh_dlc04_vmp_vereks_reavers"
+              "wh_dlc04_vmp_vereks_reavers",
+              "vmp_blood_dragon",
+              "vmp_red_death_knights",
+              "vmp_black_grail"
             ]
           },
           {
@@ -3781,7 +5454,10 @@
               }
             ],
             "related_unit_cards": [
-              "wh_dlc04_vmp_vereks_reavers"
+              "wh_dlc04_vmp_vereks_reavers",
+              "vmp_blood_dragon",
+              "vmp_red_death_knights",
+              "vmp_black_grail"
             ]
           },
           {
@@ -3798,7 +5474,10 @@
               }
             ],
             "related_unit_cards": [
-              "wh_dlc04_vmp_vereks_reavers"
+              "wh_dlc04_vmp_vereks_reavers",
+              "vmp_blood_dragon",
+              "vmp_red_death_knights",
+              "vmp_black_grail"
             ]
           }
         ],
@@ -3974,6 +5653,10 @@
                 "key": "wh2_dlc11_effect_force_stat_magic_resistance_zombies_skeletons_grave_guard_cairn_wraiths_rank7",
                 "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
               }
+            ],
+            "related_unit_cards": [
+              "vmp_drakenhof_guard",
+              "vmp_grave_halberd"
             ]
           }
         ],
@@ -4014,6 +5697,10 @@
               }
             ],
             "related_unit_cards": [
+              "vmp_blood_dragon",
+              "vmp_red_death_knights",
+              "vmp_black_grail",
+              "vmp_spectre_wood",
               "wh_dlc04_vmp_vereks_reavers"
             ]
           }
@@ -4244,12 +5931,15 @@
             ],
             "related_unit_cards": [
               "wh2_dlc09_tmb_cav_hexwraiths",
+              "tmb_cairn_wraiths",
               "wh2_dlc09_tmb_crypt_ghouls",
               "wh2_dlc09_tmb_inf_nehekhara_warriors_ror",
               "wh2_dlc09_tmb_skeleton_archers_ror",
+              "tmb_crypt_horrors",
               "wh2_dlc09_tmb_dire_wolves",
               "wh2_dlc09_tmb_fell_bats",
               "wh_dlc04_vmp_vereks_reavers",
+              "cst_boarding_crew",
               "tmb_black",
               "tmb_bright",
               "tmb_skulls",
@@ -4272,9 +5962,14 @@
               "tmb_cha_alkhazaar",
               "tmb_cha_arch_liche_1",
               "tmb_serpent_guard",
-              "tmb_cairn_wraiths",
-              "tmb_crypt_horrors",
-              "tmb_mortis_engine"
+              "tmb_mortis_engine",
+              "vmp_zombie_dragon",
+              "vmp_blood_dragon",
+              "vmp_red_death_knights",
+              "vmp_black_grail",
+              "vmp_drakenhof_guard",
+              "vmp_grave_halberd",
+              "vmp_spectre_wood"
             ]
           },
           {
@@ -4292,12 +5987,15 @@
             ],
             "related_unit_cards": [
               "wh2_dlc09_tmb_cav_hexwraiths",
+              "tmb_cairn_wraiths",
               "wh2_dlc09_tmb_crypt_ghouls",
               "wh2_dlc09_tmb_inf_nehekhara_warriors_ror",
               "wh2_dlc09_tmb_skeleton_archers_ror",
+              "tmb_crypt_horrors",
               "wh2_dlc09_tmb_dire_wolves",
               "wh2_dlc09_tmb_fell_bats",
               "wh_dlc04_vmp_vereks_reavers",
+              "cst_boarding_crew",
               "tmb_black",
               "tmb_bright",
               "tmb_skulls",
@@ -4320,9 +6018,14 @@
               "tmb_cha_alkhazaar",
               "tmb_cha_arch_liche_1",
               "tmb_serpent_guard",
-              "tmb_cairn_wraiths",
-              "tmb_crypt_horrors",
-              "tmb_mortis_engine"
+              "tmb_mortis_engine",
+              "vmp_zombie_dragon",
+              "vmp_blood_dragon",
+              "vmp_red_death_knights",
+              "vmp_black_grail",
+              "vmp_drakenhof_guard",
+              "vmp_grave_halberd",
+              "vmp_spectre_wood"
             ]
           },
           {
@@ -4340,12 +6043,15 @@
             ],
             "related_unit_cards": [
               "wh2_dlc09_tmb_cav_hexwraiths",
+              "tmb_cairn_wraiths",
               "wh2_dlc09_tmb_crypt_ghouls",
               "wh2_dlc09_tmb_inf_nehekhara_warriors_ror",
               "wh2_dlc09_tmb_skeleton_archers_ror",
+              "tmb_crypt_horrors",
               "wh2_dlc09_tmb_dire_wolves",
               "wh2_dlc09_tmb_fell_bats",
               "wh_dlc04_vmp_vereks_reavers",
+              "cst_boarding_crew",
               "tmb_black",
               "tmb_bright",
               "tmb_skulls",
@@ -4368,9 +6074,14 @@
               "tmb_cha_alkhazaar",
               "tmb_cha_arch_liche_1",
               "tmb_serpent_guard",
-              "tmb_cairn_wraiths",
-              "tmb_crypt_horrors",
-              "tmb_mortis_engine"
+              "tmb_mortis_engine",
+              "vmp_zombie_dragon",
+              "vmp_blood_dragon",
+              "vmp_red_death_knights",
+              "vmp_black_grail",
+              "vmp_drakenhof_guard",
+              "vmp_grave_halberd",
+              "vmp_spectre_wood"
             ]
           }
         ],
@@ -4732,7 +6443,7 @@
           {
             "effects": [
               {
-                "description": "Growth: +8\n\t(own local province)",
+                "description": "Growth: +10\n\t(own local province)",
                 "key": "wh_main_effect_province_growth_characters",
                 "icon": "vanilla3/campaign_ui/effect_bundles/growth"
               }
@@ -4750,7 +6461,7 @@
           {
             "effects": [
               {
-                "description": "Growth: +36\n\t(own local province)",
+                "description": "Growth: +40\n\t(own local province)",
                 "key": "wh_main_effect_province_growth_characters",
                 "icon": "vanilla3/campaign_ui/effect_bundles/growth"
               }
@@ -4778,15 +6489,6 @@
           {
             "effects": [
               {
-                "description": "Attrition: -5% when under siege\n\t(armies in local owned region)",
-                "key": "wh_main_effect_force_army_campaign_siege_defend_attrition",
-                "icon": "vanilla3/campaign_ui/effect_bundles/attrition"
-              }
-            ]
-          },
-          {
-            "effects": [
-              {
                 "description": "Attrition: -10% when under siege\n\t(armies in local owned region)",
                 "key": "wh_main_effect_force_army_campaign_siege_defend_attrition",
                 "icon": "vanilla3/campaign_ui/effect_bundles/attrition"
@@ -4796,7 +6498,16 @@
           {
             "effects": [
               {
-                "description": "Attrition: -15% when under siege\n\t(armies in local owned region)",
+                "description": "Attrition: -20% when under siege\n\t(armies in local owned region)",
+                "key": "wh_main_effect_force_army_campaign_siege_defend_attrition",
+                "icon": "vanilla3/campaign_ui/effect_bundles/attrition"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Attrition: -40% when under siege\n\t(armies in local owned region)",
                 "key": "wh_main_effect_force_army_campaign_siege_defend_attrition",
                 "icon": "vanilla3/campaign_ui/effect_bundles/attrition"
               }
@@ -4825,6 +6536,11 @@
           {
             "effects": [
               {
+                "description": "Corpse cost to recruit units: -10% for all units\n\t(Lord's army)",
+                "key": "wh3_main_effect_vmp_force_corpse_cost",
+                "icon": "vanilla3/campaign_ui/effect_bundles/wh3_dlc29_vmp_corpses"
+              },
+              {
                 "description": "Winds of Magic power reserve minimum: +20",
                 "key": "wh3_main_effect_winds_of_magic_pool_min",
                 "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
@@ -4848,12 +6564,11 @@
                 "description": "Hero self-defence: +25% chance of wounding aggressors",
                 "key": "wh_main_effect_agent_defence_wound_chance_mod",
                 "icon": "vanilla3/campaign_ui/effect_bundles/agent"
-              },
-              {
-                "description": "Raise dead cost: -10%",
-                "key": "wh_main_effect_raise_dead_recruitment_cost_mod",
-                "icon": "vanilla3/campaign_ui/effect_bundles/treasury"
               }
+            ],
+            "related_unit_cards": [
+              "vmp_drakenhof_guard",
+              "vmp_grave_halberd"
             ]
           }
         ],
@@ -4867,11 +6582,11 @@
     ]
   ],
   "unitStats": {
-    "run_speed": 5,
-    "mass": 600,
+    "run_speed": 5.5,
+    "mass": 1000,
     "size": "small",
-    "hit_points": 8,
-    "bonus_hit_points": 4760,
+    "hit_points": 0,
+    "bonus_hit_points": 5500,
     "armour": 70,
     "missile_block_chance": 0,
     "morale": 80,
@@ -4885,12 +6600,11 @@
     "charge_bonus": 35,
     "bonus_v_large": 0,
     "bonus_v_infantry": 0,
-    "damage": 290,
-    "ap_damage": 190,
+    "damage": 300,
+    "ap_damage": 200,
     "splash_target_size_limit": "medium",
     "splash_attack_max_attacks": 5,
     "melee_attack_interval": 4,
-    "can_siege": true,
     "attributes": [
       {
         "key": "causes_fear",
@@ -4916,6 +6630,191 @@
         "bullet_text": "Undead units cannot be routed, but take damage when their Leadership is broken.\n\t\n\tUndead units also have:\n\t Fear and Terror Immunity\n\t\n\tUndead units may also have their hit points restored by special characters such as the Vampire Counts Necromancer.",
         "icon": "sfo3/campaign_ui/effect_bundles/attribute_undead"
       }
+    ],
+    "abilities": [
+      {
+        "unit_ability": {
+          "key": "wh3_main_unit_passive_single_entity",
+          "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+          "overpower_option": "",
+          "type": {
+            "key": "wh_type_hex",
+            "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+            "onscreen_name": "Hex"
+          },
+          "is_hidden_in_ui": false,
+          "onscreen_name": "Wounds",
+          "effect_range": 0,
+          "target_enemies": false,
+          "target_friends": false,
+          "target_ground": false,
+          "target_self": false,
+          "target_intercept_range": 0,
+          "phases": [
+            {
+              "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+              "order": 1,
+              "target_enemies": false,
+              "target_self": true,
+              "target_friends": false,
+              "duration": -1,
+              "effect_type": "negative",
+              "onscreen_name": "Wounded!",
+              "is_hidden_in_ui": false,
+              "stat_effects": [
+                {
+                  "value": 0.8,
+                  "stat": "scalar_speed",
+                  "how": "mult",
+                  "description": "x0.8 Speed",
+                  "icon": "vanilla3/skins/default/icon_stat_speed"
+                },
+                {
+                  "value": 0.8,
+                  "stat": "stat_melee_damage_base",
+                  "how": "mult",
+                  "description": "x0.8 Base Weapon Damage",
+                  "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                },
+                {
+                  "value": 1.1,
+                  "stat": "scalar_miscast_chance",
+                  "how": "mult",
+                  "description": "x1.1 Miscast Chance",
+                  "icon": "vanilla3/skins/default/icon_stat_miscast"
+                },
+                {
+                  "value": 0.8,
+                  "stat": "stat_melee_damage_ap",
+                  "how": "mult",
+                  "description": "x0.8 Armour-Piercing Weapon Damage",
+                  "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                },
+                {
+                  "value": -20,
+                  "stat": "stat_reloading",
+                  "how": "add",
+                  "description": "-20 Reload Skill",
+                  "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "unit_ability": {
+          "key": "wh_main_unit_passive_unstable",
+          "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+          "overpower_option": "",
+          "type": {
+            "key": "wh_type_direct_damage",
+            "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+            "onscreen_name": "Direct Damage"
+          },
+          "is_hidden_in_ui": false,
+          "onscreen_name": "Crumbling",
+          "effect_range": 0,
+          "target_enemies": false,
+          "target_friends": false,
+          "target_ground": false,
+          "target_self": false,
+          "target_intercept_range": 0,
+          "enabled_if": [
+            "Leadership is broken"
+          ],
+          "ui_effects": [
+            {
+              "key": "wh_main_all_direct_damage_self",
+              "localised_text": "Causes damage to self",
+              "effect_state": "negative"
+            }
+          ],
+          "phases": [
+            {
+              "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+              "order": 1,
+              "target_enemies": false,
+              "target_self": true,
+              "target_friends": false,
+              "duration": -1,
+              "effect_type": "negative",
+              "is_hidden_in_ui": false,
+              "damage_amount": 20,
+              "hp_change_frequency": 1,
+              "max_damaged_entities": 2,
+              "stat_effects": [
+                {
+                  "value": 0.75,
+                  "stat": "scalar_speed",
+                  "how": "mult",
+                  "description": "x0.75 Speed",
+                  "icon": "vanilla3/skins/default/icon_stat_speed"
+                },
+                {
+                  "value": -25,
+                  "stat": "stat_melee_defence",
+                  "how": "add",
+                  "description": "-25 Melee Defence",
+                  "icon": "vanilla3/skins/default/icon_stat_defence"
+                },
+                {
+                  "value": -25,
+                  "stat": "stat_armour",
+                  "how": "add",
+                  "description": "-25 Armour",
+                  "icon": "vanilla3/skins/default/icon_stat_armour"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "unit_ability": {
+          "key": "wh_main_unit_passive_unstable_mark_ii",
+          "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+          "overpower_option": "",
+          "type": {
+            "key": "wh_type_direct_damage",
+            "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+            "onscreen_name": "Direct Damage"
+          },
+          "is_hidden_in_ui": false,
+          "onscreen_name": "Disintegrating",
+          "effect_range": 0,
+          "target_enemies": false,
+          "target_friends": false,
+          "target_ground": false,
+          "target_self": false,
+          "target_intercept_range": 0,
+          "enabled_if": [
+            "Leadership is shattered"
+          ],
+          "ui_effects": [
+            {
+              "key": "wh_main_all_direct_damage_self",
+              "localised_text": "Causes damage to self",
+              "effect_state": "negative"
+            }
+          ],
+          "phases": [
+            {
+              "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+              "order": 1,
+              "target_enemies": false,
+              "target_self": true,
+              "target_friends": false,
+              "duration": -1,
+              "effect_type": "negative",
+              "is_hidden_in_ui": false,
+              "damage_amount": 200,
+              "hp_change_frequency": 1,
+              "max_damaged_entities": 2
+            }
+          ]
+        }
+      }
     ]
   },
   "defeatTrait": {
@@ -4934,7 +6833,7 @@
       {
         "effects": [
           {
-            "description": "Enemy Hero action success chance: -50%\n\t(own characters in region)",
+            "description": "Enemy Hero action success chance: -25%\n\t(own characters in region)",
             "key": "wh_main_effect_agent_action_success_chance_enemy",
             "icon": "vanilla3/campaign_ui/effect_bundles/agent",
             "priority": 101
@@ -4946,7 +6845,7 @@
             "priority": 101
           },
           {
-            "description": "Ambush defence chance: +30%\n\t(Lord's army)",
+            "description": "Ambush defence chance: +10%\n\t(Lord's army)",
             "key": "wh_main_effect_force_army_campaign_ambush_defence_success_chance",
             "icon": "vanilla3/campaign_ui/effect_bundles/icon_effects_ambush",
             "priority": 110
@@ -4960,7 +6859,38 @@
     "localised_description": "Sitting upon her luxurious throne within the former Dwarf fortress-city of Silver Pinnacle, Neferata has, since the time of her exile from Nehekhara, been plotting and weaving her Web of Power in preparation for her return.",
     "localised_title": "Mistress of the Silver Pinnacle",
     "ui_icon": "vanilla3/campaign_ui/effect_bundles/character",
-    "effects": []
+    "effects": [
+      {
+        "description": "[HIDDEN]",
+        "key": "wh3_dlc29_effect_concealment_starting_amount",
+        "icon": "vanilla3/campaign_ui/effect_bundles/concealment"
+      },
+      {
+        "description": "Has access to the Web of Power ",
+        "key": "wh3_dlc29_effect_web_of_power_dummy",
+        "icon": "vanilla3/campaign_ui/effect_bundles/web_of_power"
+      },
+      {
+        "description": "Has access to Vampire Covens ",
+        "key": "wh3_dlc29_effect_vampire_covens_dummy",
+        "icon": "vanilla3/campaign_ui/effect_bundles/vmp_coven"
+      },
+      {
+        "description": "Hero action success chance: +20%",
+        "key": "wh_main_effect_agent_action_success_chance",
+        "icon": "vanilla3/campaign_ui/effect_bundles/agent"
+      },
+      {
+        "description": "Upkeep: -10% for Lahmian Handmaiden units",
+        "key": "wh3_dlc29_effect_upkeep_vmp_handmaidens",
+        "icon": "vanilla3/campaign_ui/effect_bundles/wh_main_vmp_vampire_counts/military_spending"
+      },
+      {
+        "description": "Can gain access to a small number of Tomb Kings units after reconquering Lahmia",
+        "key": "wh3_dlc29_effect_neferata_frontend_tomb_king_units_dummy",
+        "icon": "vanilla3/campaign_ui/effect_bundles/trait_tomb_kings"
+      }
+    ]
   },
   "items": [
     {
@@ -4971,7 +6901,7 @@
       "unlocked_at_rank": 7,
       "effects": [
         {
-          "description": "Income from post-battle loot: +20%",
+          "description": "Income from post-battle loot: +25%",
           "key": "wh_main_effect_force_all_campaign_post_battle_loot_mod",
           "icon": "vanilla3/campaign_ui/effect_bundles/income"
         },
@@ -5004,12 +6934,15 @@
                 },
                 "is_hidden_in_ui": false,
                 "onscreen_name": "Akmet-kar, the Dagger of Jet",
-                "effect_range": 35,
+                "effect_range": 40,
                 "target_enemies": false,
                 "target_friends": false,
                 "target_ground": false,
                 "target_self": false,
                 "target_intercept_range": 0,
+                "enabled_if": [
+                  "In melee"
+                ],
                 "target_if": [
                   "Unit is a Lord or Hero"
                 ],
@@ -5022,7 +6955,30 @@
                     "target_friends": false,
                     "duration": -1,
                     "effect_type": "negative",
-                    "is_hidden_in_ui": false
+                    "is_hidden_in_ui": false,
+                    "stat_effects": [
+                      {
+                        "value": 0.75,
+                        "stat": "stat_melee_damage_base",
+                        "how": "mult",
+                        "description": "x0.75 Base Weapon Damage",
+                        "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                      },
+                      {
+                        "value": -8,
+                        "stat": "stat_melee_attack",
+                        "how": "add",
+                        "description": "-8 Melee Attack",
+                        "icon": "vanilla3/skins/default/icon_stat_attack"
+                      },
+                      {
+                        "value": 0.75,
+                        "stat": "stat_melee_damage_ap",
+                        "how": "mult",
+                        "description": "x0.75 Armour-Piercing Weapon Damage",
+                        "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                      }
+                    ]
                   }
                 ]
               }
@@ -5072,7 +7028,7 @@
       "unlocked_at_rank": 10,
       "effects": [
         {
-          "description": "Winds of Magic power reserve: +3 per turn\n\t(Lord's army)",
+          "description": "Winds of Magic power reserve: +4 per turn",
           "key": "wh3_main_effect_winds_of_magic_character",
           "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
         },
@@ -5082,7 +7038,7 @@
           "icon": "vanilla3/campaign_ui/effect_bundles/agent"
         },
         {
-          "description": "Spell resistance: -30%\n\t(enemy armies in local region)",
+          "description": "Spell resistance: -50%\n\t(enemy armies in local region)",
           "key": "wh_main_effect_force_stat_magic_resistance_bad",
           "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
         },
@@ -5105,15 +7061,26 @@
                 },
                 "is_hidden_in_ui": false,
                 "onscreen_name": "Aken-seth, the Staff of Pain",
-                "active_time": 20,
+                "active_time": 30,
                 "effect_range": 0,
-                "num_uses": 3,
-                "recharge_time": 120,
+                "recharge_time": 150,
                 "target_enemies": false,
                 "target_friends": false,
                 "target_ground": false,
                 "target_self": false,
                 "target_intercept_range": 0,
+                "ui_effects": [
+                  {
+                    "key": "wh_explosion",
+                    "localised_text": "Explosion with knockback effect",
+                    "effect_state": "positive"
+                  },
+                  {
+                    "key": "wh2_main_spell_escape",
+                    "localised_text": "Allows chance to escape melee",
+                    "effect_state": "positive"
+                  }
+                ],
                 "phases": [
                   {
                     "icon": "wh3_dlc29_weapon_abilities_aken-seth_the_staff_of_pain",
@@ -5121,12 +7088,59 @@
                     "target_enemies": false,
                     "target_self": true,
                     "target_friends": false,
-                    "duration": 20,
+                    "duration": 30,
                     "effect_type": "positive",
                     "is_hidden_in_ui": false,
-                    "ability_recharge_change": -15
+                    "ability_recharge_change": -15,
+                    "stat_effects": [
+                      {
+                        "value": 1.3,
+                        "stat": "scalar_spell_mastery",
+                        "how": "mult",
+                        "description": "x1.3 Spell Mastery",
+                        "icon": "vanilla3/battle_ui/ability_icons/spell_mastery"
+                      }
+                    ]
                   }
-                ]
+                ],
+                "vortex": {
+                  "vortex_key": "wh3_dlc29_weapon_abilities_aken_seth_the_staff_of_pain",
+                  "duration": 1,
+                  "damage": 0,
+                  "damage_ap": 0,
+                  "goal_radius": 25,
+                  "movement_speed": 0,
+                  "delay": 0,
+                  "affects_allies": false,
+                  "contact_effect": {
+                    "icon": "sfo3/battle_ui/ability_icons/wh_main_unit_contact_vortex_bleed",
+                    "order": 1,
+                    "target_enemies": true,
+                    "target_self": false,
+                    "target_friends": false,
+                    "duration": 30,
+                    "effect_type": "negative",
+                    "onscreen_name": "Vortex",
+                    "is_hidden_in_ui": false,
+                    "max_damaged_entities": 5,
+                    "stat_effects": [
+                      {
+                        "value": -5,
+                        "stat": "stat_morale",
+                        "how": "add",
+                        "description": "-5 Leadership",
+                        "icon": "vanilla3/skins/default/icon_stat_morale"
+                      },
+                      {
+                        "value": -5,
+                        "stat": "stat_melee_attack",
+                        "how": "add",
+                        "description": "-5 Melee Attack",
+                        "icon": "vanilla3/skins/default/icon_stat_attack"
+                      }
+                    ]
+                  }
+                }
               }
             }
           ]
@@ -5184,6 +7198,11 @@
           "icon": "vanilla3/campaign_ui/effect_bundles/health_character"
         },
         {
+          "description": "Hero self-defence: +10% chance of wounding aggressors",
+          "key": "wh_main_effect_agent_defence_wound_chance_mod",
+          "icon": "vanilla3/campaign_ui/effect_bundles/agent"
+        },
+        {
           "description": "Vampiric corruption: +5\n\t(local province)",
           "key": "wh3_main_effect_corruption_vampiric_characters",
           "icon": "vanilla3/campaign_ui/effect_bundles/corruption_vampiric"
@@ -5216,6 +7235,16 @@
                 "target_ground": false,
                 "target_self": false,
                 "target_intercept_range": 0,
+                "enabled_if": [
+                  "Hit Points less than 25%"
+                ],
+                "ui_effects": [
+                  {
+                    "key": "wh_heal_total_25",
+                    "localised_text": "Restores up to 25% Hit Points",
+                    "effect_state": "positive"
+                  }
+                ],
                 "phases": [
                   {
                     "icon": "wh3_dlc29_item_abilities_ruby_of_lahmia",
@@ -5299,21 +7328,25 @@
                     "icon_name": "vanilla3/battle_ui/ability_icons/wh3_dlc29_lord_abilities_bastet",
                     "overpower_option": "",
                     "type": {
-                      "key": "wh_type_hex",
-                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
-                      "onscreen_name": "Hex"
+                      "key": "wh_type_area_of_hexes",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_hexes",
+                      "onscreen_name": "Hex (Area)"
                     },
                     "is_hidden_in_ui": false,
                     "onscreen_name": "Bastet",
-                    "active_time": 19,
-                    "effect_range": 0,
-                    "num_effected_enemy_units": 1,
+                    "active_time": 30,
+                    "effect_range": 40,
+                    "num_effected_enemy_units": 2,
+                    "num_effected_friendly_units": 1,
                     "recharge_time": 90,
-                    "target_enemies": true,
+                    "target_enemies": false,
                     "target_friends": false,
                     "target_ground": false,
                     "target_self": false,
-                    "target_intercept_range": 100,
+                    "target_intercept_range": 0,
+                    "target_if": [
+                      "Unit is a Lord or Hero"
+                    ],
                     "phases": [
                       {
                         "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_lord_abilities_bastet",
@@ -5321,9 +7354,44 @@
                         "target_enemies": true,
                         "target_self": false,
                         "target_friends": false,
-                        "duration": 19,
+                        "duration": 30,
                         "effect_type": "negative",
-                        "is_hidden_in_ui": false
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": -40,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "-40 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": -40,
+                            "stat": "stat_armour",
+                            "how": "add",
+                            "description": "-40 Armour",
+                            "icon": "vanilla3/skins/default/icon_stat_armour"
+                          }
+                        ]
+                      },
+                      {
+                        "icon": "wh3_dlc29_lord_abilities_bastet_self",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": 30,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 20,
+                            "stat": "stat_resistance_all",
+                            "how": "add",
+                            "description": "+20 Damage Resistance ",
+                            "icon": "vanilla3/battle_ui/ability_icons/resistance_ward_save"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -5407,8 +7475,8 @@
                     ],
                     "ui_effects": [
                       {
-                        "key": "wh_heal_total_15",
-                        "localised_text": "Restores up to 15% Hit Points",
+                        "key": "wh_heal_total_20",
+                        "localised_text": "Restores up to 20% Hit Points",
                         "effect_state": "positive"
                       },
                       {

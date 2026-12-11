@@ -33,61 +33,6 @@
         ]
       },
       {
-        "key": "vmp_skill_banshee_9",
-        "image_path": "wh2_dlc14_skill_brt_repanse_banish_the_scourge",
-        "character_skill_key": "vmp_skill_banshee_9",
-        "tier": 10,
-        "indent": 0,
-        "points_on_creation": 0,
-        "required_num_parents": 0,
-        "visible_in_ui": true,
-        "is_background_skill": false,
-        "localised_name": "Ghostly Camaraderie",
-        "localised_description": "Together, swift flashes of iridescent light strike fourth and tear the enemy apart.",
-        "levels": [
-          {
-            "effects": [
-              {
-                "description": "Melee attack: +1 for Mournguls, Hexwraiths, Cairn Wraiths and Spirit Hosts units\n\t(Hero's army)",
-                "key": "vmp_ghost_attack",
-                "icon": "vanilla3/campaign_ui/effect_bundles/melee"
-              }
-            ],
-            "unlocked_at_rank": 15,
-            "related_unit_cards": [
-              "vmp_spectre_wood",
-              "vmp_spirit_hosts"
-            ]
-          },
-          {
-            "effects": [
-              {
-                "description": "Melee attack: +2 for Mournguls, Hexwraiths, Cairn Wraiths and Spirit Hosts units\n\t(Hero's army)",
-                "key": "vmp_ghost_attack",
-                "icon": "vanilla3/campaign_ui/effect_bundles/melee"
-              }
-            ],
-            "related_unit_cards": [
-              "vmp_spectre_wood",
-              "vmp_spirit_hosts"
-            ]
-          },
-          {
-            "effects": [
-              {
-                "description": "Melee attack: +4 for Mournguls, Hexwraiths, Cairn Wraiths and Spirit Hosts units\n\t(Hero's army)",
-                "key": "vmp_ghost_attack",
-                "icon": "vanilla3/campaign_ui/effect_bundles/melee"
-              }
-            ],
-            "related_unit_cards": [
-              "vmp_spectre_wood",
-              "vmp_spirit_hosts"
-            ]
-          }
-        ]
-      },
-      {
         "key": "wh_skill_recovery_vmp_banshee",
         "image_path": "vanilla3/campaign_ui/skills/character_replenishment",
         "character_skill_key": "wh_skill_recovery",
@@ -339,7 +284,9 @@
               }
             ],
             "related_unit_cards": [
-              "wh2_dlc09_tmb_cav_hexwraiths"
+              "wh2_dlc09_tmb_cav_hexwraiths",
+              "tmb_cairn_wraiths",
+              "vmp_spectre_wood"
             ]
           }
         ],
@@ -384,7 +331,9 @@
               }
             ],
             "related_unit_cards": [
-              "wh2_dlc09_tmb_cav_hexwraiths"
+              "wh2_dlc09_tmb_cav_hexwraiths",
+              "tmb_cairn_wraiths",
+              "vmp_spectre_wood"
             ]
           }
         ],
@@ -421,7 +370,9 @@
               }
             ],
             "related_unit_cards": [
-              "wh2_dlc09_tmb_cav_hexwraiths"
+              "wh2_dlc09_tmb_cav_hexwraiths",
+              "tmb_cairn_wraiths",
+              "vmp_spectre_wood"
             ]
           }
         ],
@@ -485,6 +436,9 @@
                   }
                 ]
               }
+            ],
+            "related_unit_cards": [
+              "tmb_cairn_wraiths"
             ]
           }
         ],
@@ -556,7 +510,7 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "Ghostly Howl",
-                      "active_time": 8,
+                      "active_time": 10,
                       "effect_range": 0,
                       "num_effected_enemy_units": 1,
                       "recharge_time": 90,
@@ -569,6 +523,18 @@
                       "target_if": [
                         "Leadership is lower than 50% of base"
                       ],
+                      "ui_effects": [
+                        {
+                          "key": "wh_main_all_strong_against_multiple",
+                          "localised_text": "Strong vs multiple combatants",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_damaged_entities_30",
+                          "localised_text": "Affect up to 30 entities",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "phases": [
                         {
                           "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_hero_active_ghostly_howl",
@@ -576,12 +542,21 @@
                           "target_enemies": true,
                           "target_self": false,
                           "target_friends": false,
-                          "duration": 8,
+                          "duration": 10,
                           "effect_type": "negative",
                           "is_hidden_in_ui": false,
-                          "damage_amount": 16,
+                          "damage_amount": 10,
                           "hp_change_frequency": 1,
-                          "max_damaged_entities": 25
+                          "max_damaged_entities": 30,
+                          "stat_effects": [
+                            {
+                              "value": -15,
+                              "stat": "stat_morale",
+                              "how": "add",
+                              "description": "-15 Leadership",
+                              "icon": "vanilla3/skins/default/icon_stat_morale"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -601,24 +576,24 @@
     ],
     [
       {
-        "key": "vmp_skill_banshee_1",
-        "image_path": "vanilla3/campaign_ui/skills/character_wound_time",
-        "character_skill_key": "vmp_skill_banshee_1",
+        "key": "wh2_main_skill_node_vmp_banshee_self_01",
+        "image_path": "vanilla3/campaign_ui/skills/character_damage",
+        "character_skill_key": "wh_main_skill_all_spy_self_bloody_blade",
         "tier": 0,
         "indent": 2,
         "points_on_creation": 0,
         "required_num_parents": 0,
         "visible_in_ui": true,
         "is_background_skill": false,
-        "localised_name": "Chilling Aura",
-        "localised_description": "Did you feel that? It's as if the Winds themselves protest...",
+        "localised_name": "Bloody Blade",
+        "localised_description": "A drawn blade should not be put away until slaked in blood.",
         "levels": [
           {
             "effects": [
               {
-                "description": "Enemy miscast base chance: +5%\n\t(enemy armies in province)",
-                "key": "wh_effect_all_miscast_enemies",
-                "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
+                "description": "Weapon strength: +10%",
+                "key": "wh_main_effect_character_stat_weapon_strength",
+                "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
               }
             ]
           }
@@ -626,343 +601,162 @@
         "right_arrow": true
       },
       {
-        "key": "vmp_skill_banshee_2",
-        "image_path": "vanilla3/campaign_ui/skills/character_magic",
-        "character_skill_key": "vmp_skill_banshee_2",
+        "key": "wh2_main_skill_node_vmp_banshee_self_02",
+        "image_path": "vanilla3/campaign_ui/skills/character_attack",
+        "character_skill_key": "wh_main_skill_all_spy_self_gutter_fighter_2",
         "tier": 1,
         "indent": 2,
         "points_on_creation": 0,
         "required_num_parents": 0,
         "visible_in_ui": true,
         "is_background_skill": false,
-        "localised_name": "Wail of Grief",
-        "localised_description": "Their screams ring out for miles and sap the will of those unfortunate enough to be within earshot.",
+        "localised_name": "Gutter Fighter",
+        "localised_description": "This being fights dirty, no honour system applies here!",
         "levels": [
           {
             "effects": [
               {
-                "description": "Enemy Winds of Magic power reserve capacity: -2\n\t(enemy armies in province)",
-                "key": "wh3_main_effect_winds_of_magic_pool_cap_enemy",
-                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+                "description": "Melee attack: +3",
+                "key": "wh_main_effect_character_stat_melee_attack",
+                "icon": "vanilla3/campaign_ui/effect_bundles/melee_character"
               }
             ]
           },
           {
             "effects": [
               {
-                "description": "Enemy Winds of Magic power reserve capacity: -4\n\t(enemy armies in province)",
-                "key": "wh3_main_effect_winds_of_magic_pool_cap_enemy",
-                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+                "description": "Melee attack: +7",
+                "key": "wh_main_effect_character_stat_melee_attack",
+                "icon": "vanilla3/campaign_ui/effect_bundles/melee_character"
               }
             ]
           },
           {
             "effects": [
               {
-                "description": "Enemy Winds of Magic power reserve capacity: -8\n\t(enemy armies in province)",
-                "key": "wh3_main_effect_winds_of_magic_pool_cap_enemy",
-                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+                "description": "Melee attack: +12",
+                "key": "wh_main_effect_character_stat_melee_attack",
+                "icon": "vanilla3/campaign_ui/effect_bundles/melee_character"
               }
             ]
           }
         ],
         "parent_required": [
-          "vmp_skill_banshee_1"
+          "wh2_main_skill_node_vmp_banshee_self_01"
         ],
         "boxed": true
       },
       {
-        "key": "vmp_skill_banshee_3",
-        "image_path": "vanilla3/campaign_ui/skills/character_magic",
-        "character_skill_key": "vmp_skill_banshee_3",
+        "key": "wh2_main_skill_node_vmp_banshee_self_03",
+        "image_path": "vanilla3/campaign_ui/skills/character_defence",
+        "character_skill_key": "wh_main_skill_all_spy_self_elusive",
         "tier": 2,
         "indent": 2,
         "points_on_creation": 0,
         "required_num_parents": 0,
         "visible_in_ui": true,
         "is_background_skill": false,
-        "localised_name": "Neverending Remorse",
-        "localised_description": "The memories of their sorcerous crimes in life drive them through a horrible existence in between realms. ",
+        "localised_name": "Elusive",
+        "localised_description": "\"Stay in one place, gods-damn you!\"",
         "levels": [
           {
             "effects": [
               {
-                "description": "Cooldown: +2% to all spells\n\t(enemy armies in province)",
-                "key": "wh2_dlc12_effect_magic_cooldown_all_lores",
-                "icon": "vanilla3/campaign_ui/effect_bundles/magic_cooldown"
+                "description": "Melee defence: +3",
+                "key": "wh_main_effect_character_stat_melee_defence",
+                "icon": "vanilla3/campaign_ui/effect_bundles/defence_character"
               }
             ]
           },
           {
             "effects": [
               {
-                "description": "Cooldown: +4% to all spells\n\t(enemy armies in province)",
-                "key": "wh2_dlc12_effect_magic_cooldown_all_lores",
-                "icon": "vanilla3/campaign_ui/effect_bundles/magic_cooldown"
+                "description": "Melee defence: +7",
+                "key": "wh_main_effect_character_stat_melee_defence",
+                "icon": "vanilla3/campaign_ui/effect_bundles/defence_character"
               }
             ]
           },
           {
             "effects": [
               {
-                "description": "Cooldown: +8% to all spells\n\t(enemy armies in province)",
-                "key": "wh2_dlc12_effect_magic_cooldown_all_lores",
-                "icon": "vanilla3/campaign_ui/effect_bundles/magic_cooldown"
+                "description": "Melee defence: +12",
+                "key": "wh_main_effect_character_stat_melee_defence",
+                "icon": "vanilla3/campaign_ui/effect_bundles/defence_character"
               }
             ]
           }
         ],
         "parent_required": [
-          "vmp_skill_banshee_1"
+          "wh2_main_skill_node_vmp_banshee_self_01"
         ],
         "boxed": true
       },
       {
-        "key": "vmp_skill_banshee_4",
-        "image_path": "vanilla3/campaign_ui/skills/battle_speed",
-        "character_skill_key": "vmp_skill_banshee_4",
+        "key": "wh2_main_skill_node_vmp_banshee_self_04",
+        "image_path": "vanilla3/campaign_ui/skills/character_damage",
+        "character_skill_key": "wh_main_skill_all_spy_self_precise_2",
         "tier": 3,
         "indent": 2,
         "points_on_creation": 0,
         "required_num_parents": 0,
         "visible_in_ui": true,
         "is_background_skill": false,
-        "localised_name": "Bony Visage",
-        "localised_description": "The abject terror felt in the presence of a banshee saps the enemy's very essence.",
+        "localised_name": "Precise",
+        "localised_description": "Whether a targeted slice to the throat, or a precision stab to the heart, this one knows how to kill!",
         "levels": [
           {
             "effects": [
               {
-                "description": "Enemy vigour loss reduction: +2%\n\t(enemy armies in region)",
-                "key": "wh_effect_all_fatigue_enemies",
-                "icon": "vanilla3/campaign_ui/effect_bundles/vigour"
+                "description": "Weapon strength: +5%",
+                "key": "wh_main_effect_character_stat_weapon_strength",
+                "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
               }
             ]
           },
           {
             "effects": [
               {
-                "description": "Enemy vigour loss reduction: +4%\n\t(enemy armies in region)",
-                "key": "wh_effect_all_fatigue_enemies",
-                "icon": "vanilla3/campaign_ui/effect_bundles/vigour"
+                "description": "Weapon strength: +12%",
+                "key": "wh_main_effect_character_stat_weapon_strength",
+                "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
               }
             ]
           },
           {
             "effects": [
               {
-                "description": "Enemy vigour loss reduction: +8%\n\t(enemy armies in region)",
-                "key": "wh_effect_all_fatigue_enemies",
-                "icon": "vanilla3/campaign_ui/effect_bundles/vigour"
+                "description": "Weapon strength: +20%",
+                "key": "wh_main_effect_character_stat_weapon_strength",
+                "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
               }
             ]
           }
         ],
         "parent_required": [
-          "vmp_skill_banshee_1"
+          "wh2_main_skill_node_vmp_banshee_self_01"
         ],
-        "right_arrow": true,
         "boxed": true
       },
       {
-        "key": "vmp_skill_banshee_5",
-        "image_path": "vanilla3/campaign_ui/skills/character_cooldown",
-        "character_skill_key": "vmp_skill_banshee_5",
+        "key": "wh2_main_skill_node_vmp_banshee_self_05",
+        "image_path": "vanilla3/campaign_ui/skills/character_speed",
+        "character_skill_key": "wh_main_skill_all_spy_self_fleet-footed",
         "tier": 4,
         "indent": 2,
         "points_on_creation": 0,
-        "required_num_parents": 4,
-        "visible_in_ui": true,
-        "is_background_skill": false,
-        "localised_name": "Greater Tomb Scream",
-        "localised_description": "Ringing ears, blurred vision - the end approaches...",
-        "levels": [
-          {
-            "effects": [
-              {
-                "description": "Cooldown: -25% to \"Tomb Scream\"",
-                "key": "vmp_active_banshee_scream_recharge",
-                "icon": "vanilla3/campaign_ui/effect_bundles/magic_cooldown_character",
-                "related_abilities": [
-                  {
-                    "effect": "vmp_active_banshee_scream_recharge",
-                    "bonus_value_id": "recharge_mod",
-                    "unit_ability": {
-                      "key": "vmp_active_banshee_scream",
-                      "icon_name": "sfo3/battle_ui/ability_icons/vmp_active_banshee_scream",
-                      "overpower_option": "",
-                      "type": {
-                        "key": "wh_type_breath",
-                        "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_breath",
-                        "onscreen_name": "Breath"
-                      },
-                      "is_hidden_in_ui": false,
-                      "onscreen_name": "Tomb Scream",
-                      "active_time": 5,
-                      "effect_range": 0,
-                      "recharge_time": 120,
-                      "target_enemies": true,
-                      "target_friends": false,
-                      "target_ground": true,
-                      "target_self": false,
-                      "target_intercept_range": 5,
-                      "ui_effects": [
-                        {
-                          "key": "wh_main_vortex_large_breath_short",
-                          "localised_text": "Short, wide, expanding, tear-shaped attack",
-                          "effect_state": "positive"
-                        },
-                        {
-                          "key": "wh_main_all_strong_against_units",
-                          "localised_text": "Strong vs multiple units",
-                          "effect_state": "positive"
-                        }
-                      ],
-                      "vortex": {
-                        "vortex_key": "vmp_active_banshee_scream",
-                        "duration": 1,
-                        "damage": 0,
-                        "damage_ap": 30,
-                        "goal_radius": 20,
-                        "movement_speed": 24,
-                        "delay": 0,
-                        "affects_allies": false,
-                        "is_magical": true,
-                        "contact_effect": {
-                          "icon": "sfo3/battle_ui/ability_icons/wh_main_unit_contact_banshee",
-                          "order": 1,
-                          "target_enemies": true,
-                          "target_self": false,
-                          "target_friends": false,
-                          "duration": 30,
-                          "effect_type": "negative",
-                          "onscreen_name": "Tomb Scream",
-                          "is_hidden_in_ui": false,
-                          "max_damaged_entities": 5,
-                          "stat_effects": [
-                            {
-                              "value": -8,
-                              "stat": "stat_morale",
-                              "how": "add",
-                              "description": "-8 Leadership",
-                              "icon": "vanilla3/skins/default/icon_stat_morale"
-                            },
-                            {
-                              "value": -8,
-                              "stat": "stat_melee_attack",
-                              "how": "add",
-                              "description": "-8 Melee Attack",
-                              "icon": "vanilla3/skins/default/icon_stat_attack"
-                            },
-                            {
-                              "value": -8,
-                              "stat": "stat_melee_defence",
-                              "how": "add",
-                              "description": "-8 Melee Defence",
-                              "icon": "vanilla3/skins/default/icon_stat_defence"
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
-          }
-        ],
-        "right_arrow": true,
-        "parent_subset_required": [
-          "vmp_skill_banshee_2",
-          "vmp_skill_banshee_3",
-          "vmp_skill_banshee_4"
-        ]
-      },
-      {
-        "key": "vmp_skill_banshee_6",
-        "image_path": "vanilla3/campaign_ui/skills/battle_speed",
-        "character_skill_key": "vmp_skill_banshee_6",
-        "tier": 5,
-        "indent": 2,
-        "points_on_creation": 0,
         "required_num_parents": 0,
         "visible_in_ui": true,
         "is_background_skill": false,
-        "localised_name": "Swirling Winds",
-        "localised_description": "Offensive winds seem to bend around this figure. Oddly enough, the enemy's legs feel similarly. ",
+        "localised_name": "Fleet-Footed",
+        "localised_description": "Those who are fleet of foot can reach the enemy faster.",
         "levels": [
           {
             "effects": [
               {
-                "description": "Spell resistance: 3%",
-                "key": "wh_main_effect_character_stat_magic_resistance",
-                "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
-              },
-              {
-                "description": "Enemy speed: -1%\n\t(enemy armies in province)",
-                "key": "wh_effect_all_speed_enemies",
-                "icon": "vanilla3/campaign_ui/effect_bundles/battle_movement"
-              }
-            ]
-          },
-          {
-            "effects": [
-              {
-                "description": "Spell resistance: 6%",
-                "key": "wh_main_effect_character_stat_magic_resistance",
-                "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
-              },
-              {
-                "description": "Enemy speed: -3%\n\t(enemy armies in province)",
-                "key": "wh_effect_all_speed_enemies",
-                "icon": "vanilla3/campaign_ui/effect_bundles/battle_movement"
-              }
-            ]
-          },
-          {
-            "effects": [
-              {
-                "description": "Spell resistance: 10%",
-                "key": "wh_main_effect_character_stat_magic_resistance",
-                "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
-              },
-              {
-                "description": "Enemy speed: -5%\n\t(enemy armies in province)",
-                "key": "wh_effect_all_speed_enemies",
-                "icon": "vanilla3/campaign_ui/effect_bundles/battle_movement"
-              }
-            ]
-          }
-        ],
-        "parent_required": [
-          "vmp_skill_banshee_5"
-        ],
-        "boxed": true
-      },
-      {
-        "key": "vmp_skill_banshee_7",
-        "image_path": "vanilla3/campaign_ui/skills/battle_ranged_damage",
-        "character_skill_key": "vmp_skill_banshee_7",
-        "tier": 6,
-        "indent": 2,
-        "points_on_creation": 0,
-        "required_num_parents": 0,
-        "visible_in_ui": true,
-        "is_background_skill": false,
-        "localised_name": "Bending Reed",
-        "localised_description": "The ancient spirit moves with the swiftness needed to avoid the retribution of afterlife, striking fear into those who'd balk her speed.",
-        "levels": [
-          {
-            "effects": [
-              {
-                "description": "Speed: +4%",
+                "description": "Speed: +3%",
                 "key": "wh_main_effect_character_stat_speed",
                 "icon": "vanilla3/campaign_ui/effect_bundles/battle_movement_character"
-              },
-              {
-                "description": "Enemy reload time reduction: -1%\n\t(enemy armies in province)",
-                "key": "wh_effect_all_reload_enemies",
-                "icon": "vanilla3/campaign_ui/effect_bundles/icon_stat_reload_time_force"
               }
             ]
           },
@@ -972,70 +766,215 @@
                 "description": "Speed: +8%",
                 "key": "wh_main_effect_character_stat_speed",
                 "icon": "vanilla3/campaign_ui/effect_bundles/battle_movement_character"
-              },
-              {
-                "description": "Enemy reload time reduction: -3%\n\t(enemy armies in province)",
-                "key": "wh_effect_all_reload_enemies",
-                "icon": "vanilla3/campaign_ui/effect_bundles/icon_stat_reload_time_force"
               }
             ]
           },
           {
             "effects": [
               {
-                "description": "Speed: +12%",
+                "description": "Speed: +15%",
                 "key": "wh_main_effect_character_stat_speed",
                 "icon": "vanilla3/campaign_ui/effect_bundles/battle_movement_character"
-              },
-              {
-                "description": "Enemy reload time reduction: -5%\n\t(enemy armies in province)",
-                "key": "wh_effect_all_reload_enemies",
-                "icon": "vanilla3/campaign_ui/effect_bundles/icon_stat_reload_time_force"
               }
             ]
           }
         ],
         "parent_required": [
-          "vmp_skill_banshee_5"
+          "wh2_main_skill_node_vmp_banshee_self_01"
         ],
         "right_arrow": true,
         "boxed": true
       },
       {
-        "key": "vmp_skill_banshee_8",
-        "image_path": "sfo3/battle_ui/ability_icons/causes_fear",
-        "character_skill_key": "vmp_skill_banshee_8",
-        "tier": 7,
+        "key": "wh2_main_skill_node_vmp_banshee_self_06",
+        "image_path": "vanilla3/battle_ui/ability_icons/wh_main_hero_abilities_slippery",
+        "character_skill_key": "wh_main_skill_all_spy_self_slippery",
+        "tier": 5,
         "indent": 2,
         "points_on_creation": 0,
         "required_num_parents": 4,
         "visible_in_ui": true,
         "is_background_skill": false,
-        "localised_name": "Piercing Lament",
-        "localised_description": "The last thing they will hear is the keening of her tortured soul.",
+        "localised_name": "Slippery",
+        "localised_description": "",
         "levels": [
           {
             "effects": [
               {
-                "description": "Attribute: Executioner",
-                "key": "wh3_dlc24_effect_attribute_enable_executor",
-                "icon": "sfo3/campaign_ui/effect_bundles/attribute_executor",
-                "related_attributes": [
+                "description": "Ability: \"Slippery\"",
+                "key": "wh_main_effect_ability_enable_slippery",
+                "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+                "related_abilities": [
                   {
-                    "key": "executor",
-                    "description": "Executioner",
-                    "bullet_text": "A unit with Executioner will execute units in combat below a 20% hit points threshold.",
-                    "icon": "sfo3/campaign_ui/effect_bundles/attribute_executor"
+                    "effect": "wh_main_effect_ability_enable_slippery",
+                    "bonus_value_id": "enable",
+                    "unit_ability": {
+                      "key": "wh_main_hero_abilities_slippery",
+                      "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_hero_abilities_slippery",
+                      "overpower_option": "",
+                      "type": {
+                        "key": "wh_type_augment",
+                        "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                        "onscreen_name": "Augment"
+                      },
+                      "is_hidden_in_ui": false,
+                      "onscreen_name": "Slippery",
+                      "active_time": 30,
+                      "effect_range": 0,
+                      "recharge_time": 120,
+                      "target_enemies": false,
+                      "target_friends": false,
+                      "target_ground": false,
+                      "target_self": false,
+                      "target_intercept_range": 0,
+                      "phases": [
+                        {
+                          "icon": "vanilla3/battle_ui/ability_icons/wh_main_hero_abilities_slippery",
+                          "order": 1,
+                          "target_enemies": false,
+                          "target_self": true,
+                          "target_friends": false,
+                          "duration": 30,
+                          "effect_type": "positive",
+                          "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": 1.4,
+                              "stat": "scalar_entity_acceleration_modifier",
+                              "how": "mult",
+                              "description": "x1.4 Acceleration",
+                              "icon": "vanilla3/skins/default/icon_stat_speed"
+                            },
+                            {
+                              "value": 1.2,
+                              "stat": "scalar_speed",
+                              "how": "mult",
+                              "description": "x1.2 Speed",
+                              "icon": "vanilla3/skins/default/icon_stat_speed"
+                            },
+                            {
+                              "value": 20,
+                              "stat": "stat_melee_defence",
+                              "how": "add",
+                              "description": "+20 Melee Defence",
+                              "icon": "vanilla3/skins/default/icon_stat_defence"
+                            },
+                            {
+                              "value": 20,
+                              "stat": "stat_resistance_missile",
+                              "how": "add",
+                              "description": "+20 Missile Resistance",
+                              "icon": "vanilla3/battle_ui/ability_icons/resistance_missile"
+                            }
+                          ]
+                        }
+                      ]
+                    }
                   }
                 ]
               }
             ]
           }
         ],
+        "right_arrow": true,
         "parent_subset_required": [
-          "vmp_skill_banshee_6",
-          "vmp_skill_banshee_7"
+          "wh2_main_skill_node_vmp_banshee_self_02",
+          "wh2_main_skill_node_vmp_banshee_self_03",
+          "wh2_main_skill_node_vmp_banshee_self_04",
+          "wh2_main_skill_node_vmp_banshee_self_05"
         ]
+      },
+      {
+        "key": "wh2_main_skill_node_vmp_banshee_self_07",
+        "image_path": "vanilla3/campaign_ui/skills/character_charge",
+        "character_skill_key": "wh_main_skill_all_spy_self_opportunist",
+        "tier": 6,
+        "indent": 2,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Opportunist",
+        "localised_description": "Always on the lookout for an opening or advantage in battle - somewhere to put the knife in…",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Charge bonus: +4",
+                "key": "wh_main_effect_character_stat_charge_bonus_add",
+                "icon": "vanilla3/campaign_ui/effect_bundles/charge_character"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Charge bonus: +9",
+                "key": "wh_main_effect_character_stat_charge_bonus_add",
+                "icon": "vanilla3/campaign_ui/effect_bundles/charge_character"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Charge bonus: +15",
+                "key": "wh_main_effect_character_stat_charge_bonus_add",
+                "icon": "vanilla3/campaign_ui/effect_bundles/charge_character"
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "wh2_main_skill_node_vmp_banshee_self_06"
+        ],
+        "boxed": true
+      },
+      {
+        "key": "wh2_main_skill_node_vmp_banshee_self_08",
+        "image_path": "vanilla3/campaign_ui/skills/character_attack",
+        "character_skill_key": "wh_main_skill_all_spy_self_counter-striker_2",
+        "tier": 7,
+        "indent": 2,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Counter-Striker",
+        "localised_description": "The harder they hit, the more they commit, the easier it is to strike back.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Melee attack: +3",
+                "key": "wh_main_effect_character_stat_melee_attack",
+                "icon": "vanilla3/campaign_ui/effect_bundles/melee_character"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Melee attack: +7",
+                "key": "wh_main_effect_character_stat_melee_attack",
+                "icon": "vanilla3/campaign_ui/effect_bundles/melee_character"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Melee attack: +12",
+                "key": "wh_main_effect_character_stat_melee_attack",
+                "icon": "vanilla3/campaign_ui/effect_bundles/melee_character"
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "wh2_main_skill_node_vmp_banshee_self_06"
+        ],
+        "boxed": true
       },
       {
         "key": "wh2_main_skill_node_vmp_banshee_self_09",
@@ -1490,7 +1429,7 @@
           {
             "effects": [
               {
-                "description": "Vigour loss reduction: -2% for all units (Rank 7 and above)\n\t(Hero's army)",
+                "description": "Vigour loss reduction: -3% for all units (Rank 7 and above)\n\t(Hero's army)",
                 "key": "wh_effect_all_elite_fatigue",
                 "icon": "vanilla3/campaign_ui/effect_bundles/vigour"
               }
@@ -1499,7 +1438,7 @@
           {
             "effects": [
               {
-                "description": "Vigour loss reduction: -4% for all units (Rank 7 and above)\n\t(Hero's army)",
+                "description": "Vigour loss reduction: -6% for all units (Rank 7 and above)\n\t(Hero's army)",
                 "key": "wh_effect_all_elite_fatigue",
                 "icon": "vanilla3/campaign_ui/effect_bundles/vigour"
               }
@@ -1508,7 +1447,7 @@
           {
             "effects": [
               {
-                "description": "Vigour loss reduction: -8% for all units (Rank 7 and above)\n\t(Hero's army)",
+                "description": "Vigour loss reduction: -10% for all units (Rank 7 and above)\n\t(Hero's army)",
                 "key": "wh_effect_all_elite_fatigue",
                 "icon": "vanilla3/campaign_ui/effect_bundles/vigour"
               }
@@ -1554,7 +1493,7 @@
           {
             "effects": [
               {
-                "description": "Enemy leadership: -3\n\t(enemy characters in region)",
+                "description": "Enemy leadership: -4\n\t(enemy characters in region)",
                 "key": "wh_effect_all_morale_enemies",
                 "icon": "vanilla3/campaign_ui/effect_bundles/morale"
               }
@@ -2444,6 +2383,11 @@
         {
           "effects": [
             {
+              "description": "Corpse cost to recruit units: -10% for all units\n\t(all units in army)",
+              "key": "wh3_main_effect_vmp_force_corpse_cost",
+              "icon": "vanilla3/campaign_ui/effect_bundles/wh3_dlc29_vmp_corpses"
+            },
+            {
               "description": "Character's aura leadership effect: +5",
               "key": "wh_main_effect_character_stat_aura_leadership_effect",
               "icon": "vanilla3/campaign_ui/effect_bundles/morale_character"
@@ -2465,12 +2409,11 @@
                   "icon": "sfo3/campaign_ui/effect_bundles/attribute_unbreakable"
                 }
               ]
-            },
-            {
-              "description": "Raise dead cost: -10%",
-              "key": "wh_main_effect_raise_dead_recruitment_cost_mod",
-              "icon": "vanilla3/campaign_ui/effect_bundles/treasury"
             }
+          ],
+          "related_unit_cards": [
+            "vmp_drakenhof_guard",
+            "vmp_grave_halberd"
           ]
         }
       ]
@@ -3670,55 +3613,15 @@
               "icon": "vanilla3/campaign_ui/effect_bundles/morale"
             },
             {
-              "description": "Passive ability: \"Damage Reflection\"",
-              "key": "wh_effect_enable_wh_passive_damage_reflection_1",
-              "icon": "vanilla3/campaign_ui/effect_bundles/defence",
-              "related_abilities": [
+              "description": "Attribute: Executioner",
+              "key": "wh3_dlc24_effect_attribute_enable_executor",
+              "icon": "sfo3/campaign_ui/effect_bundles/attribute_executor",
+              "related_attributes": [
                 {
-                  "effect": "wh_effect_enable_wh_passive_damage_reflection_1",
-                  "bonus_value_id": "enable",
-                  "unit_ability": {
-                    "key": "wh_passive_damage_reflection_1",
-                    "icon_name": "sfo3/battle_ui/ability_icons/wh_passive_damage_reflection_1",
-                    "overpower_option": "",
-                    "type": {
-                      "key": "wh_type_augment",
-                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
-                      "onscreen_name": "Augment"
-                    },
-                    "is_hidden_in_ui": false,
-                    "onscreen_name": "Damage Reflection",
-                    "effect_range": 0,
-                    "target_enemies": false,
-                    "target_friends": false,
-                    "target_ground": false,
-                    "target_self": false,
-                    "target_intercept_range": 0,
-                    "enabled_if": [
-                      "Leadership is higher than broken"
-                    ],
-                    "phases": [
-                      {
-                        "icon": "sfo3/battle_ui/ability_icons/wh_passive_damage_reflection_1",
-                        "order": 1,
-                        "target_enemies": false,
-                        "target_self": true,
-                        "target_friends": false,
-                        "duration": -1,
-                        "effect_type": "positive",
-                        "is_hidden_in_ui": false,
-                        "stat_effects": [
-                          {
-                            "value": 5,
-                            "stat": "stat_damage_reflection",
-                            "how": "add",
-                            "description": "+5 Melee Damage Reflection",
-                            "icon": "vanilla3/skins/default/icon_stat_damage_reflection"
-                          }
-                        ]
-                      }
-                    ]
-                  }
+                  "key": "executor",
+                  "description": "Executioner",
+                  "bullet_text": "A unit with Executioner will execute units in combat below a 20% hit points threshold.",
+                  "icon": "sfo3/campaign_ui/effect_bundles/attribute_executor"
                 }
               ]
             }

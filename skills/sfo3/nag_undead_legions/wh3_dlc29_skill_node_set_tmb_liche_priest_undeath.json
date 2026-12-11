@@ -28,17 +28,17 @@
               "mass": 1750,
               "size": "medium",
               "hit_points": 0,
-              "bonus_hit_points": 3932,
+              "bonus_hit_points": 5000,
               "armour": 30,
               "missile_block_chance": 0,
-              "morale": 60,
-              "damage_mod_flame": 0,
-              "damage_mod_magic": 0,
+              "morale": 65,
+              "damage_mod_flame": -20,
+              "damage_mod_magic": 10,
               "damage_mod_physical": 0,
               "damage_mod_missile": 15,
               "damage_mod_all": 0,
-              "melee_attack": 25,
-              "melee_defence": 30,
+              "melee_attack": 30,
+              "melee_defence": 20,
               "charge_bonus": 30,
               "bonus_v_large": 0,
               "bonus_v_infantry": 0,
@@ -72,6 +72,234 @@
                   "description": "Undead",
                   "bullet_text": "Undead units cannot be routed, but take damage when their Leadership is broken.\n\t\n\tUndead units also have:\n\t Fear and Terror Immunity\n\t\n\tUndead units may also have their hit points restored by special characters such as the Vampire Counts Necromancer.",
                   "icon": "sfo3/campaign_ui/effect_bundles/attribute_undead"
+                }
+              ],
+              "abilities": [
+                {
+                  "unit_ability": {
+                    "key": "wh2_dlc09_character_abilities_curse_of_khsar",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc09_character_abilities_curse_of_khsar",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_area_of_hexes",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_hexes",
+                      "onscreen_name": "Hex (Area)"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Curse of Khsar",
+                    "active_time": 30,
+                    "effect_range": 40,
+                    "num_uses": 1,
+                    "target_enemies": true,
+                    "target_friends": false,
+                    "target_ground": true,
+                    "target_self": false,
+                    "target_intercept_range": 100,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc09_character_abilities_curse_of_khsar",
+                        "order": 1,
+                        "target_enemies": true,
+                        "target_self": false,
+                        "target_friends": false,
+                        "duration": 30,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": -60,
+                            "stat": "stat_armour",
+                            "how": "add",
+                            "description": "-60 Armour",
+                            "icon": "vanilla3/skins/default/icon_stat_armour"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh2_dlc09_unit_passive_unstable_mark_ii_sand",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Disintegrating",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is shattered"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "wh2_dlc09_unit_passive_unstable_mark_ii_sand",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 50,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh2_dlc09_unit_passive_unstable_sand",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_direct_damage",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+                      "onscreen_name": "Direct Damage"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Crumbling",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is broken"
+                    ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_main_all_direct_damage_self",
+                        "localised_text": "Causes damage to self",
+                        "effect_state": "negative"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "wh2_dlc09_unit_passive_unstable_sand",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "is_hidden_in_ui": false,
+                        "damage_amount": 5,
+                        "hp_change_frequency": 1,
+                        "max_damaged_entities": 2,
+                        "stat_effects": [
+                          {
+                            "value": 0.75,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.75 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "-25 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          },
+                          {
+                            "value": -25,
+                            "stat": "stat_armour",
+                            "how": "add",
+                            "description": "-25 Armour",
+                            "icon": "vanilla3/skins/default/icon_stat_armour"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "unit_ability": {
+                    "key": "wh3_main_unit_passive_single_entity",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_hex",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+                      "onscreen_name": "Hex"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Wounds",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "negative",
+                        "onscreen_name": "Wounded!",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 0.8,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x0.8 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x0.8 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 1.1,
+                            "stat": "scalar_miscast_chance",
+                            "how": "mult",
+                            "description": "x1.1 Miscast Chance",
+                            "icon": "vanilla3/skins/default/icon_stat_miscast"
+                          },
+                          {
+                            "value": 0.8,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x0.8 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          },
+                          {
+                            "value": -20,
+                            "stat": "stat_reloading",
+                            "how": "add",
+                            "description": "-20 Reload Skill",
+                            "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                          }
+                        ]
+                      }
+                    ]
+                  }
                 }
               ]
             },
@@ -360,9 +588,502 @@
         "parent_required": [
           "wh3_dlc29_skill_tmb_liche_priest_undeath_unique_1"
         ]
+      },
+      {
+        "key": "wh3_dlc29_skill_tmb_liche_priest_undeath_unique_3",
+        "image_path": "vanilla3/campaign_ui/skills/wh2_dlc09_ptra",
+        "character_skill_key": "tmb_skill_ptra_hero",
+        "tier": 10,
+        "indent": 1,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Disciple of Ptra",
+        "localised_description": "",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Ability: \"Will of Ptra\"",
+                "key": "tmb_active_ptra_explode_enable",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_character",
+                "related_abilities": [
+                  {
+                    "effect": "tmb_active_ptra_explode_enable",
+                    "bonus_value_id": "enable",
+                    "unit_ability": {
+                      "key": "tmb_active_ptra_explode",
+                      "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc13_unit_abilities_blinding_radiance",
+                      "overpower_option": "",
+                      "type": {
+                        "key": "wh_type_explosion",
+                        "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_explosion",
+                        "onscreen_name": "Explosion"
+                      },
+                      "is_hidden_in_ui": false,
+                      "onscreen_name": "Will of Ptra",
+                      "active_time": 3,
+                      "effect_range": 0,
+                      "recharge_time": 120,
+                      "target_enemies": false,
+                      "target_friends": false,
+                      "target_ground": false,
+                      "target_self": false,
+                      "target_intercept_range": 0,
+                      "ui_effects": [
+                        {
+                          "key": "wh_explosion",
+                          "localised_text": "Explosion with knockback effect",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_strong_against_units",
+                          "localised_text": "Strong vs multiple units",
+                          "effect_state": "positive"
+                        }
+                      ],
+                      "vortex": {
+                        "vortex_key": "wh2_dlc09_abilities_wrath_of_ptra",
+                        "duration": 1,
+                        "damage": 30,
+                        "damage_ap": 10,
+                        "goal_radius": 20,
+                        "movement_speed": 0,
+                        "delay": 0.8,
+                        "affects_allies": false,
+                        "is_magical": true,
+                        "is_flaming": true
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "unlocked_at_rank": 10,
+            "blocks_skill_node_keys": [
+              "wh3_dlc29_skill_tmb_liche_priest_undeath_unique_4"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "wh3_dlc29_skill_tmb_liche_priest_undeath_unique_4",
+        "image_path": "vanilla3/campaign_ui/skills/wh2_dlc09_usurian",
+        "character_skill_key": "tmb_skill_usirian_hero",
+        "tier": 11,
+        "indent": 1,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Disciple of Usirian",
+        "localised_description": "",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Ability: \"Justice of Usirian\"",
+                "key": "tmb_active_usirian_summon_enable",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_character",
+                "related_abilities": [
+                  {
+                    "effect": "tmb_active_usirian_summon_enable",
+                    "bonus_value_id": "enable",
+                    "unit_ability": {
+                      "key": "tmb_active_usirian_summon",
+                      "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc09_character_passive_befalling_curse",
+                      "overpower_option": "",
+                      "type": {
+                        "key": "wh_type_summon_unit",
+                        "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                        "onscreen_name": "Summon Unit"
+                      },
+                      "is_hidden_in_ui": false,
+                      "onscreen_name": "Justice of Usirian",
+                      "active_time": 10,
+                      "effect_range": 0,
+                      "num_effected_enemy_units": 1,
+                      "num_uses": 1,
+                      "target_enemies": true,
+                      "target_friends": false,
+                      "target_ground": false,
+                      "target_self": false,
+                      "target_intercept_range": 75,
+                      "enabled_if": [
+                        "Hit Points greater than 50%",
+                        "Leadership is higher than 50% of base"
+                      ],
+                      "target_if": [
+                        "Hit Points less than 25%",
+                        "Unit is not Lord or Hero"
+                      ],
+                      "ui_effects": [
+                        {
+                          "key": "wh_dlc09_all_summon_skeleton_warriors",
+                          "localised_text": "Summons a larger unit of Skeleton Warriors",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_dlc06_automatic",
+                          "localised_text": "Activates automatically when conditions are met",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_direct_damage_unbinding",
+                          "localised_text": "Summoned units have specific debuffs conditions",
+                          "effect_state": "negative"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "unlocked_at_rank": 10,
+            "blocks_skill_node_keys": [
+              "wh3_dlc29_skill_tmb_liche_priest_undeath_unique_3"
+            ]
+          }
+        ]
       }
     ],
-    [],
+    [
+      {
+        "key": "tmb_skill_wizard_1_death",
+        "image_path": "vanilla3/campaign_ui/skills/character_general_ability",
+        "character_skill_key": "tmb_skill_wizard_1",
+        "tier": 0,
+        "indent": 2,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "High Priest",
+        "localised_description": "It is an honor indeed to be joined in battle by one of such distinction.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Leadership aura size: +25%",
+                "key": "wh_main_effect_character_stat_leadership_aura_size",
+                "icon": "vanilla3/campaign_ui/effect_bundles/general_ability"
+              }
+            ],
+            "unlocked_at_rank": 10
+          }
+        ],
+        "right_arrow": true
+      },
+      {
+        "key": "tmb_skill_wizard_2_death",
+        "image_path": "vanilla3/campaign_ui/skills/character_morale",
+        "character_skill_key": "tmb_skill_wizard_2",
+        "tier": 1,
+        "indent": 2,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Ornamented Headdress",
+        "localised_description": "Far from a symbol of vanity, the priest's headdress can strengthen their connection to the winds.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Leadership: +2",
+                "key": "wh_main_effect_character_stat_leadership",
+                "icon": "vanilla3/campaign_ui/effect_bundles/morale_character"
+              },
+              {
+                "description": "Fire resistance: 2%",
+                "key": "wh_main_effect_character_stat_fire_resistance",
+                "icon": "sfo3/campaign_ui/effect_bundles/resistance_fire"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Leadership: +4",
+                "key": "wh_main_effect_character_stat_leadership",
+                "icon": "vanilla3/campaign_ui/effect_bundles/morale_character"
+              },
+              {
+                "description": "Fire resistance: 4%",
+                "key": "wh_main_effect_character_stat_fire_resistance",
+                "icon": "sfo3/campaign_ui/effect_bundles/resistance_fire"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Leadership: +8",
+                "key": "wh_main_effect_character_stat_leadership",
+                "icon": "vanilla3/campaign_ui/effect_bundles/morale_character"
+              },
+              {
+                "description": "Fire resistance: 8%",
+                "key": "wh_main_effect_character_stat_fire_resistance",
+                "icon": "sfo3/campaign_ui/effect_bundles/resistance_fire"
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "tmb_skill_wizard_1_death"
+        ],
+        "boxed": true
+      },
+      {
+        "key": "tmb_skill_wizard_3_death",
+        "image_path": "vanilla3/campaign_ui/skills/character_armour",
+        "character_skill_key": "tmb_skill_wizard_3",
+        "tier": 2,
+        "indent": 2,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Runic Staff",
+        "localised_description": "Not only a token of his office, the staff's runic inscriptions empower and protect the priest.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Armour: +3",
+                "key": "wh_main_effect_character_stat_armour",
+                "icon": "vanilla3/campaign_ui/effect_bundles/armour_character"
+              },
+              {
+                "description": "Spell resistance: 3%",
+                "key": "wh_main_effect_character_stat_magic_resistance",
+                "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Armour: +6",
+                "key": "wh_main_effect_character_stat_armour",
+                "icon": "vanilla3/campaign_ui/effect_bundles/armour_character"
+              },
+              {
+                "description": "Spell resistance: 6%",
+                "key": "wh_main_effect_character_stat_magic_resistance",
+                "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Armour: +10",
+                "key": "wh_main_effect_character_stat_armour",
+                "icon": "vanilla3/campaign_ui/effect_bundles/armour_character"
+              },
+              {
+                "description": "Spell resistance: 10%",
+                "key": "wh_main_effect_character_stat_magic_resistance",
+                "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "tmb_skill_wizard_1_death"
+        ],
+        "right_arrow": true,
+        "boxed": true
+      },
+      {
+        "key": "tmb_skill_wizard_4_death",
+        "image_path": "vanilla3/campaign_ui/skills/character_general_ability",
+        "character_skill_key": "tmb_skill_wizard_4",
+        "tier": 3,
+        "indent": 2,
+        "points_on_creation": 0,
+        "required_num_parents": 3,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Incantations of Preservation",
+        "localised_description": "Though typically performed in the necropolis, lesser incantations can be performed on the battlefield.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Character's aura leadership effect: +5",
+                "key": "wh_main_effect_character_stat_aura_leadership_effect",
+                "icon": "vanilla3/campaign_ui/effect_bundles/morale_character"
+              }
+            ]
+          }
+        ],
+        "right_arrow": true,
+        "parent_subset_required": [
+          "tmb_skill_wizard_2_death",
+          "tmb_skill_wizard_3_death"
+        ]
+      },
+      {
+        "key": "tmb_skill_wizard_5_death",
+        "image_path": "vanilla3/campaign_ui/skills/character_cooldown",
+        "character_skill_key": "wh_skill_magic_mana_cd",
+        "tier": 4,
+        "indent": 2,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Winds of Time",
+        "localised_description": "Sometimes it's possible to bend time.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Cooldown: -2% to all spells",
+                "key": "wh2_dlc12_effect_magic_cooldown_all_lores",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_cooldown"
+              },
+              {
+                "description": "Winds of Magic power reserve capacity: +2",
+                "key": "wh3_main_effect_winds_of_magic_pool_cap",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Cooldown: -4% to all spells",
+                "key": "wh2_dlc12_effect_magic_cooldown_all_lores",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_cooldown"
+              },
+              {
+                "description": "Winds of Magic power reserve capacity: +4",
+                "key": "wh3_main_effect_winds_of_magic_pool_cap",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Cooldown: -8% to all spells",
+                "key": "wh2_dlc12_effect_magic_cooldown_all_lores",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_cooldown"
+              },
+              {
+                "description": "Winds of Magic power reserve capacity: +8",
+                "key": "wh3_main_effect_winds_of_magic_pool_cap",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "tmb_skill_wizard_4_death"
+        ],
+        "boxed": true
+      },
+      {
+        "key": "tmb_skill_wizard_6_death",
+        "image_path": "vanilla3/campaign_ui/skills/character_magic",
+        "character_skill_key": "wh_skill_magic_mana_miscast",
+        "tier": 5,
+        "indent": 2,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Magic Stability",
+        "localised_description": "Only few casters are able to stabilize winds of magic.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Miscast base chance: -2%",
+                "key": "wh_main_effect_character_stat_miscast",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
+              },
+              {
+                "description": "Winds of Magic power reserve capacity: +2",
+                "key": "wh3_main_effect_winds_of_magic_pool_cap",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Miscast base chance: -4%",
+                "key": "wh_main_effect_character_stat_miscast",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
+              },
+              {
+                "description": "Winds of Magic power reserve capacity: +4",
+                "key": "wh3_main_effect_winds_of_magic_pool_cap",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Miscast base chance: -8%",
+                "key": "wh_main_effect_character_stat_miscast",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
+              },
+              {
+                "description": "Winds of Magic power reserve capacity: +8",
+                "key": "wh3_main_effect_winds_of_magic_pool_cap",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "tmb_skill_wizard_4_death"
+        ],
+        "right_arrow": true,
+        "boxed": true
+      },
+      {
+        "key": "tmb_skill_wizard_7_death",
+        "image_path": "vanilla3/campaign_ui/skills/wh2_dlc09_statuesque_sentinels",
+        "character_skill_key": "tmb_skill_wizard_5",
+        "tier": 6,
+        "indent": 2,
+        "points_on_creation": 0,
+        "required_num_parents": 3,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Vicious Curses",
+        "localised_description": "To fall to a Lich Priest's curse is to suffer and serve his whims for eternity.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Ammunition: +10% for Screaming Skull Catapult and Casket of Souls units\n\t(Hero's army)",
+                "key": "wh2_dlc09_effect_force_stat_ammunition_tmb_skull_catapult_casket",
+                "icon": "vanilla3/campaign_ui/effect_bundles/ammo"
+              },
+              {
+                "description": "Missile strength: +5% for Casket of Souls units\n\t(own armies factionwide)",
+                "key": "wh2_dlc09_effect_force_stat_missile_damage_tmb_casket_of_souls",
+                "icon": "vanilla3/campaign_ui/effect_bundles/ranged_damage"
+              }
+            ]
+          }
+        ],
+        "parent_subset_required": [
+          "tmb_skill_wizard_5_death",
+          "tmb_skill_wizard_6_death"
+        ]
+      }
+    ],
     [
       {
         "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_magic_01",
@@ -398,11 +1119,12 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "Breath of Darkness",
-                      "active_time": 14,
+                      "active_time": 30,
                       "effect_range": 0,
-                      "mana_cost": 7,
+                      "mana_cost": 8,
+                      "miscast_chance": 0.25,
                       "num_effected_friendly_units": 1,
-                      "recharge_time": 31,
+                      "recharge_time": 30,
                       "target_enemies": false,
                       "target_friends": true,
                       "target_ground": false,
@@ -413,6 +1135,23 @@
                         "Hit point replenishment cap not reached",
                         "Undead"
                       ],
+                      "ui_effects": [
+                        {
+                          "key": "wh_heal_total_15",
+                          "localised_text": "Restores up to 15% Hit Points",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_resurrect",
+                          "localised_text": "Resurrects dead combatants",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_resurrect_hp",
+                          "localised_text": "Heals injured before resurrecting",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "phases": [
                         {
                           "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_spell_undeath_morkharn_breath_of_darkness",
@@ -420,11 +1159,11 @@
                           "target_enemies": false,
                           "target_self": true,
                           "target_friends": true,
-                          "duration": 14,
+                          "duration": 30,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
                           "fatigue_change_ratio": -0.01,
-                          "heal_amount": 0.008,
+                          "heal_amount": 0.005,
                           "hp_change_frequency": 1,
                           "resurrect": true
                         }
@@ -461,11 +1200,12 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "Breath of Darkness",
-                      "active_time": 14,
+                      "active_time": 30,
                       "effect_range": 0,
-                      "mana_cost": 7,
+                      "mana_cost": 8,
+                      "miscast_chance": 0.25,
                       "num_effected_friendly_units": 1,
-                      "recharge_time": 31,
+                      "recharge_time": 30,
                       "target_enemies": false,
                       "target_friends": true,
                       "target_ground": false,
@@ -476,6 +1216,23 @@
                         "Hit point replenishment cap not reached",
                         "Undead"
                       ],
+                      "ui_effects": [
+                        {
+                          "key": "wh_heal_total_15",
+                          "localised_text": "Restores up to 15% Hit Points",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_resurrect",
+                          "localised_text": "Resurrects dead combatants",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_resurrect_hp",
+                          "localised_text": "Heals injured before resurrecting",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "phases": [
                         {
                           "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_spell_undeath_morkharn_breath_of_darkness",
@@ -483,11 +1240,11 @@
                           "target_enemies": false,
                           "target_self": true,
                           "target_friends": true,
-                          "duration": 14,
+                          "duration": 30,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
                           "fatigue_change_ratio": -0.01,
-                          "heal_amount": 0.008,
+                          "heal_amount": 0.005,
                           "hp_change_frequency": 1,
                           "resurrect": true
                         }
@@ -555,15 +1312,40 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "Raise the Dead",
-                      "active_time": 12,
-                      "effect_range": -1,
+                      "active_time": 20,
+                      "effect_range": 150,
                       "target_enemies": false,
                       "target_friends": false,
                       "target_ground": false,
                       "target_self": false,
                       "target_intercept_range": 0,
+                      "enabled_if": [
+                        "Casting"
+                      ],
                       "target_if": [
                         "Undead"
+                      ],
+                      "ui_effects": [
+                        {
+                          "key": "wh_dlc05_spell_trigger_when_casting",
+                          "localised_text": "Triggers when casting spell",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_resurrect",
+                          "localised_text": "Resurrects dead combatants",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_replenish_high",
+                          "localised_text": "Replenishes hit points of combatants",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_resurrect_hp",
+                          "localised_text": "Heals injured before resurrecting",
+                          "effect_state": "positive"
+                        }
                       ],
                       "phases": [
                         {
@@ -572,7 +1354,7 @@
                           "target_enemies": false,
                           "target_self": true,
                           "target_friends": true,
-                          "duration": 6,
+                          "duration": 10,
                           "effect_type": "positive",
                           "onscreen_name": "Raise the Dead - Healing",
                           "is_hidden_in_ui": false,
@@ -586,7 +1368,7 @@
                           "target_enemies": false,
                           "target_self": true,
                           "target_friends": false,
-                          "duration": 6,
+                          "duration": 10,
                           "effect_type": "positive",
                           "onscreen_name": "Raise the Dead - Augment Winds",
                           "is_hidden_in_ui": false,
@@ -639,14 +1421,15 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "The Hand of Dust",
-                      "active_time": 14,
+                      "active_time": 60,
                       "effect_range": 0,
-                      "mana_cost": 3,
+                      "mana_cost": 5,
+                      "miscast_chance": 0.25,
                       "num_effected_friendly_units": 1,
-                      "recharge_time": 27,
+                      "recharge_time": 45,
                       "target_enemies": false,
                       "target_friends": true,
-                      "target_ground": false,
+                      "target_ground": true,
                       "target_self": false,
                       "target_intercept_range": 200,
                       "wind_up_time": 1,
@@ -657,10 +1440,39 @@
                           "target_enemies": false,
                           "target_self": true,
                           "target_friends": true,
-                          "duration": 14,
+                          "duration": 60,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
-                          "imbue_magical": true
+                          "imbue_magical": true,
+                          "imbue_contact": {
+                            "icon": "vanilla3/battle_ui/ability_icons/wh2_main_unit_contact_weeping_blade",
+                            "order": 1,
+                            "target_enemies": true,
+                            "target_self": false,
+                            "target_friends": false,
+                            "duration": 30,
+                            "effect_type": "negative",
+                            "onscreen_name": "Weeping Blade",
+                            "is_hidden_in_ui": false,
+                            "stat_effects": [
+                              {
+                                "value": 0.5,
+                                "stat": "stat_armour",
+                                "how": "mult",
+                                "description": "x0.5 Armour",
+                                "icon": "vanilla3/skins/default/icon_stat_armour"
+                              }
+                            ]
+                          },
+                          "stat_effects": [
+                            {
+                              "value": 8,
+                              "stat": "stat_melee_damage_ap",
+                              "how": "add",
+                              "description": "+8 Armour-Piercing Weapon Damage",
+                              "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -690,14 +1502,15 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "The Hand of Dust",
-                      "active_time": 14,
+                      "active_time": 60,
                       "effect_range": 0,
-                      "mana_cost": 3,
+                      "mana_cost": 5,
+                      "miscast_chance": 0.25,
                       "num_effected_friendly_units": 1,
-                      "recharge_time": 27,
+                      "recharge_time": 45,
                       "target_enemies": false,
                       "target_friends": true,
-                      "target_ground": false,
+                      "target_ground": true,
                       "target_self": false,
                       "target_intercept_range": 200,
                       "wind_up_time": 1,
@@ -708,10 +1521,39 @@
                           "target_enemies": false,
                           "target_self": true,
                           "target_friends": true,
-                          "duration": 14,
+                          "duration": 60,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
-                          "imbue_magical": true
+                          "imbue_magical": true,
+                          "imbue_contact": {
+                            "icon": "vanilla3/battle_ui/ability_icons/wh2_main_unit_contact_weeping_blade",
+                            "order": 1,
+                            "target_enemies": true,
+                            "target_self": false,
+                            "target_friends": false,
+                            "duration": 30,
+                            "effect_type": "negative",
+                            "onscreen_name": "Weeping Blade",
+                            "is_hidden_in_ui": false,
+                            "stat_effects": [
+                              {
+                                "value": 0.5,
+                                "stat": "stat_armour",
+                                "how": "mult",
+                                "description": "x0.5 Armour",
+                                "icon": "vanilla3/skins/default/icon_stat_armour"
+                              }
+                            ]
+                          },
+                          "stat_effects": [
+                            {
+                              "value": 8,
+                              "stat": "stat_melee_damage_ap",
+                              "how": "add",
+                              "description": "+8 Armour-Piercing Weapon Damage",
+                              "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -746,14 +1588,15 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "The Hand of Dust",
-                      "active_time": 14,
+                      "active_time": 60,
                       "effect_range": 0,
-                      "mana_cost": 3,
+                      "mana_cost": 5,
+                      "miscast_chance": 0.25,
                       "num_effected_friendly_units": 1,
-                      "recharge_time": 27,
+                      "recharge_time": 45,
                       "target_enemies": false,
                       "target_friends": true,
-                      "target_ground": false,
+                      "target_ground": true,
                       "target_self": false,
                       "target_intercept_range": 200,
                       "wind_up_time": 1,
@@ -764,10 +1607,39 @@
                           "target_enemies": false,
                           "target_self": true,
                           "target_friends": true,
-                          "duration": 14,
+                          "duration": 60,
                           "effect_type": "positive",
                           "is_hidden_in_ui": false,
-                          "imbue_magical": true
+                          "imbue_magical": true,
+                          "imbue_contact": {
+                            "icon": "vanilla3/battle_ui/ability_icons/wh2_main_unit_contact_weeping_blade",
+                            "order": 1,
+                            "target_enemies": true,
+                            "target_self": false,
+                            "target_friends": false,
+                            "duration": 30,
+                            "effect_type": "negative",
+                            "onscreen_name": "Weeping Blade",
+                            "is_hidden_in_ui": false,
+                            "stat_effects": [
+                              {
+                                "value": 0.5,
+                                "stat": "stat_armour",
+                                "how": "mult",
+                                "description": "x0.5 Armour",
+                                "icon": "vanilla3/skins/default/icon_stat_armour"
+                              }
+                            ]
+                          },
+                          "stat_effects": [
+                            {
+                              "value": 8,
+                              "stat": "stat_melee_damage_ap",
+                              "how": "add",
+                              "description": "+8 Armour-Piercing Weapon Damage",
+                              "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                            }
+                          ]
                         }
                       ]
                     }
@@ -836,16 +1708,34 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "The Soulstealer",
-                      "active_time": 11,
-                      "effect_range": 35,
-                      "mana_cost": 10,
-                      "recharge_time": 37,
+                      "active_time": 20,
+                      "effect_range": 30,
+                      "mana_cost": 8,
+                      "miscast_chance": 0.25,
+                      "recharge_time": 60,
                       "target_enemies": true,
                       "target_friends": false,
                       "target_ground": true,
                       "target_self": false,
                       "target_intercept_range": 100,
                       "wind_up_time": 3,
+                      "ui_effects": [
+                        {
+                          "key": "wh_main_all_direct_damage",
+                          "localised_text": "Causes damage to combatants",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_strong_against_units",
+                          "localised_text": "Strong vs multiple units",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_damaged_entities_25",
+                          "localised_text": "Affect up to 25 entities",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "phases": [
                         {
                           "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_spell_undeath_khizaar_the_soulstealer",
@@ -853,10 +1743,10 @@
                           "target_enemies": true,
                           "target_self": false,
                           "target_friends": false,
-                          "duration": 11,
+                          "duration": 20,
                           "effect_type": "negative",
                           "is_hidden_in_ui": false,
-                          "damage_amount": 4,
+                          "damage_amount": 5,
                           "fatigue_change_ratio": 0.01,
                           "hp_change_frequency": 1,
                           "max_damaged_entities": 25
@@ -889,16 +1779,34 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "The Soulstealer",
-                      "active_time": 11,
-                      "effect_range": 35,
-                      "mana_cost": 10,
-                      "recharge_time": 37,
+                      "active_time": 20,
+                      "effect_range": 30,
+                      "mana_cost": 8,
+                      "miscast_chance": 0.25,
+                      "recharge_time": 60,
                       "target_enemies": true,
                       "target_friends": false,
                       "target_ground": true,
                       "target_self": false,
                       "target_intercept_range": 100,
                       "wind_up_time": 3,
+                      "ui_effects": [
+                        {
+                          "key": "wh_main_all_direct_damage",
+                          "localised_text": "Causes damage to combatants",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_strong_against_units",
+                          "localised_text": "Strong vs multiple units",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_damaged_entities_25",
+                          "localised_text": "Affect up to 25 entities",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "phases": [
                         {
                           "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_spell_undeath_khizaar_the_soulstealer",
@@ -906,10 +1814,10 @@
                           "target_enemies": true,
                           "target_self": false,
                           "target_friends": false,
-                          "duration": 11,
+                          "duration": 20,
                           "effect_type": "negative",
                           "is_hidden_in_ui": false,
-                          "damage_amount": 4,
+                          "damage_amount": 5,
                           "fatigue_change_ratio": 0.01,
                           "hp_change_frequency": 1,
                           "max_damaged_entities": 25
@@ -947,16 +1855,34 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "The Soulstealer",
-                      "active_time": 11,
-                      "effect_range": 35,
-                      "mana_cost": 10,
-                      "recharge_time": 37,
+                      "active_time": 20,
+                      "effect_range": 30,
+                      "mana_cost": 8,
+                      "miscast_chance": 0.25,
+                      "recharge_time": 60,
                       "target_enemies": true,
                       "target_friends": false,
                       "target_ground": true,
                       "target_self": false,
                       "target_intercept_range": 100,
                       "wind_up_time": 3,
+                      "ui_effects": [
+                        {
+                          "key": "wh_main_all_direct_damage",
+                          "localised_text": "Causes damage to combatants",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_strong_against_units",
+                          "localised_text": "Strong vs multiple units",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_damaged_entities_25",
+                          "localised_text": "Affect up to 25 entities",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "phases": [
                         {
                           "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_spell_undeath_khizaar_the_soulstealer",
@@ -964,10 +1890,10 @@
                           "target_enemies": true,
                           "target_self": false,
                           "target_friends": false,
-                          "duration": 11,
+                          "duration": 20,
                           "effect_type": "negative",
                           "is_hidden_in_ui": false,
-                          "damage_amount": 4,
+                          "damage_amount": 5,
                           "fatigue_change_ratio": 0.01,
                           "hp_change_frequency": 1,
                           "max_damaged_entities": 25
@@ -1042,7 +1968,8 @@
                       "active_time": 30,
                       "effect_range": 0,
                       "mana_cost": 12,
-                      "recharge_time": 42,
+                      "miscast_chance": 0.25,
+                      "recharge_time": 75,
                       "target_enemies": true,
                       "target_friends": false,
                       "target_ground": true,
@@ -1052,11 +1979,28 @@
                       "target_if": [
                         "Not on or below a platform"
                       ],
+                      "ui_effects": [
+                        {
+                          "key": "wh2_dlc12_spell_friendly_fire_aoe",
+                          "localised_text": "Does not affect friendly troops",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh2_main_spell_large_vortex",
+                          "localised_text": "Large, randomly-moving area of effect",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_strong_against_units",
+                          "localised_text": "Strong vs multiple units",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "vortex": {
                         "vortex_key": "wh3_dlc29_spell_undeath_razkhar_the_abyssal_swarm",
                         "duration": 30,
-                        "damage": 6,
-                        "damage_ap": 2,
+                        "damage": 10,
+                        "damage_ap": 5,
                         "goal_radius": 12,
                         "movement_speed": 2.5,
                         "delay": 0,
@@ -1127,7 +2071,8 @@
                       "active_time": 30,
                       "effect_range": 0,
                       "mana_cost": 12,
-                      "recharge_time": 42,
+                      "miscast_chance": 0.25,
+                      "recharge_time": 75,
                       "target_enemies": true,
                       "target_friends": false,
                       "target_ground": true,
@@ -1137,11 +2082,28 @@
                       "target_if": [
                         "Not on or below a platform"
                       ],
+                      "ui_effects": [
+                        {
+                          "key": "wh2_dlc12_spell_friendly_fire_aoe",
+                          "localised_text": "Does not affect friendly troops",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh2_main_spell_large_vortex",
+                          "localised_text": "Large, randomly-moving area of effect",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_strong_against_units",
+                          "localised_text": "Strong vs multiple units",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "vortex": {
                         "vortex_key": "wh3_dlc29_spell_undeath_razkhar_the_abyssal_swarm",
                         "duration": 30,
-                        "damage": 6,
-                        "damage_ap": 2,
+                        "damage": 10,
+                        "damage_ap": 5,
                         "goal_radius": 12,
                         "movement_speed": 2.5,
                         "delay": 0,
@@ -1217,7 +2179,8 @@
                       "active_time": 30,
                       "effect_range": 0,
                       "mana_cost": 12,
-                      "recharge_time": 42,
+                      "miscast_chance": 0.25,
+                      "recharge_time": 75,
                       "target_enemies": true,
                       "target_friends": false,
                       "target_ground": true,
@@ -1227,11 +2190,28 @@
                       "target_if": [
                         "Not on or below a platform"
                       ],
+                      "ui_effects": [
+                        {
+                          "key": "wh2_dlc12_spell_friendly_fire_aoe",
+                          "localised_text": "Does not affect friendly troops",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh2_main_spell_large_vortex",
+                          "localised_text": "Large, randomly-moving area of effect",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_strong_against_units",
+                          "localised_text": "Strong vs multiple units",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "vortex": {
                         "vortex_key": "wh3_dlc29_spell_undeath_razkhar_the_abyssal_swarm",
                         "duration": 30,
-                        "damage": 6,
-                        "damage_ap": 2,
+                        "damage": 10,
+                        "damage_ap": 5,
                         "goal_radius": 12,
                         "movement_speed": 2.5,
                         "delay": 0,
@@ -1434,15 +2414,70 @@
                       "onscreen_name": "The Harbinger",
                       "active_time": 1,
                       "effect_range": 0,
-                      "mana_cost": 23,
+                      "mana_cost": 25,
+                      "miscast_chance": 0.25,
                       "num_uses": 2,
-                      "recharge_time": 47,
+                      "recharge_time": 90,
                       "target_enemies": false,
                       "target_friends": true,
                       "target_ground": true,
                       "target_self": false,
                       "target_intercept_range": 50,
-                      "wind_up_time": 5
+                      "wind_up_time": 5,
+                      "ui_effects": [
+                        {
+                          "key": "wh3_dlc29_spell_summon_zombie_dragon",
+                          "localised_text": "Summons a Zombie Dragon",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_direct_damage",
+                          "localised_text": "Causes damage to combatants",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_good_against_flying",
+                          "localised_text": "Good against flying",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_direct_damage_unbinding",
+                          "localised_text": "Summoned units have specific debuffs conditions",
+                          "effect_state": "negative"
+                        }
+                      ],
+                      "vortex": {
+                        "vortex_key": "wh3_dlc29_spell_undeath_kandorak_the_harbinger",
+                        "duration": 10,
+                        "damage": 10,
+                        "damage_ap": 0,
+                        "goal_radius": 30,
+                        "movement_speed": 0,
+                        "delay": 0.8,
+                        "affects_allies": false,
+                        "is_magical": true,
+                        "contact_effect": {
+                          "icon": "sfo3/battle_ui/ability_icons/wh_main_unit_contact_vortex_speed",
+                          "order": 1,
+                          "target_enemies": true,
+                          "target_self": false,
+                          "target_friends": false,
+                          "duration": 30,
+                          "effect_type": "negative",
+                          "onscreen_name": "Vortex",
+                          "is_hidden_in_ui": false,
+                          "max_damaged_entities": 5,
+                          "stat_effects": [
+                            {
+                              "value": 0.5,
+                              "stat": "scalar_speed",
+                              "how": "mult",
+                              "description": "x0.5 Speed",
+                              "icon": "vanilla3/skins/default/icon_stat_speed"
+                            }
+                          ]
+                        }
+                      }
                     }
                   }
                 ]
@@ -1472,15 +2507,70 @@
                       "onscreen_name": "The Harbinger",
                       "active_time": 1,
                       "effect_range": 0,
-                      "mana_cost": 23,
+                      "mana_cost": 25,
+                      "miscast_chance": 0.25,
                       "num_uses": 2,
-                      "recharge_time": 47,
+                      "recharge_time": 90,
                       "target_enemies": false,
                       "target_friends": true,
                       "target_ground": true,
                       "target_self": false,
                       "target_intercept_range": 50,
-                      "wind_up_time": 5
+                      "wind_up_time": 5,
+                      "ui_effects": [
+                        {
+                          "key": "wh3_dlc29_spell_summon_zombie_dragon",
+                          "localised_text": "Summons a Zombie Dragon",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_direct_damage",
+                          "localised_text": "Causes damage to combatants",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_good_against_flying",
+                          "localised_text": "Good against flying",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_direct_damage_unbinding",
+                          "localised_text": "Summoned units have specific debuffs conditions",
+                          "effect_state": "negative"
+                        }
+                      ],
+                      "vortex": {
+                        "vortex_key": "wh3_dlc29_spell_undeath_kandorak_the_harbinger",
+                        "duration": 10,
+                        "damage": 10,
+                        "damage_ap": 0,
+                        "goal_radius": 30,
+                        "movement_speed": 0,
+                        "delay": 0.8,
+                        "affects_allies": false,
+                        "is_magical": true,
+                        "contact_effect": {
+                          "icon": "sfo3/battle_ui/ability_icons/wh_main_unit_contact_vortex_speed",
+                          "order": 1,
+                          "target_enemies": true,
+                          "target_self": false,
+                          "target_friends": false,
+                          "duration": 30,
+                          "effect_type": "negative",
+                          "onscreen_name": "Vortex",
+                          "is_hidden_in_ui": false,
+                          "max_damaged_entities": 5,
+                          "stat_effects": [
+                            {
+                              "value": 0.5,
+                              "stat": "scalar_speed",
+                              "how": "mult",
+                              "description": "x0.5 Speed",
+                              "icon": "vanilla3/skins/default/icon_stat_speed"
+                            }
+                          ]
+                        }
+                      }
                     }
                   }
                 ]
@@ -1515,15 +2605,70 @@
                       "onscreen_name": "The Harbinger",
                       "active_time": 1,
                       "effect_range": 0,
-                      "mana_cost": 23,
+                      "mana_cost": 25,
+                      "miscast_chance": 0.25,
                       "num_uses": 2,
-                      "recharge_time": 47,
+                      "recharge_time": 90,
                       "target_enemies": false,
                       "target_friends": true,
                       "target_ground": true,
                       "target_self": false,
                       "target_intercept_range": 50,
-                      "wind_up_time": 5
+                      "wind_up_time": 5,
+                      "ui_effects": [
+                        {
+                          "key": "wh3_dlc29_spell_summon_zombie_dragon",
+                          "localised_text": "Summons a Zombie Dragon",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_direct_damage",
+                          "localised_text": "Causes damage to combatants",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_good_against_flying",
+                          "localised_text": "Good against flying",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_direct_damage_unbinding",
+                          "localised_text": "Summoned units have specific debuffs conditions",
+                          "effect_state": "negative"
+                        }
+                      ],
+                      "vortex": {
+                        "vortex_key": "wh3_dlc29_spell_undeath_kandorak_the_harbinger",
+                        "duration": 10,
+                        "damage": 10,
+                        "damage_ap": 0,
+                        "goal_radius": 30,
+                        "movement_speed": 0,
+                        "delay": 0.8,
+                        "affects_allies": false,
+                        "is_magical": true,
+                        "contact_effect": {
+                          "icon": "sfo3/battle_ui/ability_icons/wh_main_unit_contact_vortex_speed",
+                          "order": 1,
+                          "target_enemies": true,
+                          "target_self": false,
+                          "target_friends": false,
+                          "duration": 30,
+                          "effect_type": "negative",
+                          "onscreen_name": "Vortex",
+                          "is_hidden_in_ui": false,
+                          "max_damaged_entities": 5,
+                          "stat_effects": [
+                            {
+                              "value": 0.5,
+                              "stat": "scalar_speed",
+                              "how": "mult",
+                              "description": "x0.5 Speed",
+                              "icon": "vanilla3/skins/default/icon_stat_speed"
+                            }
+                          ]
+                        }
+                      }
                     }
                   }
                 ]
@@ -1580,10 +2725,11 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "The Dark Riders",
-                      "active_time": 5,
+                      "active_time": 6,
                       "effect_range": 0,
                       "mana_cost": 16,
-                      "recharge_time": 54,
+                      "miscast_chance": 0.25,
+                      "recharge_time": 80,
                       "target_enemies": true,
                       "target_friends": false,
                       "target_ground": true,
@@ -1593,11 +2739,23 @@
                       "target_if": [
                         "Not on or below a platform"
                       ],
+                      "ui_effects": [
+                        {
+                          "key": "wh2_main_spell_medium_wind",
+                          "localised_text": "Medium, forward-moving area of effect",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_strong_against_units",
+                          "localised_text": "Strong vs multiple units",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "vortex": {
                         "vortex_key": "wh3_dlc29_spell_undeath_akararan_the_dark_riders",
-                        "duration": 5,
+                        "duration": 6,
                         "damage": 0,
-                        "damage_ap": 36,
+                        "damage_ap": 60,
                         "goal_radius": 6,
                         "movement_speed": 11,
                         "delay": 0,
@@ -1652,10 +2810,11 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "The Dark Riders",
-                      "active_time": 5,
+                      "active_time": 6,
                       "effect_range": 0,
                       "mana_cost": 16,
-                      "recharge_time": 54,
+                      "miscast_chance": 0.25,
+                      "recharge_time": 80,
                       "target_enemies": true,
                       "target_friends": false,
                       "target_ground": true,
@@ -1665,11 +2824,23 @@
                       "target_if": [
                         "Not on or below a platform"
                       ],
+                      "ui_effects": [
+                        {
+                          "key": "wh2_main_spell_medium_wind",
+                          "localised_text": "Medium, forward-moving area of effect",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_strong_against_units",
+                          "localised_text": "Strong vs multiple units",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "vortex": {
                         "vortex_key": "wh3_dlc29_spell_undeath_akararan_the_dark_riders",
-                        "duration": 5,
+                        "duration": 6,
                         "damage": 0,
-                        "damage_ap": 36,
+                        "damage_ap": 60,
                         "goal_radius": 6,
                         "movement_speed": 11,
                         "delay": 0,
@@ -1729,10 +2900,11 @@
                       },
                       "is_hidden_in_ui": false,
                       "onscreen_name": "The Dark Riders",
-                      "active_time": 5,
+                      "active_time": 6,
                       "effect_range": 0,
                       "mana_cost": 16,
-                      "recharge_time": 54,
+                      "miscast_chance": 0.25,
+                      "recharge_time": 80,
                       "target_enemies": true,
                       "target_friends": false,
                       "target_ground": true,
@@ -1742,11 +2914,23 @@
                       "target_if": [
                         "Not on or below a platform"
                       ],
+                      "ui_effects": [
+                        {
+                          "key": "wh2_main_spell_medium_wind",
+                          "localised_text": "Medium, forward-moving area of effect",
+                          "effect_state": "positive"
+                        },
+                        {
+                          "key": "wh_main_all_strong_against_units",
+                          "localised_text": "Strong vs multiple units",
+                          "effect_state": "positive"
+                        }
+                      ],
                       "vortex": {
                         "vortex_key": "wh3_dlc29_spell_undeath_akararan_the_dark_riders",
-                        "duration": 5,
+                        "duration": 6,
                         "damage": 0,
-                        "damage_ap": 36,
+                        "damage_ap": 60,
                         "goal_radius": 6,
                         "movement_speed": 11,
                         "delay": 0,
@@ -1946,7 +3130,269 @@
         ]
       }
     ],
-    [],
+    [
+      {
+        "key": "hero_wizard_1_tmb_liche_priest_death",
+        "image_path": "vanilla3/campaign_ui/skills/character_magic",
+        "character_skill_key": "hero_wizard_1",
+        "tier": 10,
+        "indent": 4,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Power Sap",
+        "localised_description": "Drain the winds of magic before the enemy can turn them against us.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Enemy Winds of Magic power reserve capacity: -5\n\t(enemy armies in region)",
+                "key": "wh3_main_effect_winds_of_magic_pool_cap_enemy",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+              },
+              {
+                "description": "Winds of Magic power reserve capacity: +5",
+                "key": "wh3_main_effect_winds_of_magic_pool_cap",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+              }
+            ],
+            "unlocked_at_rank": 10
+          }
+        ],
+        "right_arrow": true
+      },
+      {
+        "key": "hero_wizard_2_tmb_liche_priest_death",
+        "image_path": "vanilla3/campaign_ui/skills/character_cooldown",
+        "character_skill_key": "hero_wizard_2",
+        "tier": 11,
+        "indent": 4,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Experienced",
+        "localised_description": "Practiced in the art of casting; always with a spell at the ready.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Cooldown: -2% to all spells",
+                "key": "wh2_dlc12_effect_magic_cooldown_all_lores",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_cooldown"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Cooldown: -4% to all spells",
+                "key": "wh2_dlc12_effect_magic_cooldown_all_lores",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_cooldown"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Cooldown: -8% to all spells",
+                "key": "wh2_dlc12_effect_magic_cooldown_all_lores",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_cooldown"
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "hero_wizard_1_tmb_liche_priest_death"
+        ],
+        "boxed": true
+      },
+      {
+        "key": "hero_wizard_3_tmb_liche_priest_death",
+        "image_path": "vanilla3/campaign_ui/skills/battle_general_ability",
+        "character_skill_key": "hero_wizard_3",
+        "tier": 12,
+        "indent": 4,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Calming",
+        "localised_description": "Your life is balanced on the edge of a knife when drawing from the winds. Too swift, and the winds will claim your life. Too slow, and the enemy will.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Miscast base chance: -1%\n\t(own characters in region)",
+                "key": "wh_main_effect_character_stat_miscast",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Miscast base chance: -3%\n\t(own characters in region)",
+                "key": "wh_main_effect_character_stat_miscast",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Miscast base chance: -5%\n\t(own characters in region)",
+                "key": "wh_main_effect_character_stat_miscast",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "hero_wizard_1_tmb_liche_priest_death"
+        ],
+        "boxed": true
+      },
+      {
+        "key": "hero_wizard_4_tmb_liche_priest_death",
+        "image_path": "vanilla3/campaign_ui/skills/campaign_item",
+        "character_skill_key": "hero_wizard_4",
+        "tier": 13,
+        "indent": 4,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Quell",
+        "localised_description": "He who casts the first spell draws first blood.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Spell intensity: -1%\n\t(enemy armies in region)",
+                "key": "wh3_main_effect_spell_mastery",
+                "icon": "vanilla3/campaign_ui/effect_bundles/wizard"
+              },
+              {
+                "description": "Winds of Magic power reserve: -1 per turn\n\t(enemy armies in region)",
+                "key": "wh3_main_effect_winds_of_magic_other",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Spell intensity: -2%\n\t(enemy armies in region)",
+                "key": "wh3_main_effect_spell_mastery",
+                "icon": "vanilla3/campaign_ui/effect_bundles/wizard"
+              },
+              {
+                "description": "Winds of Magic power reserve: -2 per turn\n\t(enemy armies in region)",
+                "key": "wh3_main_effect_winds_of_magic_other",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Spell intensity: -4%\n\t(enemy armies in region)",
+                "key": "wh3_main_effect_spell_mastery",
+                "icon": "vanilla3/campaign_ui/effect_bundles/wizard"
+              },
+              {
+                "description": "Winds of Magic power reserve: -4 per turn\n\t(enemy armies in region)",
+                "key": "wh3_main_effect_winds_of_magic_other",
+                "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "hero_wizard_1_tmb_liche_priest_death"
+        ],
+        "boxed": true
+      },
+      {
+        "key": "hero_wizard_5_tmb_liche_priest_death",
+        "image_path": "vanilla3/campaign_ui/skills/battle_damage",
+        "character_skill_key": "hero_wizard_5",
+        "tier": 14,
+        "indent": 4,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Onslaught",
+        "localised_description": "With the right amount of preparation, everything can harnessed to empower even the soldier’s mundane weapons.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Weapon strength: +1% when attacking\n\t(own armies in region)",
+                "key": "wh_main_effect_character_stat_weapon_strength_attacking",
+                "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Weapon strength: +2% when attacking\n\t(own armies in region)",
+                "key": "wh_main_effect_character_stat_weapon_strength_attacking",
+                "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
+              }
+            ]
+          },
+          {
+            "effects": [
+              {
+                "description": "Weapon strength: +4% when attacking\n\t(own armies in region)",
+                "key": "wh_main_effect_character_stat_weapon_strength_attacking",
+                "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "hero_wizard_1_tmb_liche_priest_death"
+        ],
+        "right_arrow": true,
+        "boxed": true
+      },
+      {
+        "key": "hero_wizard_6_tmb_liche_priest_death",
+        "image_path": "vanilla3/campaign_ui/skills/campaign_replenishment",
+        "character_skill_key": "hero_dignitary_6",
+        "tier": 15,
+        "indent": 4,
+        "points_on_creation": 0,
+        "required_num_parents": 4,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Retinue: Physician",
+        "localised_description": "We will establish triage and treatment centers as soon as we make camp, my lord.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Casualty replenishment rate: +4%\n\t(own armies in region)",
+                "key": "wh_main_effect_force_all_campaign_replenishment_rate",
+                "icon": "vanilla3/campaign_ui/effect_bundles/replenishment"
+              }
+            ]
+          }
+        ],
+        "parent_subset_required": [
+          "hero_wizard_5_tmb_liche_priest_death",
+          "hero_wizard_4_tmb_liche_priest_death",
+          "hero_wizard_3_tmb_liche_priest_death",
+          "hero_wizard_2_tmb_liche_priest_death"
+        ]
+      }
+    ],
     [
       {
         "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_campaign_01",
@@ -2248,16 +3694,16 @@
     "mass": 750,
     "size": "small",
     "hit_points": 0,
-    "bonus_hit_points": 3512,
+    "bonus_hit_points": 4500,
     "armour": 30,
     "missile_block_chance": 0,
-    "morale": 60,
-    "damage_mod_flame": 0,
-    "damage_mod_magic": 0,
+    "morale": 65,
+    "damage_mod_flame": -20,
+    "damage_mod_magic": 10,
     "damage_mod_physical": 0,
     "damage_mod_missile": 15,
     "damage_mod_all": 0,
-    "melee_attack": 25,
+    "melee_attack": 30,
     "melee_defence": 30,
     "charge_bonus": 10,
     "bonus_v_large": 0,
@@ -2292,6 +3738,234 @@
         "description": "Undead",
         "bullet_text": "Undead units cannot be routed, but take damage when their Leadership is broken.\n\t\n\tUndead units also have:\n\t Fear and Terror Immunity\n\t\n\tUndead units may also have their hit points restored by special characters such as the Vampire Counts Necromancer.",
         "icon": "sfo3/campaign_ui/effect_bundles/attribute_undead"
+      }
+    ],
+    "abilities": [
+      {
+        "unit_ability": {
+          "key": "wh2_dlc09_character_abilities_curse_of_khsar",
+          "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc09_character_abilities_curse_of_khsar",
+          "overpower_option": "",
+          "type": {
+            "key": "wh_type_area_of_hexes",
+            "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_hexes",
+            "onscreen_name": "Hex (Area)"
+          },
+          "is_hidden_in_ui": false,
+          "onscreen_name": "Curse of Khsar",
+          "active_time": 30,
+          "effect_range": 40,
+          "num_uses": 1,
+          "target_enemies": true,
+          "target_friends": false,
+          "target_ground": true,
+          "target_self": false,
+          "target_intercept_range": 100,
+          "phases": [
+            {
+              "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc09_character_abilities_curse_of_khsar",
+              "order": 1,
+              "target_enemies": true,
+              "target_self": false,
+              "target_friends": false,
+              "duration": 30,
+              "effect_type": "negative",
+              "is_hidden_in_ui": false,
+              "stat_effects": [
+                {
+                  "value": -60,
+                  "stat": "stat_armour",
+                  "how": "add",
+                  "description": "-60 Armour",
+                  "icon": "vanilla3/skins/default/icon_stat_armour"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "unit_ability": {
+          "key": "wh2_dlc09_unit_passive_unstable_mark_ii_sand",
+          "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable_mark_ii",
+          "overpower_option": "",
+          "type": {
+            "key": "wh_type_direct_damage",
+            "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+            "onscreen_name": "Direct Damage"
+          },
+          "is_hidden_in_ui": false,
+          "onscreen_name": "Disintegrating",
+          "effect_range": 0,
+          "target_enemies": false,
+          "target_friends": false,
+          "target_ground": false,
+          "target_self": false,
+          "target_intercept_range": 0,
+          "enabled_if": [
+            "Leadership is shattered"
+          ],
+          "ui_effects": [
+            {
+              "key": "wh_main_all_direct_damage_self",
+              "localised_text": "Causes damage to self",
+              "effect_state": "negative"
+            }
+          ],
+          "phases": [
+            {
+              "icon": "wh2_dlc09_unit_passive_unstable_mark_ii_sand",
+              "order": 1,
+              "target_enemies": false,
+              "target_self": true,
+              "target_friends": false,
+              "duration": -1,
+              "effect_type": "negative",
+              "is_hidden_in_ui": false,
+              "damage_amount": 50,
+              "hp_change_frequency": 1,
+              "max_damaged_entities": 2
+            }
+          ]
+        }
+      },
+      {
+        "unit_ability": {
+          "key": "wh2_dlc09_unit_passive_unstable_sand",
+          "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_unstable",
+          "overpower_option": "",
+          "type": {
+            "key": "wh_type_direct_damage",
+            "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_direct_damage",
+            "onscreen_name": "Direct Damage"
+          },
+          "is_hidden_in_ui": false,
+          "onscreen_name": "Crumbling",
+          "effect_range": 0,
+          "target_enemies": false,
+          "target_friends": false,
+          "target_ground": false,
+          "target_self": false,
+          "target_intercept_range": 0,
+          "enabled_if": [
+            "Leadership is broken"
+          ],
+          "ui_effects": [
+            {
+              "key": "wh_main_all_direct_damage_self",
+              "localised_text": "Causes damage to self",
+              "effect_state": "negative"
+            }
+          ],
+          "phases": [
+            {
+              "icon": "wh2_dlc09_unit_passive_unstable_sand",
+              "order": 1,
+              "target_enemies": false,
+              "target_self": true,
+              "target_friends": false,
+              "duration": -1,
+              "effect_type": "negative",
+              "is_hidden_in_ui": false,
+              "damage_amount": 5,
+              "hp_change_frequency": 1,
+              "max_damaged_entities": 2,
+              "stat_effects": [
+                {
+                  "value": 0.75,
+                  "stat": "scalar_speed",
+                  "how": "mult",
+                  "description": "x0.75 Speed",
+                  "icon": "vanilla3/skins/default/icon_stat_speed"
+                },
+                {
+                  "value": -25,
+                  "stat": "stat_melee_defence",
+                  "how": "add",
+                  "description": "-25 Melee Defence",
+                  "icon": "vanilla3/skins/default/icon_stat_defence"
+                },
+                {
+                  "value": -25,
+                  "stat": "stat_armour",
+                  "how": "add",
+                  "description": "-25 Armour",
+                  "icon": "vanilla3/skins/default/icon_stat_armour"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "unit_ability": {
+          "key": "wh3_main_unit_passive_single_entity",
+          "icon_name": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+          "overpower_option": "",
+          "type": {
+            "key": "wh_type_hex",
+            "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_hex",
+            "onscreen_name": "Hex"
+          },
+          "is_hidden_in_ui": false,
+          "onscreen_name": "Wounds",
+          "effect_range": 0,
+          "target_enemies": false,
+          "target_friends": false,
+          "target_ground": false,
+          "target_self": false,
+          "target_intercept_range": 0,
+          "phases": [
+            {
+              "icon": "vanilla3/battle_ui/ability_icons/wh3_main_unit_passive_single_entity",
+              "order": 1,
+              "target_enemies": false,
+              "target_self": true,
+              "target_friends": false,
+              "duration": -1,
+              "effect_type": "negative",
+              "onscreen_name": "Wounded!",
+              "is_hidden_in_ui": false,
+              "stat_effects": [
+                {
+                  "value": 0.8,
+                  "stat": "scalar_speed",
+                  "how": "mult",
+                  "description": "x0.8 Speed",
+                  "icon": "vanilla3/skins/default/icon_stat_speed"
+                },
+                {
+                  "value": 0.8,
+                  "stat": "stat_melee_damage_base",
+                  "how": "mult",
+                  "description": "x0.8 Base Weapon Damage",
+                  "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                },
+                {
+                  "value": 1.1,
+                  "stat": "scalar_miscast_chance",
+                  "how": "mult",
+                  "description": "x1.1 Miscast Chance",
+                  "icon": "vanilla3/skins/default/icon_stat_miscast"
+                },
+                {
+                  "value": 0.8,
+                  "stat": "stat_melee_damage_ap",
+                  "how": "mult",
+                  "description": "x0.8 Armour-Piercing Weapon Damage",
+                  "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                },
+                {
+                  "value": -20,
+                  "stat": "stat_reloading",
+                  "how": "add",
+                  "description": "-20 Reload Skill",
+                  "icon": "vanilla3/skins/default/icon_stat_reload_time"
+                }
+              ]
+            }
+          ]
+        }
       }
     ]
   },
@@ -2407,700 +4081,6 @@
       ]
     },
     {
-      "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_innate_01",
-      "image_path": "vanilla3/campaign_ui/skills/trait_personality",
-      "character_skill_key": "wh2_main_skill_innate_all_aggressive",
-      "tier": 0,
-      "indent": 6,
-      "points_on_creation": 0,
-      "required_num_parents": 0,
-      "visible_in_ui": false,
-      "is_background_skill": true,
-      "localised_name": "Aggressive",
-      "localised_description": "If you're gonna die, you may as well die with your boots on.",
-      "levels": [
-        {
-          "effects": [
-            {
-              "description": "Melee attack: +10",
-              "key": "wh_main_effect_character_stat_melee_attack",
-              "icon": "vanilla3/campaign_ui/effect_bundles/melee_character"
-            },
-            {
-              "description": "Melee defence: -5",
-              "key": "wh_main_effect_character_stat_melee_defence",
-              "icon": "vanilla3/campaign_ui/effect_bundles/defence_character"
-            },
-            {
-              "description": "Weapon strength: +10%",
-              "key": "wh_main_effect_character_stat_weapon_strength",
-              "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
-            },
-            {
-              "description": "Charge bonus: +25",
-              "key": "wh_main_effect_character_stat_charge_bonus_add",
-              "icon": "vanilla3/campaign_ui/effect_bundles/charge_character"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_innate_02",
-      "image_path": "vanilla3/campaign_ui/skills/trait_personality",
-      "character_skill_key": "wh2_main_skill_innate_all_fleet_footed",
-      "tier": 1,
-      "indent": 6,
-      "points_on_creation": 0,
-      "required_num_parents": 0,
-      "visible_in_ui": false,
-      "is_background_skill": true,
-      "localised_name": "Fleet-Footed",
-      "localised_description": "Being fleet of foot is useful in a fight… or when trying to get away afterwards!",
-      "levels": [
-        {
-          "effects": [
-            {
-              "description": "Speed: +40%",
-              "key": "wh_main_effect_character_stat_speed",
-              "icon": "vanilla3/campaign_ui/effect_bundles/battle_movement_character"
-            },
-            {
-              "description": "Attribute: Strider",
-              "key": "wh_main_effect_attribute_enable_strider",
-              "icon": "sfo3/campaign_ui/effect_bundles/attribute_ignore_forest_penalties",
-              "related_attributes": [
-                {
-                  "key": "strider",
-                  "description": " Strider",
-                  "bullet_text": "Speed and combat penalties caused by terrain are ignored by this unit.",
-                  "icon": "sfo3/battle_ui/ability_icons/strider"
-                }
-              ]
-            },
-            {
-              "description": "Passive ability: \"Wayfarer\"",
-              "key": "wh2_dlc17_effect_ability_enable_wayfarer",
-              "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
-              "related_abilities": [
-                {
-                  "effect": "wh2_dlc17_effect_ability_enable_wayfarer",
-                  "bonus_value_id": "enable",
-                  "unit_ability": {
-                    "key": "wh2_dlc17_unit_passive_wayfarer",
-                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc17_unit_passive_fast_mover",
-                    "overpower_option": "",
-                    "type": {
-                      "key": "wh_type_augment",
-                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
-                      "onscreen_name": "Augment"
-                    },
-                    "is_hidden_in_ui": false,
-                    "onscreen_name": "Wayfarer",
-                    "effect_range": 0,
-                    "target_enemies": false,
-                    "target_friends": false,
-                    "target_ground": false,
-                    "target_self": false,
-                    "target_intercept_range": 0,
-                    "phases": [
-                      {
-                        "icon": "wh2_dlc17_unit_passive_wayfarer",
-                        "order": 1,
-                        "target_enemies": false,
-                        "target_self": true,
-                        "target_friends": false,
-                        "duration": -1,
-                        "effect_type": "positive",
-                        "is_hidden_in_ui": false,
-                        "stat_effects": [
-                          {
-                            "value": 3,
-                            "stat": "scalar_entity_acceleration_modifier",
-                            "how": "mult",
-                            "description": "x3 Acceleration",
-                            "icon": "vanilla3/skins/default/icon_stat_speed"
-                          },
-                          {
-                            "value": 3,
-                            "stat": "scalar_entity_deceleration_modifier",
-                            "how": "mult",
-                            "description": "x3 Deceleration",
-                            "icon": "vanilla3/skins/default/icon_stat_speed"
-                          }
-                        ],
-                        "attributes": [
-                          {
-                            "key": "strider",
-                            "description": " Strider",
-                            "bullet_text": "Speed and combat penalties caused by terrain are ignored by this unit.",
-                            "icon": "sfo3/battle_ui/ability_icons/strider"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_innate_03",
-      "image_path": "vanilla3/campaign_ui/skills/trait_personality",
-      "character_skill_key": "wh2_main_skill_innate_all_strong",
-      "tier": 2,
-      "indent": 6,
-      "points_on_creation": 0,
-      "required_num_parents": 0,
-      "visible_in_ui": false,
-      "is_background_skill": true,
-      "localised_name": "Strong",
-      "localised_description": "Well built, robust. Powerful.",
-      "levels": [
-        {
-          "effects": [
-            {
-              "description": "Armour: +10",
-              "key": "wh_main_effect_character_stat_armour",
-              "icon": "vanilla3/campaign_ui/effect_bundles/armour_character"
-            },
-            {
-              "description": "Melee attack: +5",
-              "key": "wh_main_effect_character_stat_melee_attack",
-              "icon": "vanilla3/campaign_ui/effect_bundles/melee_character"
-            },
-            {
-              "description": "Weapon strength: +10%",
-              "key": "wh_main_effect_character_stat_weapon_strength",
-              "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_innate_04",
-      "image_path": "vanilla3/campaign_ui/skills/trait_personality",
-      "character_skill_key": "wh2_main_skill_innate_all_tough",
-      "tier": 3,
-      "indent": 6,
-      "points_on_creation": 0,
-      "required_num_parents": 0,
-      "visible_in_ui": false,
-      "is_background_skill": true,
-      "localised_name": "Tough",
-      "localised_description": "Rugged, resistant, and almost unbreakable, this being can and will take on all comers.",
-      "levels": [
-        {
-          "effects": [
-            {
-              "description": "Hit points: +10%",
-              "key": "wh_main_effect_character_stat_unit_health",
-              "icon": "vanilla3/campaign_ui/effect_bundles/health_character"
-            },
-            {
-              "description": "Armour: +25",
-              "key": "wh_main_effect_character_stat_armour",
-              "icon": "vanilla3/campaign_ui/effect_bundles/armour_character"
-            },
-            {
-              "description": "Melee defence: +5",
-              "key": "wh_main_effect_character_stat_melee_defence",
-              "icon": "vanilla3/campaign_ui/effect_bundles/defence_character"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_innate_05",
-      "image_path": "vanilla3/campaign_ui/skills/trait_personality",
-      "character_skill_key": "wh2_main_skill_innate_all_knowledgeable",
-      "tier": 4,
-      "indent": 6,
-      "points_on_creation": 0,
-      "required_num_parents": 0,
-      "visible_in_ui": false,
-      "is_background_skill": true,
-      "localised_name": "Knowledgeable",
-      "localised_description": "What this being doesn't know probably isn't worth knowing, so deep is their interest in the world and its ways.",
-      "levels": [
-        {
-          "effects": [
-            {
-              "description": "Character experience gain: +25%",
-              "key": "wh3_main_effect_character_campaign_experience_mod",
-              "icon": "vanilla3/campaign_ui/effect_bundles/experience"
-            },
-            {
-              "description": "Magic item drop chance from battle: +15%",
-              "key": "wh_main_effect_character_mod_ancillary_drop",
-              "icon": "vanilla3/campaign_ui/effect_bundles/item_ability"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_innate_06",
-      "image_path": "vanilla3/campaign_ui/skills/trait_personality",
-      "character_skill_key": "wh2_main_skill_innate_all_cunning",
-      "tier": 5,
-      "indent": 6,
-      "points_on_creation": 0,
-      "required_num_parents": 0,
-      "visible_in_ui": false,
-      "is_background_skill": true,
-      "localised_name": "Cunning",
-      "localised_description": "Deceit is a perfectly acceptable means of attack.",
-      "levels": [
-        {
-          "effects": [
-            {
-              "description": "Ambush success chance: +20%\n\t(own armies in region)",
-              "key": "wh_main_effect_force_army_campaign_ambush_attack_success_chance",
-              "icon": "vanilla3/campaign_ui/effect_bundles/icon_effects_ambush"
-            },
-            {
-              "description": "Enables poison attacks",
-              "key": "wh_main_effect_character_stat_enable_poison_attacks",
-              "icon": "vanilla3/campaign_ui/effect_bundles/phase_posion",
-              "related_phases": [
-                {
-                  "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_contact_poison",
-                  "order": 0,
-                  "target_enemies": true,
-                  "target_self": false,
-                  "target_friends": false,
-                  "duration": 10,
-                  "effect_type": "negative",
-                  "onscreen_name": "Poison!",
-                  "is_hidden_in_ui": false,
-                  "stat_effects": [
-                    {
-                      "value": 0.8,
-                      "stat": "scalar_missile_damage_ap",
-                      "how": "mult",
-                      "description": "x0.8 Armour-Piercing Missile Damage",
-                      "icon": "vanilla3/skins/default/modifier_icon_armour_piercing_ranged"
-                    },
-                    {
-                      "value": 0.8,
-                      "stat": "scalar_missile_damage_base",
-                      "how": "mult",
-                      "description": "x0.8 Base Missile Damage",
-                      "icon": "vanilla3/skins/default/icon_stat_ranged_damage_base"
-                    },
-                    {
-                      "value": 0.8,
-                      "stat": "scalar_speed",
-                      "how": "mult",
-                      "description": "x0.8 Speed",
-                      "icon": "vanilla3/skins/default/icon_stat_speed"
-                    },
-                    {
-                      "value": 0.8,
-                      "stat": "stat_melee_damage_base",
-                      "how": "mult",
-                      "description": "x0.8 Base Weapon Damage",
-                      "icon": "vanilla3/skins/default/icon_stat_damage_base"
-                    },
-                    {
-                      "value": 0.8,
-                      "stat": "stat_melee_damage_ap",
-                      "how": "mult",
-                      "description": "x0.8 Armour-Piercing Weapon Damage",
-                      "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "description": "Melee defence: +10",
-              "key": "wh_main_effect_character_stat_melee_defence",
-              "icon": "vanilla3/campaign_ui/effect_bundles/defence_character"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_innate_07",
-      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
-      "character_skill_key": "wh2_dlc09_skill_innate_tmb_master_of_ceremony",
-      "tier": 6,
-      "indent": 6,
-      "points_on_creation": 0,
-      "required_num_parents": 0,
-      "visible_in_ui": false,
-      "is_background_skill": true,
-      "localised_name": "Master of Ceremony",
-      "localised_description": "\"Revered One, Venerable One, Lord of Secrets, High Priest of the Temple of Years…\"",
-      "subculture": "wh2_dlc09_sc_tmb_tomb_kings",
-      "levels": [
-        {
-          "effects": [
-            {
-              "description": "Corruption: -2\n\t(local province)",
-              "key": "wh3_main_effect_corruption_reduction_characters",
-              "icon": "vanilla3/campaign_ui/effect_bundles/corruption"
-            },
-            {
-              "description": "Spell resistance: 35%",
-              "key": "wh_main_effect_character_stat_magic_resistance",
-              "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
-            },
-            {
-              "description": "Bound spell: \"Banishment\"",
-              "key": "wh2_main_effect_ability_enable_bound_slann_2",
-              "icon": "vanilla3/campaign_ui/effect_bundles/item_ability",
-              "related_abilities": [
-                {
-                  "effect": "wh2_main_effect_ability_enable_bound_slann_2",
-                  "bonus_value_id": "enable",
-                  "unit_ability": {
-                    "key": "wh_dlc04_spell_bound_banishment",
-                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_spell_light_banishment",
-                    "overpower_option": "",
-                    "type": {
-                      "key": "wh_type_vortex",
-                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_vortex",
-                      "onscreen_name": "Vortex"
-                    },
-                    "is_hidden_in_ui": false,
-                    "onscreen_name": "Banishment",
-                    "active_time": 15,
-                    "effect_range": 0,
-                    "num_uses": 2,
-                    "recharge_time": 180,
-                    "target_enemies": true,
-                    "target_friends": false,
-                    "target_ground": true,
-                    "target_self": false,
-                    "target_intercept_range": 150,
-                    "wind_up_time": 5,
-                    "target_if": [
-                      "Not on or below a platform"
-                    ],
-                    "ui_effects": [
-                      {
-                        "key": "wh2_main_spell_huge_vortex",
-                        "localised_text": "Huge, randomly-moving area of effect",
-                        "effect_state": "positive"
-                      },
-                      {
-                        "key": "wh_main_all_strong_against_units",
-                        "localised_text": "Strong vs multiple units",
-                        "effect_state": "positive"
-                      }
-                    ],
-                    "vortex": {
-                      "vortex_key": "wh2_main_bound_banishment",
-                      "duration": 15,
-                      "damage": 0,
-                      "damage_ap": 10,
-                      "goal_radius": 15,
-                      "movement_speed": 1.5,
-                      "delay": 0,
-                      "affects_allies": true,
-                      "is_magical": true,
-                      "contact_effect": {
-                        "icon": "sfo3/battle_ui/ability_icons/wh_main_unit_contact_vortex_blind",
-                        "order": 1,
-                        "target_enemies": true,
-                        "target_self": false,
-                        "target_friends": true,
-                        "duration": 30,
-                        "effect_type": "negative",
-                        "onscreen_name": "Vortex",
-                        "is_hidden_in_ui": false,
-                        "max_damaged_entities": 5,
-                        "stat_effects": [
-                          {
-                            "value": -5,
-                            "stat": "stat_melee_defence",
-                            "how": "add",
-                            "description": "-5 Melee Defence",
-                            "icon": "vanilla3/skins/default/icon_stat_defence"
-                          },
-                          {
-                            "value": -25,
-                            "stat": "stat_accuracy",
-                            "how": "add",
-                            "description": "-25 Accuracy",
-                            "icon": "vanilla3/skins/default/icon_stat_range"
-                          }
-                        ]
-                      }
-                    }
-                  }
-                }
-              ]
-            },
-            {
-              "description": "Spell resistance: 10% for all units (Rank 7 and above)\n\t(all units in army)",
-              "key": "wh_effect_all_elite_res_magic",
-              "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_innate_08",
-      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
-      "character_skill_key": "wh2_dlc09_skill_innate_tmb_wise",
-      "tier": 7,
-      "indent": 6,
-      "points_on_creation": 0,
-      "required_num_parents": 0,
-      "visible_in_ui": false,
-      "is_background_skill": true,
-      "localised_name": "Wise",
-      "localised_description": "Benevolent Tahoth imparts sacred knowledge and timeless wisdom to his people.",
-      "levels": [
-        {
-          "effects": [
-            {
-              "description": "Canopic Jars generated: 5 per turn",
-              "key": "wh2_dlc09_pooled_resource_canopic_jars_characters",
-              "icon": "vanilla3/campaign_ui/effect_bundles/canopic_jars"
-            },
-            {
-              "description": "Character experience gain: +20%\n\t(accompanying Lord)",
-              "key": "wh3_main_effect_character_campaign_experience_mod",
-              "icon": "vanilla3/campaign_ui/effect_bundles/experience"
-            },
-            {
-              "description": "Character experience gain per turn: +100",
-              "key": "wh3_main_effect_character_experience_per_turn",
-              "icon": "vanilla3/campaign_ui/effect_bundles/experience"
-            },
-            {
-              "description": "Recruit rank: +1 for all units\n\t(Hero's army)",
-              "key": "wh_main_effect_force_all_campaign_experience_base_all",
-              "icon": "vanilla3/campaign_ui/effect_bundles/experience"
-            },
-            {
-              "description": "Canopic Jars gained post-battle +5%\n\t(Hero's army)",
-              "key": "wh3_main_effect_post_battle_canopic_jars",
-              "icon": "vanilla3/campaign_ui/effect_bundles/canopic_jars"
-            },
-            {
-              "description": "Unit experience gain: +10%\n\t(Hero's army)",
-              "key": "wh3_dlc20_effect_xp_gain_all_units",
-              "icon": "vanilla3/campaign_ui/effect_bundles/experience"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_innate_09",
-      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
-      "character_skill_key": "wh2_dlc09_skill_innate_tmb_wrathful",
-      "tier": 8,
-      "indent": 6,
-      "points_on_creation": 0,
-      "required_num_parents": 0,
-      "visible_in_ui": false,
-      "is_background_skill": true,
-      "localised_name": "Wrathful",
-      "localised_description": "The Tomb Kings and their servants feel Khsar's wrath coursing through their Unliving veins.",
-      "levels": [
-        {
-          "effects": [
-            {
-              "description": "Weapon strength: +15%",
-              "key": "wh_main_effect_character_stat_weapon_strength",
-              "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
-            },
-            {
-              "description": "Bonus vs Infantry: +10",
-              "key": "wh_main_effect_character_stat_bonus_vs_infantry",
-              "icon": "vanilla3/campaign_ui/effect_bundles/bonus_vs_small_character"
-            },
-            {
-              "description": "Charge bonus: +10% for all units (Rank 7 and above)\n\t(all units in army)",
-              "key": "wh_effect_all_elite_charge_bonus",
-              "icon": "vanilla3/campaign_ui/effect_bundles/charge"
-            },
-            {
-              "description": "Attribute: Unyielding Assault",
-              "key": "wh3_main_effect_attribute_unyielding_assault",
-              "icon": "sfo3/campaign_ui/effect_bundles/attribute_unyielding_assault",
-              "related_attributes": [
-                {
-                  "key": "unyielding_assault",
-                  "description": "Unyielding Assault",
-                  "bullet_text": "This unit can never have its Melee Attack reduced during battle.",
-                  "icon": "sfo3/campaign_ui/effect_bundles/attribute_unyielding_assault"
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_innate_10",
-      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
-      "character_skill_key": "wh2_dlc09_skill_innate_tmb_eternal",
-      "tier": 9,
-      "indent": 6,
-      "points_on_creation": 0,
-      "required_num_parents": 0,
-      "visible_in_ui": false,
-      "is_background_skill": true,
-      "localised_name": "Eternal",
-      "localised_description": "Time itself cannot harm those who have defied death.",
-      "levels": [
-        {
-          "effects": [
-            {
-              "description": "Wound recovery time: -1 turns",
-              "key": "wh_main_effect_character_wound_recovery_time_mod",
-              "icon": "vanilla3/campaign_ui/effect_bundles/wound_time"
-            },
-            {
-              "description": "Physical resistance: 10%",
-              "key": "wh_main_effect_character_stat_physical_resistance",
-              "icon": "sfo3/campaign_ui/effect_bundles/resistance_physical"
-            },
-            {
-              "description": "Armour: +5 for all units (Rank 7 and above)\n\t(all units in army)",
-              "key": "wh_effect_all_elite_armour",
-              "icon": "vanilla3/campaign_ui/effect_bundles/armour"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_innate_11",
-      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
-      "character_skill_key": "wh2_dlc09_skill_innate_tmb_proficient_caster",
-      "tier": 10,
-      "indent": 6,
-      "points_on_creation": 0,
-      "required_num_parents": 0,
-      "visible_in_ui": false,
-      "is_background_skill": true,
-      "localised_name": "Proficient Caster",
-      "localised_description": "There are many perfectly-uttered litanies and precise incantations required to draw forth spirits from the Realm of Souls. This one knows them all. ",
-      "levels": [
-        {
-          "effects": [
-            {
-              "description": "Targeting range: +15% for spells",
-              "key": "wh3_main_effect_spell_targeting_range_all",
-              "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
-            },
-            {
-              "description": "Winds of Magic power reserve: +1 per turn",
-              "key": "wh3_main_effect_winds_of_magic_character",
-              "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
-            },
-            {
-              "description": "Spell resistance: 20%\n\t(accompanying Lord)",
-              "key": "wh_main_effect_character_stat_magic_resistance",
-              "icon": "sfo3/campaign_ui/effect_bundles/resistance_magic"
-            },
-            {
-              "description": "Miscast base chance: -10%",
-              "key": "wh_main_effect_character_stat_miscast",
-              "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
-            },
-            {
-              "description": "Passive ability: \"Greater Magic Bond\"",
-              "key": "wh_effect_enable_wh_passive_magic_buff",
-              "icon": "vanilla3/campaign_ui/effect_bundles/magic_cooldown_character",
-              "related_abilities": [
-                {
-                  "effect": "wh_effect_enable_wh_passive_magic_buff",
-                  "bonus_value_id": "enable",
-                  "unit_ability": {
-                    "key": "wh_passive_magic_buff",
-                    "icon_name": "sfo3/battle_ui/ability_icons/wh_passive_magic_buff_character",
-                    "overpower_option": "",
-                    "type": {
-                      "key": "wh_type_augment_of_the_winds",
-                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment_of_the_winds",
-                      "onscreen_name": "Augment of the Winds"
-                    },
-                    "is_hidden_in_ui": false,
-                    "onscreen_name": "Greater Magic Bond",
-                    "effect_range": 0,
-                    "target_enemies": false,
-                    "target_friends": false,
-                    "target_ground": false,
-                    "target_self": false,
-                    "target_intercept_range": 0,
-                    "enabled_if": [
-                      "Leadership is higher than broken"
-                    ],
-                    "phases": [
-                      {
-                        "icon": "wh_passive_magic_buff",
-                        "order": 1,
-                        "target_enemies": false,
-                        "target_self": true,
-                        "target_friends": false,
-                        "duration": -1,
-                        "effect_type": "positive",
-                        "onscreen_name": "Greater Magic Bond",
-                        "is_hidden_in_ui": false,
-                        "mana_max_depletion_mod": 0.05,
-                        "mana_regen_mod": 0.25
-                      }
-                    ]
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_innate_12",
-      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
-      "character_skill_key": "wh2_dlc09_skill_innate_tmb_channeller",
-      "tier": 11,
-      "indent": 6,
-      "points_on_creation": 0,
-      "required_num_parents": 0,
-      "visible_in_ui": false,
-      "is_background_skill": true,
-      "localised_name": "Channeller",
-      "localised_description": "This Liche Priest is so powerful he can tap energy directly from the Realm of Souls and direct it at will.",
-      "levels": [
-        {
-          "effects": [
-            {
-              "description": "Spell intensity: +10%",
-              "key": "wh3_main_effect_spell_mastery",
-              "icon": "vanilla3/campaign_ui/effect_bundles/wizard"
-            },
-            {
-              "description": "Winds of Magic power reserve capacity: +10",
-              "key": "wh3_main_effect_winds_of_magic_pool_cap",
-              "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
-            },
-            {
-              "description": "Leadership: +5 for all units (Rank 7 and above)\n\t(all units in army)",
-              "key": "wh_effect_all_elite_morale",
-              "icon": "vanilla3/campaign_ui/effect_bundles/morale"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "key": "wh3_dlc29_skill_node_tmb_liche_priest_undeath_magic_dummy",
       "image_path": "vanilla3/campaign_ui/skills/battle_attack",
       "character_skill_key": "wh3_dlc29_skill_nag_magic_undeath_dummy_morkharn_breath_of_darkness",
@@ -3134,11 +4114,12 @@
                     },
                     "is_hidden_in_ui": false,
                     "onscreen_name": "Breath of Darkness",
-                    "active_time": 14,
+                    "active_time": 30,
                     "effect_range": 0,
-                    "mana_cost": 7,
+                    "mana_cost": 8,
+                    "miscast_chance": 0.25,
                     "num_effected_friendly_units": 1,
-                    "recharge_time": 31,
+                    "recharge_time": 30,
                     "target_enemies": false,
                     "target_friends": true,
                     "target_ground": false,
@@ -3149,6 +4130,23 @@
                       "Hit point replenishment cap not reached",
                       "Undead"
                     ],
+                    "ui_effects": [
+                      {
+                        "key": "wh_heal_total_15",
+                        "localised_text": "Restores up to 15% Hit Points",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh_main_all_resurrect",
+                        "localised_text": "Resurrects dead combatants",
+                        "effect_state": "positive"
+                      },
+                      {
+                        "key": "wh_main_all_resurrect_hp",
+                        "localised_text": "Heals injured before resurrecting",
+                        "effect_state": "positive"
+                      }
+                    ],
                     "phases": [
                       {
                         "icon": "vanilla3/battle_ui/ability_icons/wh3_dlc29_spell_undeath_morkharn_breath_of_darkness",
@@ -3156,11 +4154,11 @@
                         "target_enemies": false,
                         "target_self": true,
                         "target_friends": true,
-                        "duration": 14,
+                        "duration": 30,
                         "effect_type": "positive",
                         "is_hidden_in_ui": false,
                         "fatigue_change_ratio": -0.01,
-                        "heal_amount": 0.008,
+                        "heal_amount": 0.005,
                         "hp_change_frequency": 1,
                         "resurrect": true
                       }
@@ -3170,6 +4168,925 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "key": "tmb_skill_trait_liche_1",
+      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
+      "character_skill_key": "tmb_skill_trait_liche_1",
+      "tier": 1,
+      "indent": 25,
+      "points_on_creation": 0,
+      "required_num_parents": 0,
+      "visible_in_ui": true,
+      "is_background_skill": true,
+      "localised_name": "Mortuary Cultist",
+      "localised_description": "Their fragile physical forms bely the powerful magics they wield.",
+      "levels": [
+        {
+          "effects": [
+            {
+              "description": "Cooldown: -25% to all spells",
+              "key": "wh2_dlc12_effect_magic_cooldown_all_lores",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_cooldown"
+            },
+            {
+              "description": "Winds of Magic power reserve capacity: +10",
+              "key": "wh3_main_effect_winds_of_magic_pool_cap",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tmb_skill_trait_liche_2",
+      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
+      "character_skill_key": "tmb_skill_trait_liche_2",
+      "tier": 2,
+      "indent": 25,
+      "points_on_creation": 0,
+      "required_num_parents": 0,
+      "visible_in_ui": true,
+      "is_background_skill": true,
+      "localised_name": "Penitent",
+      "localised_description": "Their fragile physical forms bely the powerful magics they wield.",
+      "levels": [
+        {
+          "effects": [
+            {
+              "description": "Casualty replenishment rate: +4%\n\t(Hero's army)",
+              "key": "wh_main_effect_force_all_campaign_replenishment_rate",
+              "icon": "vanilla3/campaign_ui/effect_bundles/replenishment"
+            },
+            {
+              "description": "Passive ability: \"Evasion\"\n\t(accompanying Lord)",
+              "key": "wh_main_effect_ability_enable_evasion",
+              "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+              "related_abilities": [
+                {
+                  "effect": "wh_main_effect_ability_enable_evasion",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_main_character_passive_evasion",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_character_passive_evasion",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Evasion",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Losing melee combat"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_character_passive_evasion",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 1.2,
+                            "stat": "scalar_speed",
+                            "how": "mult",
+                            "description": "x1.2 Speed",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 1.4,
+                            "stat": "scalar_entity_acceleration_modifier",
+                            "how": "mult",
+                            "description": "x1.4 Acceleration",
+                            "icon": "vanilla3/skins/default/icon_stat_speed"
+                          },
+                          {
+                            "value": 10,
+                            "stat": "stat_melee_defence",
+                            "how": "add",
+                            "description": "+10 Melee Defence",
+                            "icon": "vanilla3/skins/default/icon_stat_defence"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tmb_skill_trait_liche_3",
+      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
+      "character_skill_key": "tmb_skill_trait_liche_3",
+      "tier": 3,
+      "indent": 25,
+      "points_on_creation": 0,
+      "required_num_parents": 0,
+      "visible_in_ui": true,
+      "is_background_skill": true,
+      "localised_name": "Advisor",
+      "localised_description": "Their fragile physical forms bely the powerful magics they wield.",
+      "levels": [
+        {
+          "effects": [
+            {
+              "description": "Targeting range: +50% for spells",
+              "key": "wh3_main_effect_spell_targeting_range_all",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_character"
+            },
+            {
+              "description": "Campaign line of sight: +25%",
+              "key": "wh_main_effect_agent_field_line_of_sight_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/agent"
+            },
+            {
+              "description": "Passive ability: \"Frenzy\"\n\t(accompanying Lord)",
+              "key": "wh_dlc08_effect_ability_enable_frenzy",
+              "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+              "related_abilities": [
+                {
+                  "effect": "wh_dlc08_effect_ability_enable_frenzy",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_main_unit_passive_frenzy",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_frenzy",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Frenzy",
+                    "effect_range": 0,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "enabled_if": [
+                      "Leadership is higher than 50% of base"
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_unit_passive_frenzy",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": -1,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 1.1,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x1.1 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 10,
+                            "stat": "stat_melee_attack",
+                            "how": "add",
+                            "description": "+10 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          },
+                          {
+                            "value": 5,
+                            "stat": "stat_charge_bonus",
+                            "how": "add",
+                            "description": "+5 Charge Bonus",
+                            "icon": "vanilla3/skins/default/icon_stat_charge_bonus"
+                          },
+                          {
+                            "value": 1.1,
+                            "stat": "stat_melee_damage_ap",
+                            "how": "mult",
+                            "description": "x1.1 Armour-Piercing Weapon Damage",
+                            "icon": "vanilla3/skins/default/modifier_icon_armour_piercing"
+                          }
+                        ],
+                        "attributes": [
+                          {
+                            "key": "immune_to_psychology",
+                            "description": " Immune to Psychology",
+                            "bullet_text": "The unit is immune to psychological attacks (Fear & Terror).",
+                            "icon": "sfo3/campaign_ui/effect_bundles/attribute_immune_to_psychology"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tmb_skill_trait_liche_4",
+      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
+      "character_skill_key": "tmb_skill_trait_liche_4",
+      "tier": 4,
+      "indent": 25,
+      "points_on_creation": 0,
+      "required_num_parents": 0,
+      "visible_in_ui": true,
+      "is_background_skill": true,
+      "localised_name": "Custodian",
+      "localised_description": "Their fragile physical forms bely the powerful magics they wield.",
+      "levels": [
+        {
+          "effects": [
+            {
+              "description": "Chance of a plague spreading: -25%\n\t(Hero's army)",
+              "key": "wh2_main_effect_plague_infectivity_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/plague"
+            },
+            {
+              "description": "Ability: \"Potion of Healing\"\n\t(accompanying Lord)",
+              "key": "wh_main_effect_ability_enable_potion_of_healing",
+              "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+              "related_abilities": [
+                {
+                  "effect": "wh_main_effect_ability_enable_potion_of_healing",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh_main_item_abilities_potion_of_healing",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_item_abilities_potion_of_healing",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_regeneration",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_regeneration",
+                      "onscreen_name": "Regeneration"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Potion of Healing",
+                    "active_time": 60,
+                    "effect_range": 0,
+                    "num_uses": 1,
+                    "target_enemies": false,
+                    "target_friends": false,
+                    "target_ground": false,
+                    "target_self": false,
+                    "target_intercept_range": 0,
+                    "ui_effects": [
+                      {
+                        "key": "wh_heal_total_30",
+                        "localised_text": "Restores up to 30% Hit Points",
+                        "effect_state": "positive"
+                      }
+                    ],
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh_main_item_abilities_potion_of_healing",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": false,
+                        "duration": 60,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "heal_amount": 0.005,
+                        "hp_change_frequency": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "description": "Corruption: -2\n\t(local province)",
+              "key": "wh3_main_effect_corruption_reduction_characters",
+              "icon": "vanilla3/campaign_ui/effect_bundles/corruption"
+            },
+            {
+              "description": "Ability: \"Elixir of Might\"",
+              "key": "wh2_dlc09_effect_ability_enable_elixir_of_might",
+              "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+              "related_abilities": [
+                {
+                  "effect": "wh2_dlc09_effect_ability_enable_elixir_of_might",
+                  "bonus_value_id": "enable",
+                  "unit_ability": {
+                    "key": "wh2_dlc09_item_abilities_elixir_of_might",
+                    "icon_name": "vanilla3/battle_ui/ability_icons/wh2_dlc09_item_abilities_elixir_of_might",
+                    "overpower_option": "",
+                    "type": {
+                      "key": "wh_type_augment",
+                      "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_augment",
+                      "onscreen_name": "Augment"
+                    },
+                    "is_hidden_in_ui": false,
+                    "onscreen_name": "Elixir of Might",
+                    "active_time": 45,
+                    "effect_range": 0,
+                    "num_uses": 1,
+                    "target_enemies": false,
+                    "target_friends": true,
+                    "target_ground": false,
+                    "target_self": true,
+                    "target_intercept_range": 100,
+                    "phases": [
+                      {
+                        "icon": "vanilla3/battle_ui/ability_icons/wh2_dlc09_item_abilities_elixir_of_might",
+                        "order": 1,
+                        "target_enemies": false,
+                        "target_self": true,
+                        "target_friends": true,
+                        "duration": 45,
+                        "effect_type": "positive",
+                        "is_hidden_in_ui": false,
+                        "stat_effects": [
+                          {
+                            "value": 1.5,
+                            "stat": "stat_melee_damage_base",
+                            "how": "mult",
+                            "description": "x1.5 Base Weapon Damage",
+                            "icon": "vanilla3/skins/default/icon_stat_damage_base"
+                          },
+                          {
+                            "value": 25,
+                            "stat": "stat_melee_attack",
+                            "how": "add",
+                            "description": "+25 Melee Attack",
+                            "icon": "vanilla3/skins/default/icon_stat_attack"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tmb_skill_trait_liche_5",
+      "image_path": "vanilla3/campaign_ui/skills/trait_tomb_kings",
+      "character_skill_key": "tmb_skill_trait_liche_5",
+      "tier": 5,
+      "indent": 25,
+      "points_on_creation": 0,
+      "required_num_parents": 0,
+      "visible_in_ui": true,
+      "is_background_skill": true,
+      "localised_name": "Wise",
+      "localised_description": "Their fragile physical forms bely the powerful magics they wield.",
+      "levels": [
+        {
+          "effects": [
+            {
+              "description": "Canopic Jars generated: 5 per turn",
+              "key": "wh2_dlc09_pooled_resource_canopic_jars_characters",
+              "icon": "vanilla3/campaign_ui/effect_bundles/canopic_jars"
+            },
+            {
+              "description": "Winds of Magic power reserve: +2 per turn",
+              "key": "wh3_main_effect_winds_of_magic_character",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+            },
+            {
+              "description": "Chance of Winds of Magic increasing in strength when changing: +25%\n\t(local province)",
+              "key": "wh3_main_effect_winds_of_magic_increase_chance_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/magic_campaign"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "wh_skill_automated_movement",
+      "image_path": "vanilla3/campaign_ui/skills/campaign_movement",
+      "character_skill_key": "wh_skill_automated_movement",
+      "tier": 50,
+      "indent": 50,
+      "points_on_creation": 1,
+      "required_num_parents": 0,
+      "visible_in_ui": false,
+      "is_background_skill": false,
+      "localised_name": "",
+      "localised_description": "",
+      "levels": [
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +1%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ]
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +2%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 2
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +3%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 3
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +4%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 4
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +5%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 5
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +6%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 6
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +7%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 7
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +8%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 8
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +9%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 9
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +10%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 10
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +11%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 11
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +12%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 12
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +13%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 13
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +14%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 14
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +15%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 15
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +16%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 16
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +17%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 17
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +18%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 18
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +19%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 19
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +20%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 20
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +21%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 21
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +22%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 22
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +23%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 23
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +24%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 24
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +25%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 25
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +26%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 26
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +27%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 27
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +28%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 28
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +29%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 29
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +30%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 30
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +31%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 31
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +32%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 32
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +33%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 33
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +34%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 34
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +35%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 35
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +36%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 36
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +37%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 37
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +38%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 38
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +39%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 39
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +40%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 40
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +41%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 41
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +42%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 42
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +43%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 43
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +44%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 44
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +45%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 45
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +46%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 46
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +47%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 47
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +48%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 48
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +49%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 49
+        },
+        {
+          "effects": [
+            {
+              "description": "Campaign movement range: +50%\n\t(based on character rank)",
+              "key": "wh_main_effect_agent_movement_range_mod",
+              "icon": "vanilla3/campaign_ui/effect_bundles/campaign_movement"
+            }
+          ],
+          "auto_unlock_at_rank": 50
         }
       ]
     }

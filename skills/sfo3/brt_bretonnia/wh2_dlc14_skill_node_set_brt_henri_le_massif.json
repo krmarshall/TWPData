@@ -887,12 +887,12 @@
           {
             "effects": [
               {
-                "description": "Weapon strength: +10% for Mounted Yeomen, Knights Errant, Knights of the Realm, Questing Knights, Grail Knights, and Grail Guardians units\n\t(Hero's army)",
+                "description": "Weapon strength: +10% for Mounted Yeomen, Knights Errant, Knights of the Realm, Questing Knights, Grail Knights, and Grail Guardians units\n\t(own armies in province)",
                 "key": "wh2_dlc11_effect_force_stat_weapon_strength_brt_mounted_yeomen_grail_knights_grail_guardians_knights_errant_knights_of_the_realm_questing_knights",
                 "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage"
               },
               {
-                "description": "Charge bonus: +10 for Mounted Yeomen, Knights Errant, Knights of the Realm, Questing Knights, Grail Knights, and Grail Guardians units\n\t(Hero's army)",
+                "description": "Charge bonus: +10 for Mounted Yeomen, Knights Errant, Knights of the Realm, Questing Knights, Grail Knights, and Grail Guardians units\n\t(own armies in province)",
                 "key": "wh2_dlc11_effect_force_stat_charge_bonus_add_brt_mounted_yeomen_grail_knights_grail_guardians_knights_errant_knights_of_the_realm_questing_knights",
                 "icon": "vanilla3/campaign_ui/effect_bundles/charge"
               }
@@ -901,6 +901,249 @@
             "related_unit_cards": [
               "brt_foot_knight",
               "brt_hermit",
+              "brt_foot_knight_errant",
+              "brt_foot_knight_realm",
+              "brt_foot_knight_questing"
+            ]
+          }
+        ],
+        "right_arrow": true
+      },
+      {
+        "key": "wh2_dlc14_skill_brt_henri_le_massif_wh_passive_willbreaker",
+        "image_path": "vanilla3/campaign_ui/skills/character_wound_time",
+        "character_skill_key": "wh_skill_wh_passive_willbreaker",
+        "tier": 4,
+        "indent": 1,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "Willbreaker",
+        "localised_description": "",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Passive ability: \"Willbreaker\"",
+                "key": "wh_effect_enable_wh_passive_willbreaker",
+                "icon": "vanilla3/campaign_ui/effect_bundles/melee",
+                "related_abilities": [
+                  {
+                    "effect": "wh_effect_enable_wh_passive_willbreaker",
+                    "bonus_value_id": "enable",
+                    "unit_ability": {
+                      "key": "wh_passive_willbreaker",
+                      "icon_name": "sfo3/battle_ui/ability_icons/wh_passive_willbreaker",
+                      "overpower_option": "",
+                      "type": {
+                        "key": "wh_type_area_of_hexes",
+                        "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_area_of_hexes",
+                        "onscreen_name": "Hex (Area)"
+                      },
+                      "is_hidden_in_ui": false,
+                      "onscreen_name": "Willbreaker",
+                      "effect_range": 40,
+                      "target_enemies": false,
+                      "target_friends": false,
+                      "target_ground": false,
+                      "target_self": false,
+                      "target_intercept_range": 0,
+                      "enabled_if": [
+                        "Leadership is higher than broken"
+                      ],
+                      "target_if": [
+                        "Unit is not Lord or Hero"
+                      ],
+                      "phases": [
+                        {
+                          "icon": "sfo3/battle_ui/ability_icons/wh_passive_willbreaker",
+                          "order": 1,
+                          "target_enemies": true,
+                          "target_self": false,
+                          "target_friends": false,
+                          "duration": -1,
+                          "effect_type": "negative",
+                          "is_hidden_in_ui": false,
+                          "attributes": [
+                            {
+                              "key": "unbreakable",
+                              "description": "Removes Unbreakable",
+                              "bullet_text": "This unit does not suffer any form of leadership loss and will never rout.",
+                              "icon": "sfo3/campaign_ui/effect_bundles/attribute_unbreakable"
+                            },
+                            {
+                              "key": "undead",
+                              "description": "Removes Undead",
+                              "bullet_text": "Undead units cannot be routed, but take damage when their Leadership is broken.\n\t\n\tUndead units also have:\n\t Fear and Terror Immunity\n\t\n\tUndead units may also have their hit points restored by special characters such as the Vampire Counts Necromancer.",
+                              "icon": "sfo3/campaign_ui/effect_bundles/attribute_undead"
+                            },
+                            {
+                              "key": "construct",
+                              "description": "Removes Construct",
+                              "bullet_text": "Constructs cannot be routed, but take damage when their Leadership is broken.\n\t\n\tConstructs also have:\n\t Fear and Terror Immunity\n\t\n\tConstructs may also have their hit points restored and stats boosted by special characters such as the Tomb Kings Necrotect.",
+                              "icon": "sfo3/battle_ui/ability_icons/construct"
+                            },
+                            {
+                              "key": "elemental",
+                              "description": "Removes Elemental",
+                              "bullet_text": "Elementals cannot be routed, but take damage when their Leadership is broken.",
+                              "icon": "sfo3/battle_ui/ability_icons/elemental"
+                            },
+                            {
+                              "key": "daemonic",
+                              "description": "Removes Daemonic",
+                              "bullet_text": "Daemonic units cannot be routed, but take damage when their Leadership is low.",
+                              "icon": "sfo3/campaign_ui/effect_bundles/attribute_daemonic"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "parent_required": [
+          "wh2_dlc14_skill_brt_henri_le_massif_bannermen"
+        ]
+      },
+      {
+        "key": "wh_dlc07_skill_node_brt_alberic_unique_05",
+        "image_path": "vanilla3/campaign_ui/skills/wh_main_lord_passive_the_blessing_of_the_lady",
+        "character_skill_key": "wh_main_skill_brt_lord_unique_the_blessing_of_the_lady",
+        "tier": 8,
+        "indent": 1,
+        "points_on_creation": 0,
+        "required_num_parents": 0,
+        "visible_in_ui": true,
+        "is_background_skill": false,
+        "localised_name": "The Blessing of the Lady",
+        "localised_description": "The Lady's blessing is a wondrous gift freely graced upon all Bretonnian subjects, should they but kneel and utter their devotion.",
+        "levels": [
+          {
+            "effects": [
+              {
+                "description": "Character experience gain per turn: +250",
+                "key": "wh3_main_effect_character_experience_per_turn",
+                "icon": "vanilla3/campaign_ui/effect_bundles/experience"
+              },
+              {
+                "description": "Casualty replenishment rate: +10%",
+                "key": "wh_main_effect_force_all_campaign_replenishment_rate",
+                "icon": "vanilla3/campaign_ui/effect_bundles/replenishment"
+              },
+              {
+                "description": "Leadership: +5",
+                "key": "wh_main_effect_character_stat_leadership",
+                "icon": "vanilla3/campaign_ui/effect_bundles/morale_character"
+              },
+              {
+                "description": "Passive ability: \"The Blessing of the Lady\"",
+                "key": "wh_main_effect_ability_enable_blessing_of_the_lady",
+                "icon": "vanilla3/campaign_ui/effect_bundles/general_ability",
+                "related_abilities": [
+                  {
+                    "effect": "wh_main_effect_ability_enable_blessing_of_the_lady",
+                    "bonus_value_id": "enable",
+                    "unit_ability": {
+                      "key": "wh_main_lord_passive_the_blessing_of_the_lady",
+                      "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_lord_passive_the_blessing_of_the_lady",
+                      "overpower_option": "",
+                      "type": {
+                        "key": "wh_type_ward_save",
+                        "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_ward_save",
+                        "onscreen_name": "Ward Save"
+                      },
+                      "is_hidden_in_ui": false,
+                      "onscreen_name": "The Blessing of the Lady",
+                      "effect_range": 0,
+                      "num_uses": 1,
+                      "target_enemies": false,
+                      "target_friends": false,
+                      "target_ground": false,
+                      "target_self": false,
+                      "target_intercept_range": 0,
+                      "enabled_if": [
+                        "Leadership is higher than broken"
+                      ],
+                      "phases": [
+                        {
+                          "icon": "vanilla3/battle_ui/ability_icons/wh_main_lord_passive_the_blessing_of_the_lady",
+                          "order": 1,
+                          "target_enemies": false,
+                          "target_self": true,
+                          "target_friends": false,
+                          "duration": -1,
+                          "effect_type": "positive",
+                          "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": 10,
+                              "stat": "stat_resistance_all",
+                              "how": "add",
+                              "description": "+10 Damage Resistance ",
+                              "icon": "vanilla3/battle_ui/ability_icons/resistance_ward_save"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "effect": "wh_main_effect_ability_enable_blessing_of_the_lady",
+                    "bonus_value_id": "enable",
+                    "unit_ability": {
+                      "key": "wh_main_lord_passive_the_blessing_of_the_lady_foot",
+                      "icon_name": "vanilla3/battle_ui/ability_icons/wh_main_lord_passive_the_blessing_of_the_lady",
+                      "overpower_option": "",
+                      "type": {
+                        "key": "wh_type_ward_save",
+                        "icon_path": "vanilla3/battle_ui/ability_icons/icon_spell_ward_save",
+                        "onscreen_name": "Ward Save"
+                      },
+                      "is_hidden_in_ui": false,
+                      "onscreen_name": "The Blessing of the Lady",
+                      "effect_range": 0,
+                      "num_uses": 1,
+                      "target_enemies": false,
+                      "target_friends": false,
+                      "target_ground": false,
+                      "target_self": false,
+                      "target_intercept_range": 0,
+                      "enabled_if": [
+                        "Leadership is higher than broken"
+                      ],
+                      "phases": [
+                        {
+                          "icon": "vanilla3/battle_ui/ability_icons/wh_main_lord_passive_the_blessing_of_the_lady",
+                          "order": 1,
+                          "target_enemies": false,
+                          "target_self": true,
+                          "target_friends": false,
+                          "duration": -1,
+                          "effect_type": "positive",
+                          "is_hidden_in_ui": false,
+                          "stat_effects": [
+                            {
+                              "value": 10,
+                              "stat": "stat_resistance_all",
+                              "how": "add",
+                              "description": "+10 Damage Resistance ",
+                              "icon": "vanilla3/battle_ui/ability_icons/resistance_ward_save"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ],
+            "unlocked_at_rank": 12,
+            "related_unit_cards": [
               "brt_foot_knight_errant",
               "brt_foot_knight_realm",
               "brt_foot_knight_questing"
@@ -1977,7 +2220,7 @@
           {
             "effects": [
               {
-                "description": "Weapon strength: -10%",
+                "description": "Weapon strength: -5%",
                 "key": "wh_main_effect_character_stat_weapon_strength",
                 "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
               },
@@ -1991,7 +2234,7 @@
           {
             "effects": [
               {
-                "description": "Weapon strength: -20%",
+                "description": "Weapon strength: -10%",
                 "key": "wh_main_effect_character_stat_weapon_strength",
                 "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
               },
@@ -2005,12 +2248,12 @@
           {
             "effects": [
               {
-                "description": "Weapon strength: -30%",
+                "description": "Weapon strength: -15%",
                 "key": "wh_main_effect_character_stat_weapon_strength",
                 "icon": "vanilla3/campaign_ui/effect_bundles/weapon_damage_character"
               },
               {
-                "description": "Leadership aura size: +100%",
+                "description": "Leadership aura size: +120%",
                 "key": "wh_main_effect_character_stat_leadership_aura_size",
                 "icon": "vanilla3/campaign_ui/effect_bundles/general_ability"
               }
